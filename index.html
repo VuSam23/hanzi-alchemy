@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="vi" data-app-version="1.0.0">
+<html lang="vi" data-app-version="1.5.1">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Hanzi Alchemy — Luyện Kim Chữ Hán</title>
     <meta name="description" content="Học chữ Hán HSK 1–4 qua cơ chế Ghép Ý Niệm trực quan, chiết tự 214 bộ thủ và giọng đọc AI bản ngữ.">
     <meta name="theme-color" content="#16071B">
@@ -24,24 +24,13 @@
     <link rel="manifest" href="./manifest.json">
     <link rel="icon" type="image/svg+xml" href="./assets/branding/icon.svg">
     <link rel="apple-touch-icon" sizes="180x180" href="./assets/branding/apple-touch-icon.png">
-    <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-                        hanzi: ['"Noto Serif SC"', 'serif'],
-                    }
-                }
-            }
-        }
-    </script>
-    <link rel="stylesheet" href="./css/styles.css?v=1.0.0">
+    <link rel="stylesheet" href="./css/tailwind.min.css?v=1.5.1">
+    <link rel="stylesheet" href="./css/styles.css?v=1.5.1">
+    <link rel="stylesheet" href="./css/mobile.css?v=1.5.1">
 </head>
 <body class="h-[100dvh] w-screen overflow-hidden flex font-sans">
 
@@ -65,6 +54,9 @@
         <button id="btnStudyMode" type="button" aria-pressed="false" aria-label="Bật hoặc tắt Chế độ Luyện Chữ" class="w-11 h-11 rounded-xl bg-white/5 hover:bg-amber-400/20 border border-white/10 hover:border-amber-400/40 flex items-center justify-center font-hanzi font-black text-lg text-purple-100 transition active:scale-90" title="Chế độ Luyện Chữ: Ẩn nghĩa Việt & Pinyin trên bàn">
             漢
         </button>
+        <button id="btnSettings" type="button" aria-label="Cài đặt, sao lưu & chơi lại" class="w-11 h-11 rounded-xl bg-white/5 hover:bg-purple-400/20 border border-white/10 hover:border-purple-400/40 flex items-center justify-center text-lg transition active:scale-90" title="Cài đặt & Sao lưu dữ liệu">
+            ⚙
+        </button>
         <div class="mt-auto flex flex-col items-center gap-1 pb-1">
             <span id="tierBadge" class="text-[10px] font-extrabold text-amber-300/90 bg-amber-500/15 border border-amber-400/25 px-1.5 py-0.5 rounded-md" title="Tổng số nguyên tố đã khám phá">0/0</span>
         </div>
@@ -73,8 +65,9 @@
     <!-- ================= 2. CENTER FREEFORM WORKSPACE ================= -->
     <main id="workspaceContainer" class="flex-1 h-full relative isolate z-0 alchemy-board-bg overflow-hidden flex flex-col min-w-0">
 
-        <!-- TOP BAR: ACTIVE PACK CORNER LABEL -->
-        <div class="relative z-20 px-2.5 sm:px-4 pt-2.5 pb-1.5 flex items-center justify-end gap-2 pointer-events-none">
+        <!-- TOP BAR: MOBILE DRAWER BUTTON + ACTIVE PACK PILL -->
+        <div class="relative z-20 px-2.5 sm:px-4 pt-2.5 pb-1.5 flex items-center justify-between sm:justify-end gap-2 pointer-events-none">
+            <button id="btnMobileDrawer" type="button" aria-label="Mở kho từ" aria-expanded="false" class="sm:hidden pointer-events-auto shrink-0 min-h-[38px] flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-[#291032]/90 hover:bg-[#381644] border border-amber-400/35 text-[11px] font-extrabold text-amber-200 shadow-md backdrop-blur-md transition active:scale-95">📚 0/0</button>
             <button id="activePackPill" type="button" aria-label="Chuyển Gói Chủ Đề" class="pointer-events-auto shrink-0 min-h-[38px] flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-[#291032]/85 hover:bg-[#381644] border border-amber-400/30 text-[11px] font-bold text-amber-200 shadow-md backdrop-blur-md transition active:scale-95" title="Bấm để chuyển Gói Chủ Đề">
                 <span id="activePackIcon" aria-hidden="true">🌿</span>
                 <span id="activePackLabel" class="hidden sm:inline">Thiên Nhiên</span>
@@ -97,6 +90,9 @@
                     Kéo đè 2 icon vào nhau để ghép • Chạm đúp để nhân đôi.
                 </p>
             </div>
+            <div id="firstRunHint" class="hidden pointer-events-none absolute top-2.5 left-1/2 -translate-x-1/2 z-10 max-w-[92%] px-3 py-1 rounded-full bg-[#16071B]/85 border border-amber-400/35 text-[11px] font-semibold text-amber-100/95 shadow-md backdrop-blur-sm text-center truncate">
+                ✨ Kéo thẻ này chồng lên thẻ kia để ghép chữ mới
+            </div>
             <div id="memoryRiftLayer" class="hidden absolute inset-0 z-40 pointer-events-none"></div>
         </div>
 
@@ -113,17 +109,22 @@
         <div id="discoveryToast" class="hidden fixed bottom-3 left-1/2 -translate-x-1/2 z-[65] w-[92%] max-w-md bg-[#16081B]/95 backdrop-blur-md border border-amber-400/50 rounded-2xl px-3.5 py-2.5 shadow-2xl shadow-black/70"></div>
     </main>
 
-    <!-- ================= 3. RIGHT INVENTORY SIDEBAR ================= -->
-    <aside id="sidebar" class="w-[144px] sm:w-[224px] md:w-[258px] lg:w-[282px] h-full bg-[#16071B]/95 border-l border-amber-400/20 flex flex-col z-20 shrink-0 transition-shadow duration-200 relative">
+    <!-- ================= 3. RIGHT INVENTORY SIDEBAR (DRAWER ON MOBILE) ================= -->
+    <div id="mobileDrawerBackdrop" class="hidden sm:hidden" aria-hidden="true"></div>
+    <aside id="sidebar" class="w-[256px] sm:w-[224px] md:w-[258px] lg:w-[282px] h-full bg-[#16071B]/95 border-l border-amber-400/20 flex flex-col z-20 shrink-0 transition-shadow duration-200 relative">
         <div id="sidebarDeleteOverlay" class="hidden absolute inset-0 z-30 bg-red-950/75 backdrop-blur-[2px] flex flex-col items-center justify-center text-center p-3 pointer-events-none border-l-2 border-red-400">
             <span class="text-3xl mb-1.5">🗑️</span>
             <span class="text-xs sm:text-sm font-extrabold text-red-200">Thả để cất thẻ</span>
         </div>
 
-        <div class="p-2 sm:p-3 border-b border-amber-400/15 bg-[#120516] shrink-0 space-y-2">
+        <div class="p-2.5 sm:p-3 border-b border-amber-400/15 bg-[#120516] shrink-0 space-y-2">
             <div class="flex items-center justify-between gap-1">
                 <span id="progressText" class="text-[11px] sm:text-xs font-extrabold text-amber-200">Mở: 0 / 0</span>
-                <span id="xpText" class="text-[10px] sm:text-xs font-extrabold text-emerald-300 bg-emerald-500/15 border border-emerald-400/30 px-1.5 py-0.5 rounded-md">0 XP</span>
+                <div class="flex items-center gap-1">
+                    <span id="dailyGoalText" class="text-[10px] font-extrabold text-emerald-300 bg-emerald-500/15 border border-emerald-400/30 px-1.5 py-0.5 rounded-md">Hôm nay: 0/10</span>
+                    <span id="streakText" class="text-[10px] font-extrabold text-amber-300 bg-amber-500/15 border border-amber-400/30 px-1.5 py-0.5 rounded-md" title="Chuỗi ngày đạt mục tiêu">🔥 0</span>
+                    <button id="btnCloseDrawer" type="button" aria-label="Đóng kho từ" class="sm:hidden w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 text-amber-100 text-xs font-bold flex items-center justify-center">✕</button>
+                </div>
             </div>
             <div class="w-full h-1.5 bg-purple-950 rounded-full overflow-hidden border border-amber-400/20">
                 <div id="progressBar" class="h-full bg-gradient-to-r from-emerald-400 via-amber-400 to-yellow-300 rounded-full transition-all duration-500" style="width: 0%;"></div>
@@ -157,29 +158,67 @@
                         <p id="encyclopediaSub" class="text-[11px] sm:text-xs text-purple-200/80 mt-0.5 truncate"></p>
                     </div>
                     <div class="flex items-center gap-1.5 sm:gap-2 shrink-0 flex-wrap justify-end">
-                        <button id="btnQuickQuiz" type="button" class="min-h-[38px] px-2.5 py-1.5 rounded-xl bg-purple-500/20 hover:bg-purple-500/35 border border-purple-400/40 text-purple-100 text-xs font-bold transition active:scale-95 disabled:opacity-45 disabled:cursor-not-allowed" title="Ôn tập nhanh các từ đã mở khóa">
-                            🎯 Ôn nhanh
-                        </button>
-                        <button id="btnExportJson" type="button" class="min-h-[38px] px-2.5 py-1.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/30 border border-amber-400/35 text-amber-200 text-xs font-bold transition active:scale-95" title="Xuất file sao lưu tiến độ toàn bộ các gói (.json)">
-                            📤 Xuất
-                        </button>
-                        <button id="btnImportJson" type="button" class="min-h-[38px] px-2.5 py-1.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/30 border border-emerald-400/35 text-emerald-200 text-xs font-bold transition active:scale-95" title="Khôi phục tiến độ từ file sao lưu (.json)">
-                            📥 Nhập
-                        </button>
-                        <input id="importJsonInput" type="file" accept=".json,application/json" class="hidden">
-                        <button id="btnOpenReset" type="button" class="min-h-[38px] px-2.5 sm:px-3 py-1.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/30 border border-rose-400/35 text-rose-200 text-xs font-bold transition active:scale-95">
-                            🔄 Chơi lại
+                        <div class="inline-flex rounded-xl bg-white/5 border border-white/15 p-0.5" role="group" aria-label="Chế độ xem Bách khoa">
+                            <button id="btnModeVocab" type="button" aria-pressed="true" class="px-2.5 py-1.5 rounded-lg text-xs font-extrabold transition bg-amber-400 text-[#1E0B24]">Từ vựng</button>
+                            <button id="btnModeRadicals" type="button" aria-pressed="false" class="px-2.5 py-1.5 rounded-lg text-xs font-extrabold transition text-purple-200/80 hover:text-white">Bộ thủ</button>
+                        </div>
+                        <button id="btnQuickQuiz" type="button" class="min-h-[38px] px-2.5 py-1.5 rounded-xl bg-purple-500/20 hover:bg-purple-500/35 border border-purple-400/40 text-purple-100 text-xs font-bold transition active:scale-95 disabled:opacity-45 disabled:cursor-not-allowed inline-flex items-center gap-1" title="Ôn tập nhanh các từ đã mở khóa">
+                            <span>🎯 Ôn nhanh</span><span id="quizDueBadge" class="hidden px-1.5 py-0.5 rounded-full bg-rose-500 text-white text-[10px] font-black leading-none">0</span>
                         </button>
                         <button id="btnCloseEncyclopedia" type="button" aria-label="Đóng Bách Khoa Chữ Hán" class="w-11 h-11 shrink-0 rounded-xl bg-white/10 hover:bg-white/20 text-amber-100 font-bold flex items-center justify-center transition">
                             ✕
                         </button>
                     </div>
                 </div>
+                <div id="hskCoverageBar" class="text-[11px] font-bold text-purple-200/85 bg-white/[0.04] border border-white/10 rounded-xl px-3 py-1.5 flex flex-wrap items-center gap-x-2 gap-y-0.5">
+                    HSK 1: 0/150 • HSK 2: 0/150 • HSK 3+: 0
+                </div>
                 <!-- Pack Switcher Tabs -->
                 <div id="packSwitcher" class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar pt-0.5"></div>
             </div>
 
             <div id="encyclopediaGrid" class="p-3.5 sm:p-5 overflow-y-auto custom-scroll grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3"></div>
+        </div>
+    </div>
+
+    <!-- ================= SETTINGS & BACKUP MODAL ================= -->
+    <div id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsModalTitle" class="fixed inset-0 z-[60] hidden items-center justify-center bg-black/80 backdrop-blur-sm p-3 sm:p-4">
+        <div class="bg-[#1B0922] border border-amber-400/40 max-w-sm w-full max-h-[90dvh] overflow-y-auto custom-scroll rounded-3xl p-4 sm:p-5 shadow-2xl animate-modal-pop space-y-3.5">
+            <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-amber-400/20">
+                <h3 id="settingsModalTitle" class="text-base font-extrabold text-amber-200 flex items-center gap-2"><span>⚙</span><span>Cài đặt & Bảo vệ dữ liệu</span></h3>
+                <button id="btnCloseSettings" type="button" aria-label="Đóng Cài đặt" class="w-10 h-10 rounded-xl bg-white/10 hover:bg-white/20 text-amber-100 font-bold flex items-center justify-center transition">✕</button>
+            </div>
+            <div id="settingsInAppWarn" class="hidden rounded-2xl bg-amber-500/15 border border-amber-400/40 px-3 py-2 text-[11px] text-amber-100 leading-relaxed">
+                ⚠️ Bạn đang mở trong trình duyệt tích hợp (Zalo/Facebook). Để không mất tiến độ khi đóng app, hãy mở bằng <strong>Safari/Chrome</strong> và xuất file sao lưu JSON!
+            </div>
+            <div class="space-y-2">
+                <button id="btnExportJson" type="button" class="w-full min-h-[44px] px-3 py-2.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/35 text-amber-200 text-xs font-extrabold transition flex items-center justify-center gap-2">
+                    <span>📤 Xuất bản sao lưu (.json)</span>
+                </button>
+                <button id="btnImportJson" type="button" class="w-full min-h-[44px] px-3 py-2.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/35 text-emerald-200 text-xs font-extrabold transition flex items-center justify-center gap-2">
+                    <span>📥 Khôi phục từ file (.json)</span>
+                </button>
+                <input id="importJsonInput" type="file" accept=".json,application/json" class="hidden">
+            </div>
+            <div class="pt-2.5 border-t border-white/10 space-y-2">
+                <div class="text-xs font-extrabold text-amber-200">💬 Góp ý & Báo lỗi</div>
+                <div id="feedbackCatGroup" class="flex flex-wrap gap-1.5" role="group" aria-label="Loại góp ý">
+                    <button type="button" data-fb-cat="💡 Đề xuất từ/tính năng" aria-pressed="true" class="px-2 py-1 rounded-lg border text-[11px] font-bold transition bg-amber-400 text-[#1E0B24] border-amber-300">💡 Đề xuất</button>
+                    <button type="button" data-fb-cat="🐛 Báo lỗi" aria-pressed="false" class="px-2 py-1 rounded-lg border text-[11px] font-bold transition bg-white/5 text-purple-200/85 border-white/15 hover:bg-white/10">🐛 Báo lỗi</button>
+                    <button type="button" data-fb-cat="📖 Góp ý nghĩa/ví dụ" aria-pressed="false" class="px-2 py-1 rounded-lg border text-[11px] font-bold transition bg-white/5 text-purple-200/85 border-white/15 hover:bg-white/10">📖 Nghĩa/ví dụ</button>
+                </div>
+                <textarea id="feedbackInput" rows="3" maxlength="500" aria-label="Nội dung góp ý" placeholder="Nhập góp ý chữ Hán, câu ví dụ hoặc lỗi bạn gặp..." class="w-full px-3 py-2 rounded-xl bg-[#220D2A] text-amber-50 placeholder-purple-300/55 border border-purple-400/25 focus:outline-none focus:border-amber-400/60 text-[16px] leading-snug resize-none"></textarea>
+                <div class="flex items-center justify-between gap-2">
+                    <span id="feedbackCount" class="text-[10px] font-bold text-purple-300/75">0/500</span>
+                    <button id="btnSendFeedback" type="button" class="min-h-[38px] px-3.5 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-[#1E0B24] text-xs font-extrabold transition disabled:opacity-50">Gửi góp ý</button>
+                </div>
+                <p id="feedbackStatus" role="status" class="hidden text-[11px] font-bold rounded-xl px-2.5 py-1.5"></p>
+            </div>
+            <div class="pt-2.5 border-t border-white/10">
+                <button id="btnOpenReset" type="button" class="w-full min-h-[42px] px-3 py-2 rounded-xl bg-rose-500/10 hover:bg-rose-500/25 border border-rose-400/35 text-rose-300 text-xs font-extrabold transition">
+                    🔄 Chơi lại gói này
+                </button>
+            </div>
         </div>
     </div>
 
@@ -228,10 +267,11 @@
                 <button id="btnStayWorkspace" type="button" class="flex-1 min-h-[42px] px-3 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-purple-100 text-xs font-bold transition">Ở lại bàn chơi</button>
                 <button id="btnNextIncompletePack" type="button" class="flex-1 min-h-[42px] px-3 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-[#1E0B24] text-xs font-extrabold transition shadow-lg">Chuyển sang gói tiếp theo</button>
             </div>
+            <button id="btnPackFeedback" type="button" class="mt-2.5 w-full min-h-[38px] px-3 py-1.5 rounded-xl bg-white/[0.04] hover:bg-white/10 border border-white/10 text-purple-200/85 text-xs font-bold transition">💬 Góp ý cải tiến</button>
         </div>
     </div>
 
-    <script type="module" src="./js/app.js?v=1.0.0"></script>
+    <script type="module" src="./js/app.js?v=1.5.1"></script>
 </body>
 </html>
 

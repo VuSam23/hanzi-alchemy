@@ -25,7 +25,15 @@
       "type": "base",
       "tier": 0,
       "hsk": 1,
-      "structure": "Chữ tượng hình dáng người bước đi hai chân; đứng bên trái chữ khác thường viết thành bộ Nhân đứng 亻."
+      "structure": "Chữ tượng hình dáng người bước đi hai chân; đứng bên trái chữ khác thường viết thành bộ Nhân đứng 亻.",
+      "radicals": [
+        "人"
+      ],
+      "phonetic": null,
+      "example": {
+        "zh": "他是一个好人",
+        "vi": "Anh ấy là một người tốt"
+      }
     },
     "女": {
       "char": "女",
@@ -36,7 +44,15 @@
       "type": "base",
       "tier": 0,
       "hsk": 1,
-      "structure": "Chữ tượng hình người phụ nữ ngồi khoanh tay; là bộ Nữ 女 trong các chữ chỉ giới nữ và người thân."
+      "structure": "Chữ tượng hình người phụ nữ ngồi khoanh tay; là bộ Nữ 女 trong các chữ chỉ giới nữ và người thân.",
+      "radicals": [
+        "女"
+      ],
+      "phonetic": null,
+      "example": {
+        "zh": "她是好女孩子",
+        "vi": "Cô ấy là cô gái tốt"
+      }
     },
     "子": {
       "char": "子",
@@ -47,7 +63,21 @@
       "type": "base",
       "tier": 0,
       "hsk": 1,
-      "structure": "Chữ tượng hình em bé quấn tã giang hai tay; làm bộ Tử 子 biểu thị trẻ nhỏ hoặc con cái."
+      "structure": "Chữ tượng hình em bé quấn tã giang hai tay; làm bộ Tử 子 biểu thị trẻ nhỏ hoặc con cái.",
+      "radicals": [
+        "了"
+      ],
+      "phonetic": null,
+      "example": {
+        "zh": "孩子是好学子",
+        "vi": "Đứa trẻ là học trò ngoan"
+      },
+      "pinyinAlt": [
+        {
+          "py": "zi",
+          "meaning": "thanh nhẹ (hậu tố danh từ)"
+        }
+      ]
     },
     "手": {
       "char": "手",
@@ -58,7 +88,15 @@
       "type": "base",
       "tier": 0,
       "hsk": 1,
-      "structure": "Chữ tượng hình bàn tay xòe năm ngón; ghép bên trái chữ khác viết gọn thành bộ Tài gẩy 扌."
+      "structure": "Chữ tượng hình bàn tay xòe năm ngón; ghép bên trái chữ khác viết gọn thành bộ Tài gẩy 扌.",
+      "radicals": [
+        "手"
+      ],
+      "phonetic": null,
+      "example": {
+        "zh": "请洗一下手",
+        "vi": "Hãy rửa tay một chút"
+      }
     },
     "心": {
       "char": "心",
@@ -69,7 +107,15 @@
       "type": "base",
       "tier": 0,
       "hsk": 1,
-      "structure": "Chữ tượng hình quả tim; đứng bên trái biến thành bộ Tâm đứng 忄 chỉ tình cảm, tâm trí."
+      "structure": "Chữ tượng hình quả tim; đứng bên trái biến thành bộ Tâm đứng 忄 chỉ tình cảm, tâm trí.",
+      "radicals": [
+        "心"
+      ],
+      "phonetic": null,
+      "example": {
+        "zh": "他非常细心",
+        "vi": "Anh ấy vô cùng cẩn thận"
+      }
     },
     "从": {
       "char": "从",
@@ -84,7 +130,21 @@
         "人",
         "人"
       ],
-      "structure": "Chữ hội ý gồm hai chữ 人 nối bước sát nhau → người sau đi theo người trước, vâng theo."
+      "structure": "Chữ hội ý gồm hai chữ 人 nối bước sát nhau → người sau đi theo người trước, vâng theo.",
+      "radicals": [
+        "人"
+      ],
+      "phonetic": null,
+      "example": {
+        "zh": "他从家里来了",
+        "vi": "Anh ấy từ nhà đến rồi"
+      },
+      "pinyinAlt": [
+        {
+          "py": "zòng",
+          "meaning": "người đi theo, tùy tùng"
+        }
+      ]
     },
     "好": {
       "char": "好",
@@ -99,7 +159,22 @@
         "女",
         "子"
       ],
-      "structure": "Chữ hội ý ghép bộ Nữ 女 (mẹ) và bộ Tử 子 (con) bên nhau → cảnh sum vầy tốt đẹp, yên vui."
+      "structure": "Chữ hội ý ghép bộ Nữ 女 (mẹ) và bộ Tử 子 (con) bên nhau → cảnh sum vầy tốt đẹp, yên vui.",
+      "radicals": [
+        "女",
+        "子"
+      ],
+      "phonetic": null,
+      "example": {
+        "zh": "今天天气真好",
+        "vi": "Hôm nay thời tiết thật tốt"
+      },
+      "pinyinAlt": [
+        {
+          "py": "hào",
+          "meaning": "yêu thích, ham muốn"
+        }
+      ]
     },
     "友": {
       "char": "友",
@@ -114,7 +189,15 @@
         "手",
         "手"
       ],
-      "structure": "Chữ hội ý mô phỏng hai bàn tay 又 cùng vươn ra nắm lấy nhau → gắn kết, tình bạn."
+      "structure": "Chữ hội ý mô phỏng hai bàn tay 又 cùng vươn ra nắm lấy nhau → gắn kết, tình bạn.",
+      "radicals": [
+        "又"
+      ],
+      "phonetic": null,
+      "example": {
+        "zh": "他是我的好友",
+        "vi": "Anh ấy là bạn thân của tôi"
+      }
     },
     "爱": {
       "char": "爱",
@@ -129,7 +212,17 @@
         "人",
         "心"
       ],
-      "structure": "Trên có bộ Trảo 爫 và nét mái 冖 che chở cho chữ 友 (bạn bè) bên dưới → thương yêu, che chở."
+      "structure": "Trên có bộ Trảo 爫 và nét mái 冖 che chở cho chữ 友 (bạn bè) bên dưới → thương yêu, che chở.",
+      "radicals": [
+        "爫",
+        "冖",
+        "友"
+      ],
+      "phonetic": null,
+      "example": {
+        "zh": "爸爸妈妈很爱我",
+        "vi": "Bố mẹ rất yêu thương tôi"
+      }
     },
     "想": {
       "char": "想",
@@ -144,7 +237,16 @@
         "心",
         "心"
       ],
-      "structure": "Trên là 相 mượn âm, dưới là bộ Tâm 心 (tâm trí) → suy nghĩ, mong nhớ trong lòng."
+      "structure": "Trên là 相 mượn âm, dưới là bộ Tâm 心 (tâm trí) → suy nghĩ, mong nhớ trong lòng.",
+      "radicals": [
+        "相",
+        "心"
+      ],
+      "phonetic": "相 xiāng",
+      "example": {
+        "zh": "我非常想你",
+        "vi": "Tôi rất nhớ bạn"
+      }
     },
     "孩子": {
       "char": "孩子",
@@ -159,7 +261,17 @@
         "子",
         "子"
       ],
-      "structure": "孩 gồm bộ Tử 子 chỉ trẻ nhỏ và 亥 mượn âm, ghép cùng 子 → trẻ em nói chung."
+      "structure": "孩 gồm bộ Tử 子 chỉ trẻ nhỏ và 亥 mượn âm, ghép cùng 子 → trẻ em nói chung.",
+      "radicals": [
+        "子",
+        "亥",
+        "了"
+      ],
+      "phonetic": "亥 hài",
+      "example": {
+        "zh": "孩子们在玩",
+        "vi": "Lũ trẻ đang vui chơi"
+      }
     },
     "儿子": {
       "char": "儿子",
@@ -174,7 +286,18 @@
         "人",
         "子"
       ],
-      "structure": "儿 là bộ Nhi 儿 (trẻ nhỏ), ghép với bộ Tử 子 → đứa con trai trong gia đình."
+      "structure": "儿 là bộ Nhi 儿 (trẻ nhỏ), ghép với bộ Tử 子 → đứa con trai trong gia đình.",
+      "radicals": [
+        "儿",
+        "乚",
+        "子",
+        "了"
+      ],
+      "phonetic": null,
+      "example": {
+        "zh": "他的儿子很高",
+        "vi": "Con trai anh ấy rất cao"
+      }
     },
     "帮助": {
       "char": "帮助",
@@ -189,7 +312,18 @@
         "人",
         "手"
       ],
-      "structure": "帮 có bộ Cân 巾 + 邦; 助 mang bộ Lực 力 (sức lực) và 且 → góp sức nâng đỡ, giúp ích."
+      "structure": "帮 có bộ Cân 巾 + 邦; 助 mang bộ Lực 力 (sức lực) và 且 → góp sức nâng đỡ, giúp ích.",
+      "radicals": [
+        "巾",
+        "邦",
+        "力",
+        "且"
+      ],
+      "phonetic": null,
+      "example": {
+        "zh": "谢谢你的帮助",
+        "vi": "Cảm ơn sự giúp đỡ của bạn"
+      }
     },
     "玩": {
       "char": "玩",
@@ -204,7 +338,16 @@
         "子",
         "手"
       ],
-      "structure": "Bộ Ngọc 王 (ngọc quý) bên trái kết hợp 元 mượn âm → thưởng ngoạn, nô đùa vui chơi."
+      "structure": "Bộ Ngọc 王 (ngọc quý) bên trái kết hợp 元 mượn âm → thưởng ngoạn, nô đùa vui chơi.",
+      "radicals": [
+        "王",
+        "元"
+      ],
+      "phonetic": "元 yuán",
+      "example": {
+        "zh": "孩子们去公园玩",
+        "vi": "Bọn trẻ ra công viên chơi"
+      }
     },
     "拥抱": {
       "char": "拥抱",
@@ -219,7 +362,17 @@
         "手",
         "心"
       ],
-      "structure": "Cả 拥 (扌+ 用) và 抱 (扌+ 包) đều dùng bộ Tài gẩy 扌 chỉ động tác vòng tay ôm ấp."
+      "structure": "Cả 拥 (扌+ 用) và 抱 (扌+ 包) đều dùng bộ Tài gẩy 扌 chỉ động tác vòng tay ôm ấp.",
+      "radicals": [
+        "扌",
+        "用",
+        "包"
+      ],
+      "phonetic": "用 yòng",
+      "example": {
+        "zh": "妈妈给我一个拥抱",
+        "vi": "Mẹ cho tôi một cái ôm"
+      }
     },
     "姐妹": {
       "char": "姐妹",
@@ -234,7 +387,17 @@
         "女",
         "女"
       ],
-      "structure": "Cả 姐 (女+ 且) và 妹 (女+ 未) đều mang bộ Nữ 女 ở bên trái → chị gái và em gái."
+      "structure": "Cả 姐 (女+ 且) và 妹 (女+ 未) đều mang bộ Nữ 女 ở bên trái → chị gái và em gái.",
+      "radicals": [
+        "女",
+        "且",
+        "未"
+      ],
+      "phonetic": "未 wèi",
+      "example": {
+        "zh": "她们是好姐妹",
+        "vi": "Họ là chị em gái tốt"
+      }
     },
     "众": {
       "char": "众",
@@ -249,7 +412,15 @@
         "从",
         "人"
       ],
-      "structure": "Chữ hội ý gồm ba chữ 人 tụ họp thành hình tháp → số đông người, đám đông."
+      "structure": "Chữ hội ý gồm ba chữ 人 tụ họp thành hình tháp → số đông người, đám đông.",
+      "radicals": [
+        "人"
+      ],
+      "phonetic": null,
+      "example": {
+        "zh": "众人一起帮忙",
+        "vi": "Mọi người cùng nhau giúp đỡ"
+      }
     },
     "爸爸": {
       "char": "爸爸",
@@ -264,7 +435,16 @@
         "人",
         "儿子"
       ],
-      "structure": "Chữ 爸 gồm bộ Phụ 父 (người cha) ở trên và chữ 巴 mượn âm ở dưới → tiếng gọi bố."
+      "structure": "Chữ 爸 gồm bộ Phụ 父 (người cha) ở trên và chữ 巴 mượn âm ở dưới → tiếng gọi bố.",
+      "radicals": [
+        "父",
+        "巴"
+      ],
+      "phonetic": "巴 bā",
+      "example": {
+        "zh": "爸爸在看书",
+        "vi": "Bố đang đọc sách"
+      }
     },
     "妈妈": {
       "char": "妈妈",
@@ -279,7 +459,16 @@
         "女",
         "孩子"
       ],
-      "structure": "Chữ 妈 có bộ Nữ 女 (phụ nữ) ở bên trái và 马 mượn âm ở bên phải → tiếng gọi mẹ."
+      "structure": "Chữ 妈 có bộ Nữ 女 (phụ nữ) ở bên trái và 马 mượn âm ở bên phải → tiếng gọi mẹ.",
+      "radicals": [
+        "女",
+        "马"
+      ],
+      "phonetic": "马 mǎ",
+      "example": {
+        "zh": "我爱我的妈妈",
+        "vi": "Tôi yêu mẹ của tôi"
+      }
     },
     "女儿": {
       "char": "女儿",
@@ -294,7 +483,17 @@
         "女",
         "儿子"
       ],
-      "structure": "女 (giới nữ) ghép với 儿 (bộ Nhi, con cái) → người con gái trong gia đình."
+      "structure": "女 (giới nữ) ghép với 儿 (bộ Nhi, con cái) → người con gái trong gia đình.",
+      "radicals": [
+        "女",
+        "儿",
+        "乚"
+      ],
+      "phonetic": null,
+      "example": {
+        "zh": "我有一个女儿",
+        "vi": "Tôi có một cô con gái"
+      }
     },
     "朋友": {
       "char": "朋友",
@@ -309,7 +508,16 @@
         "人",
         "友"
       ],
-      "structure": "朋 gồm hai phần 月 kề vai sát cánh; 友 là hai tay 又 nắm nhau → bạn bè thân thiết."
+      "structure": "朋 gồm hai phần 月 kề vai sát cánh; 友 là hai tay 又 nắm nhau → bạn bè thân thiết.",
+      "radicals": [
+        "月",
+        "又"
+      ],
+      "phonetic": null,
+      "example": {
+        "zh": "他是我的好朋友",
+        "vi": "Cậu ấy là bạn thân của tôi"
+      }
     },
     "高兴": {
       "char": "高兴",
@@ -324,7 +532,26 @@
         "好",
         "心"
       ],
-      "structure": "高 tượng hình lầu cao (bộ Cao 高); 兴 mang bộ Bát 八 chỉ tinh thần phấn chấn, vui vẻ."
+      "structure": "高 tượng hình lầu cao (bộ Cao 高); 兴 mang bộ Bát 八 chỉ tinh thần phấn chấn, vui vẻ.",
+      "radicals": [
+        "高",
+        "亠",
+        "口",
+        "冋",
+        "八",
+        "⺍"
+      ],
+      "phonetic": null,
+      "example": {
+        "zh": "认识你我很高兴",
+        "vi": "Rất vui được làm quen với bạn"
+      },
+      "pinyinAlt": [
+        {
+          "py": "xīng",
+          "meaning": "chữ 兴 đọc xīng trong 兴奋 (hưng phấn)"
+        }
+      ]
     },
     "工作": {
       "char": "工作",
@@ -339,7 +566,18 @@
         "手",
         "帮助"
       ],
-      "structure": "工 tượng hình dụng cụ thợ (bộ Công 工); 作 có bộ Nhân đứng 亻 + 乍 → người làm việc."
+      "structure": "工 tượng hình dụng cụ thợ (bộ Công 工); 作 có bộ Nhân đứng 亻 + 乍 → người làm việc.",
+      "radicals": [
+        "工",
+        "丄",
+        "亻",
+        "乍"
+      ],
+      "phonetic": null,
+      "example": {
+        "zh": "爸爸去公司工作",
+        "vi": "Bố đến công ty làm việc"
+      }
     },
     "学生": {
       "char": "学生",
@@ -354,7 +592,19 @@
         "好",
         "孩子"
       ],
-      "structure": "学 có mái 冖 che cho trẻ nhỏ 子 học; 生 (bộ Sinh 生) chỉ mầm non → học sinh."
+      "structure": "学 có mái 冖 che cho trẻ nhỏ 子 học; 生 (bộ Sinh 生) chỉ mầm non → học sinh.",
+      "radicals": [
+        "子",
+        "⺍",
+        "冖",
+        "生",
+        "土"
+      ],
+      "phonetic": null,
+      "example": {
+        "zh": "他是一名学生",
+        "vi": "Cậu ấy là một học sinh"
+      }
     },
     "医生": {
       "char": "医生",
@@ -369,7 +619,18 @@
         "帮助",
         "心"
       ],
-      "structure": "医 gồm bộ Phương 匸 đựng mũi tên 矢 (dụng cụ y học cổ) ghép với 生 → thầy thuốc."
+      "structure": "医 gồm bộ Phương 匸 đựng mũi tên 矢 (dụng cụ y học cổ) ghép với 生 → thầy thuốc.",
+      "radicals": [
+        "匸",
+        "矢",
+        "生",
+        "土"
+      ],
+      "phonetic": null,
+      "example": {
+        "zh": "爸爸是一位医生",
+        "vi": "Bố là một bác sĩ"
+      }
     },
     "礼物": {
       "char": "礼物",
@@ -384,7 +645,18 @@
         "爱",
         "手"
       ],
-      "structure": "礼 có bộ Thị 礻 (lễ nghi) + 乚; 物 mang bộ Ngưu 牛 chỉ đồ vật → món quà trao tặng."
+      "structure": "礼 có bộ Thị 礻 (lễ nghi) + 乚; 物 mang bộ Ngưu 牛 chỉ đồ vật → món quà trao tặng.",
+      "radicals": [
+        "礻",
+        "乚",
+        "牛",
+        "勿"
+      ],
+      "phonetic": null,
+      "example": {
+        "zh": "我收到一份礼物",
+        "vi": "Tôi nhận được một món quà"
+      }
     },
     "笑": {
       "char": "笑",
@@ -399,7 +671,16 @@
         "朋友",
         "玩"
       ],
-      "structure": "Bộ Trúc ⺮ cong như đôi mắt nheo vui phía trên chữ 夭 → nét mặt bật cười rạng rỡ."
+      "structure": "Bộ Trúc ⺮ cong như đôi mắt nheo vui phía trên chữ 夭 → nét mặt bật cười rạng rỡ.",
+      "radicals": [
+        "⺮",
+        "夭"
+      ],
+      "phonetic": null,
+      "example": {
+        "zh": "小妹妹在笑",
+        "vi": "Em gái đang cười"
+      }
     },
     "家": {
       "char": "家",
@@ -414,7 +695,16 @@
         "爸爸",
         "妈妈"
       ],
-      "structure": "Bộ Miên 宀 (mái nhà) ở trên che cho chữ 豕 ở dưới → nếp nhà quây quần, gia đình."
+      "structure": "Bộ Miên 宀 (mái nhà) ở trên che cho chữ 豕 ở dưới → nếp nhà quây quần, gia đình.",
+      "radicals": [
+        "宀",
+        "豕"
+      ],
+      "phonetic": null,
+      "example": {
+        "zh": "我的家很温暖",
+        "vi": "Gia đình tôi rất ấm áp"
+      }
     },
     "老师": {
       "char": "老师",
@@ -429,7 +719,20 @@
         "帮助",
         "学生"
       ],
-      "structure": "老 là bộ Lão 老 chỉ bậc trưởng bối kinh nghiệm; 师 có bộ Cân 巾 → người thầy dạy dỗ."
+      "structure": "老 là bộ Lão 老 chỉ bậc trưởng bối kinh nghiệm; 师 có bộ Cân 巾 → người thầy dạy dỗ.",
+      "radicals": [
+        "老",
+        "耂",
+        "匕",
+        "巾",
+        "刂",
+        "帀"
+      ],
+      "phonetic": null,
+      "example": {
+        "zh": "我们的老师很好",
+        "vi": "Giáo viên của chúng tôi rất tốt"
+      }
     },
     "医院": {
       "char": "医院",
@@ -444,7 +747,18 @@
         "医生",
         "帮助"
       ],
-      "structure": "医 chỉ y học cứu người; 院 gồm bộ Phụ 阝 (khuôn viên) và 完 → bệnh viện khám chữa."
+      "structure": "医 chỉ y học cứu người; 院 gồm bộ Phụ 阝 (khuôn viên) và 完 → bệnh viện khám chữa.",
+      "radicals": [
+        "匸",
+        "矢",
+        "阝",
+        "完"
+      ],
+      "phonetic": "完 wán",
+      "example": {
+        "zh": "他在医院工作",
+        "vi": "Anh ấy làm việc ở bệnh viện"
+      }
     },
     "工人": {
       "char": "工人",
@@ -459,7 +773,17 @@
         "工作",
         "人"
       ],
-      "structure": "工 (bộ Công 工, nghề thợ) kết hợp 人 (người lao động) → người làm công, công nhân."
+      "structure": "工 (bộ Công 工, nghề thợ) kết hợp 人 (người lao động) → người làm công, công nhân.",
+      "radicals": [
+        "工",
+        "丄",
+        "人"
+      ],
+      "phonetic": null,
+      "example": {
+        "zh": "他是好工人",
+        "vi": "Anh ấy là công nhân giỏi"
+      }
     },
     "学校": {
       "char": "学校",
@@ -474,7 +798,19 @@
         "老师",
         "学生"
       ],
-      "structure": "学 chỉ việc học của trẻ 子; 校 có bộ Mộc 木 (ngôi nhà gỗ) + 交 → trường học."
+      "structure": "学 chỉ việc học của trẻ 子; 校 có bộ Mộc 木 (ngôi nhà gỗ) + 交 → trường học.",
+      "radicals": [
+        "子",
+        "⺍",
+        "冖",
+        "木",
+        "交"
+      ],
+      "phonetic": "交 jiāo",
+      "example": {
+        "zh": "我们的学校很大",
+        "vi": "Trường học của chúng tôi rất lớn"
+      }
     },
     "幸福": {
       "char": "幸福",
@@ -489,7 +825,19 @@
         "爱",
         "家"
       ],
-      "structure": "幸 (bộ Can 干) chỉ may mắn bình an; 福 mang bộ Thị 礻 + 畐 → phước lành, hạnh phúc."
+      "structure": "幸 (bộ Can 干) chỉ may mắn bình an; 福 mang bộ Thị 礻 + 畐 → phước lành, hạnh phúc.",
+      "radicals": [
+        "干",
+        "土",
+        "丷",
+        "礻",
+        "畐"
+      ],
+      "phonetic": null,
+      "example": {
+        "zh": "我们过得很幸福",
+        "vi": "Chúng tôi sống rất hạnh phúc"
+      }
     },
     "社会": {
       "char": "社会",
@@ -504,7 +852,18 @@
         "众",
         "家"
       ],
-      "structure": "社 gồm bộ Thị 礻 và 土 (cộng đồng hương ấp); 会 gồm 人 và 云 (tụ họp) → xã hội."
+      "structure": "社 gồm bộ Thị 礻 và 土 (cộng đồng hương ấp); 会 gồm 人 và 云 (tụ họp) → xã hội.",
+      "radicals": [
+        "礻",
+        "土",
+        "人",
+        "云"
+      ],
+      "phonetic": null,
+      "example": {
+        "zh": "大家关心社会",
+        "vi": "Mọi người quan tâm đến xã hội"
+      }
     }
   }
 }

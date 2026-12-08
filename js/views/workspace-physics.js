@@ -195,4 +195,24 @@ export function nextBoundedZ(tiles, topZIndex) {
     return next + 1;
 }
 
+export function clampTileToRect(tileObj, el, wsRect) {
+    tileObj.x = Math.max(6, Math.min(wsRect.width - TILE_W - 6, tileObj.x));
+    tileObj.y = Math.max(6, Math.min(wsRect.height - TILE_H - 6, tileObj.y));
+    el.style.left = `${tileObj.x}px`;
+    el.style.top = `${tileObj.y}px`;
+}
+
+export function syncDeleteZone(sidebar, deleteOverlay, active) {
+    sidebar.classList.toggle('sidebar-delete-zone', active);
+    deleteOverlay.classList.toggle('hidden', !active);
+}
+
+export function isSidebarInteractive(sidebar) {
+    return window.innerWidth >= 640 || sidebar.classList.contains('mobile-drawer-open');
+}
+
+export function captureTileSnapshot(tiles) {
+    return tiles.map(t => ({ char: t.char, x: t.x, y: t.y }));
+}
+
 

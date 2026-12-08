@@ -1,49 +1,14 @@
 import { DEFAULT_PACK_ID, PACK_MAP } from '../config/packs.js';
+import { readStoredState, writeStoredState } from '../services/storage-service.js';
+import { getDueChars, getDueCount, isSrsMastered, markKnown, recordAnswer, recordDailyStep } from './srs-engine.js';
 import {
     CURRENT_SCHEMA_VERSION,
-    readStoredState,
-    writeStoredState
-} from '../services/storage-service.js';
-
-function createEmptyPackProgress(baseElements = []) {
-    return {
-        unlocked: [...baseElements],
-        xp: 0,
-        mastery: {},
-        newUnlockCount: 0,
-        lastDiscovered: null
-    };
-}
-
-function sanitizePackProgress(raw, pack) {
-    if (!raw || typeof raw !== 'object') {
-        return createEmptyPackProgress(pack.baseElements);
-    }
-
-    const validUnlocked = Array.isArray(raw.unlocked)
-        ? raw.unlocked.filter(c => typeof c === 'string' && Boolean(pack.db[c]))
-        : [];
-    const unlocked = [...new Set([...pack.baseElements, ...validUnlocked])];
-
-    const mastery = {};
-    if (raw.mastery && typeof raw.mastery === 'object') {
-        Object.keys(raw.mastery).forEach(k => {
-            if (pack.db[k] && typeof raw.mastery[k] === 'number' && raw.mastery[k] >= 0) {
-                mastery[k] = Math.floor(raw.mastery[k]);
-            }
-        });
-    }
-
-    return {
-        unlocked,
-        xp: (typeof raw.xp === 'number' && isFinite(raw.xp) && raw.xp >= 0) ? Math.floor(raw.xp) : 0,
-        mastery,
-        newUnlockCount: (typeof raw.newUnlockCount === 'number' && raw.newUnlockCount >= 0)
-            ? Math.floor(raw.newUnlockCount)
-            : Math.max(0, unlocked.length - pack.baseElements.length),
-        lastDiscovered: typeof raw.lastDiscovered === 'string' && pack.db[raw.lastDiscovered] ? raw.lastDiscovered : null
-    };
-}
+    createEmptyPackProgress,
+    migrateStateToV5,
+    sanitizeDailyState,
+    sanitizePackProgress,
+    sanitizeVocab
+} from './state-migrate.js';
 
 class StateModel {
     constructor() {
@@ -53,27 +18,23 @@ class StateModel {
         this.hideDepleted = false;
         this.studyMode = false;
         this.packs = {};
+        this.vocab = {};
+        this.daily = sanitizeDailyState();
         this.activePack = null;
     }
 
     loadFromStorage() {
         const stored = readStoredState();
         if (!stored) return;
-
-        if (typeof stored.activePackId === 'string' && PACK_MAP[stored.activePackId]) {
-            this.activePackId = stored.activePackId;
-        }
-        this.soundEnabled = typeof stored.soundEnabled === 'boolean' ? stored.soundEnabled : true;
-        this.hideDepleted = typeof stored.hideDepleted === 'boolean' ? stored.hideDepleted : false;
-        this.studyMode = typeof stored.studyMode === 'boolean' ? stored.studyMode : false;
-
-        if (stored.packs && typeof stored.packs === 'object') {
-            Object.keys(stored.packs).forEach(pid => {
-                if (PACK_MAP[pid] && stored.packs[pid]) {
-                    this.packs[pid] = stored.packs[pid];
-                }
-            });
-        }
+        const migrated = migrateStateToV5(stored);
+        if (migrated.activePackId) this.activePackId = migrated.activePackId;
+        this.soundEnabled = migrated.soundEnabled;
+        this.hideDepleted = migrated.hideDepleted;
+        this.studyMode = migrated.studyMode;
+        this.packs = migrated.packs;
+        this.vocab = migrated.vocab;
+        this.daily = migrated.daily;
+        if ((stored.schemaVersion || 0) < CURRENT_SCHEMA_VERSION) this.save();
     }
 
     save() {
@@ -82,7 +43,9 @@ class StateModel {
             soundEnabled: this.soundEnabled,
             hideDepleted: this.hideDepleted,
             studyMode: this.studyMode,
-            packs: this.packs
+            packs: this.packs,
+            vocab: this.vocab,
+            daily: this.daily
         });
     }
 
@@ -103,20 +66,41 @@ class StateModel {
 
     getPackSummary(packId) {
         const p = this.packs[packId];
+        const list = p ? (p.discovered || p.unlocked) : null;
         return {
-            unlockedCount: p && Array.isArray(p.unlocked) ? p.unlocked.length : 0,
+            unlockedCount: Array.isArray(list) ? list.length : 0,
             xp: p && typeof p.xp === 'number' ? p.xp : 0
         };
     }
 
     isMastered(char) {
-        return (this.current.mastery[char] || 0) >= 3;
+        return isSrsMastered(this.vocab, char);
+    }
+
+    isKnown(char) {
+        return Boolean(this.vocab[char]?.known);
+    }
+
+    toggleKnown(char) {
+        if (!char) return false;
+        const nextKnown = !this.isKnown(char);
+        markKnown(this.vocab, char, nextKnown);
+        this.save();
+        return nextKnown;
+    }
+
+    getDueChars(pool = this.current.discovered) {
+        return getDueChars(this.vocab, pool);
+    }
+
+    getDueCount(pool = this.current.discovered) {
+        return getDueCount(this.vocab, pool);
     }
 
     getRemainingRecipeCount(char) {
         if (!this.activePack) return 0;
         const results = this.activePack.usesMap[char] || [];
-        return results.filter(resKey => !this.current.unlocked.includes(resKey)).length;
+        return results.filter(resKey => !this.current.discovered.includes(resKey)).length;
     }
 
     isElementDepleted(char) {
@@ -126,31 +110,33 @@ class StateModel {
     getCraftableUndiscovered() {
         if (!this.activePack) return [];
         const { allKeys, db } = this.activePack;
-        const unlocked = this.current.unlocked;
+        const discovered = this.current.discovered;
         return allKeys.filter(k => {
             const item = db[k];
-            if (item.type !== 'forged' || unlocked.includes(k)) return false;
-            return unlocked.includes(item.recipe[0]) && unlocked.includes(item.recipe[1]);
+            if (item.type !== 'forged' || discovered.includes(k)) return false;
+            return discovered.includes(item.recipe[0]) && discovered.includes(item.recipe[1]);
         });
     }
 
-    recordMerge(charA, charB, resultChar) {
+    recordMerge(resultChar) {
         const cur = this.current;
-        [charA, charB, resultChar].forEach(c => {
-            cur.mastery[c] = (cur.mastery[c] || 0) + 1;
-        });
-
-        const isNew = !cur.unlocked.includes(resultChar);
-
+        const isNew = !cur.discovered.includes(resultChar);
         if (isNew) {
-            cur.unlocked.push(resultChar);
+            cur.discovered.push(resultChar);
             cur.lastDiscovered = resultChar;
             cur.newUnlockCount += 1;
             cur.xp += 20;
+            recordDailyStep(this.daily);
+            this.save();
         }
-
-        this.save();
         return { isNew };
+    }
+
+    recordQuizOutcome(char, isCorrect) {
+        if (!this.activePack || !this.current.discovered.includes(char)) return;
+        recordAnswer(this.vocab, char, isCorrect);
+        recordDailyStep(this.daily);
+        this.save();
     }
 
     addRiftBonus(xpAmount = 150) {
@@ -170,35 +156,27 @@ class StateModel {
             soundEnabled: this.soundEnabled,
             hideDepleted: this.hideDepleted,
             studyMode: this.studyMode,
-            packs: this.packs
+            packs: this.packs,
+            vocab: this.vocab,
+            daily: this.daily
         };
     }
 
     importPayload(parsedResult) {
-        const { isMultiPack, data } = parsedResult;
-        if (typeof data.hideDepleted === 'boolean') this.hideDepleted = data.hideDepleted;
-        if (typeof data.studyMode === 'boolean') this.studyMode = data.studyMode;
-        if (typeof data.soundEnabled === 'boolean') this.soundEnabled = data.soundEnabled;
-
-        if (isMultiPack) {
-            Object.keys(data.packs).forEach(pid => {
-                if (PACK_MAP[pid]) {
-                    this.packs[pid] = data.packs[pid];
-                }
-            });
-            if (typeof data.activePackId === 'string' && PACK_MAP[data.activePackId]) {
-                this.activePackId = data.activePackId;
-            }
-        } else {
-            this.packs[DEFAULT_PACK_ID] = data;
-        }
-
-        if (this.activePack) {
-            this.packs[this.activePackId] = sanitizePackProgress(this.packs[this.activePackId], this.activePack);
-        }
+        const migrated = migrateStateToV5(
+            parsedResult.isMultiPack ? parsedResult.data : { packs: { [DEFAULT_PACK_ID]: parsedResult.data } }
+        );
+        this.soundEnabled = migrated.soundEnabled;
+        this.hideDepleted = migrated.hideDepleted;
+        this.studyMode = migrated.studyMode;
+        Object.keys(migrated.packs).forEach(pid => { this.packs[pid] = migrated.packs[pid]; });
+        const importedVocab = sanitizeVocab(migrated.vocab);
+        Object.keys(importedVocab).forEach(ch => { this.vocab[ch] = importedVocab[ch]; });
+        if (parsedResult.isMultiPack && parsedResult.data.daily) this.daily = sanitizeDailyState(parsedResult.data.daily);
+        if (migrated.activePackId && PACK_MAP[migrated.activePackId]) this.activePackId = migrated.activePackId;
+        if (this.activePack) this.packs[this.activePackId] = sanitizePackProgress(this.packs[this.activePackId], this.activePack);
         this.save();
     }
 }
 
 export const stateModel = new StateModel();
-

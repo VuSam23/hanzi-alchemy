@@ -1,20 +1,13 @@
 import { applyTileLabelVisibility, getTileInnerHtml } from './tile-renderer.js';
 import {
-    animateSuctionClear,
-    applyResonancePull,
-    findClosestTile,
-    findOpenCenterSpot,
-    nextBoundedZ,
-    resetResonanceVisuals,
-    scheduleActiveRecall,
-    stepRepulsion,
-    syncMatchGlow,
-    TILE_H, TILE_W
+    animateSuctionClear, applyResonancePull, captureTileSnapshot, clampTileToRect, findClosestTile, findOpenCenterSpot,
+    isSidebarInteractive, nextBoundedZ, resetResonanceVisuals, scheduleActiveRecall, stepRepulsion,
+    syncDeleteZone, syncMatchGlow, TILE_H, TILE_W
 } from './workspace-physics.js';
 
 export { TILE_H, TILE_W };
 
-const TOUCH_OFFSET_Y = -48;
+const TOUCH_OFFSET_Y = -34;
 const RESONANCE_DIST = 90;
 
 /**
@@ -33,43 +26,17 @@ export class WorkspaceView {
         this.hasActiveRift = false;
     }
 
-    getRect() {
-        return document.getElementById('workspace').getBoundingClientRect();
-    }
-
-    setRiftActive(active) {
-        this.hasActiveRift = Boolean(active);
-        this.updateEmptyWatermark();
-    }
-
+    getRect() { return document.getElementById('workspace').getBoundingClientRect(); }
+    setRiftActive(active) { this.hasActiveRift = Boolean(active); this.updateEmptyWatermark(); }
     updateEmptyWatermark() {
         const wm = document.getElementById('emptyWatermark');
-        if (wm) {
-            wm.style.opacity = (this.tiles.length > 0 || this.hasActiveRift) ? '0' : '1';
-        }
+        if (wm) wm.style.opacity = (this.tiles.length > 0 || this.hasActiveRift) ? '0' : '1';
     }
-
-    findOpenCenterSpot() {
-        return findOpenCenterSpot(this.getRect(), this.tiles);
-    }
-
-    findClosestTile(dragged, maxDist = 68, filterFn = null) {
-        return findClosestTile(this.tiles, dragged, maxDist, filterFn);
-    }
-
-    highlightDropTarget(tileId, active) {
-        const el = document.getElementById(`wtile-${tileId}`);
-        if (el) el.classList.toggle('tile-drop-target', active);
-    }
-
-    highlightResonance(tileId) {
-        const el = document.getElementById(`wtile-${tileId}`);
-        if (el) el.classList.add('tile-resonance');
-    }
-
-    clearResonanceVisuals() {
-        resetResonanceVisuals(this.tiles);
-    }
+    findOpenCenterSpot() { return findOpenCenterSpot(this.getRect(), this.tiles); }
+    findClosestTile(dragged, maxDist = 68, filterFn = null) { return findClosestTile(this.tiles, dragged, maxDist, filterFn); }
+    highlightDropTarget(tileId, active) { document.getElementById(`wtile-${tileId}`)?.classList.toggle('tile-drop-target', active); }
+    highlightResonance(tileId) { document.getElementById(`wtile-${tileId}`)?.classList.add('tile-resonance'); }
+    clearResonanceVisuals() { resetResonanceVisuals(this.tiles); }
 
     runRepulsion() {
         if (this.repulsionRaf) cancelAnimationFrame(this.repulsionRaf);
@@ -136,11 +103,20 @@ export class WorkspaceView {
     }
 
     clearWithSuction() {
-        if (this.tiles.length === 0) return false;
+        if (this.tiles.length === 0) return null;
+        const snapshot = captureTileSnapshot(this.tiles);
         const toRemove = [...this.tiles];
         this.tiles = [];
         animateSuctionClear(toRemove, this.getRect(), () => this.updateEmptyWatermark());
-        return true;
+        return snapshot;
+    }
+
+    restoreSnapshot(pack, snapshot) {
+        if (!pack || !Array.isArray(snapshot) || snapshot.length === 0) return;
+        snapshot.forEach(s => {
+            const item = pack.db[s.char];
+            if (item) this.spawnTile(item, s.x, s.y, true, false);
+        });
     }
 
     shakeAndSeparate(tileA, tileB) {
@@ -191,7 +167,7 @@ export class WorkspaceView {
             el.style.zIndex = tileObj.z;
             el.classList.remove('animate-tile-pop', 'animate-tile-shake');
             this.callbacks.onPickup();
-            el.setPointerCapture(e.pointerId);
+            try { el.setPointerCapture(e.pointerId); } catch {}
 
             let currentHoverTarget = null;
             let currentResonanceTarget = null;
@@ -217,28 +193,16 @@ export class WorkspaceView {
                 el.style.left = `${tileObj.x}px`;
                 el.style.top = `${tileObj.y}px`;
 
-                const overSidebar = ev.clientX >= sbRect.left - 12;
-                sidebar.classList.toggle('sidebar-delete-zone', overSidebar);
-                deleteOverlay.classList.toggle('hidden', !overSidebar);
+                const overSidebar = isSidebarInteractive(sidebar) && ev.clientX >= sbRect.left - 12;
+                syncDeleteZone(sidebar, deleteOverlay, overSidebar);
 
-                if (currentHoverTarget) {
-                    this.highlightDropTarget(currentHoverTarget.id, false);
-                    currentHoverTarget = null;
-                }
-                if (currentResonanceTarget) {
-                    this.clearResonanceVisuals();
-                    el.classList.remove('tile-resonance');
-                    currentResonanceTarget = null;
-                }
-
+                if (currentHoverTarget) { this.highlightDropTarget(currentHoverTarget.id, false); currentHoverTarget = null; }
+                if (currentResonanceTarget) { this.clearResonanceVisuals(); el.classList.remove('tile-resonance'); currentResonanceTarget = null; }
                 if (!overSidebar) {
                     currentHoverTarget = this.findClosestTile(tileObj, 68);
                     if (currentHoverTarget) this.highlightDropTarget(currentHoverTarget.id, true);
-
                     currentResonanceTarget = this.findClosestTile(tileObj, RESONANCE_DIST, (o) => this.callbacks.isUndiscoveredPair(tileObj.char, o.char));
-                    if (currentResonanceTarget) {
-                        applyResonancePull(el, tileObj, currentResonanceTarget);
-                    }
+                    if (currentResonanceTarget) applyResonancePull(el, tileObj, currentResonanceTarget);
                 }
                 const matchTarget = (!overSidebar && currentHoverTarget && this.callbacks.isUndiscoveredPair(tileObj.char, currentHoverTarget.char)) ? currentHoverTarget : null;
                 currentMatchTargetId = syncMatchGlow(el, currentMatchTargetId, matchTarget);
@@ -247,16 +211,14 @@ export class WorkspaceView {
             const onUp = (ev) => {
                 if (longPressTimer) { clearTimeout(longPressTimer); longPressTimer = null; }
                 this.activeDragTileId = null;
-                el.releasePointerCapture(e.pointerId);
+                try { el.releasePointerCapture(e.pointerId); } catch {}
                 el.removeEventListener('pointermove', onMove);
                 el.removeEventListener('pointerup', onUp);
                 el.removeEventListener('pointercancel', onUp);
                 el.classList.remove('tile-dragging', 'tile-resonance');
                 this.clearResonanceVisuals();
                 currentMatchTargetId = syncMatchGlow(el, currentMatchTargetId, null);
-
-                sidebar.classList.remove('sidebar-delete-zone');
-                deleteOverlay.classList.add('hidden');
+                syncDeleteZone(sidebar, deleteOverlay, false);
                 if (currentHoverTarget) this.highlightDropTarget(currentHoverTarget.id, false);
 
                 if (!moved) {
@@ -266,30 +228,19 @@ export class WorkspaceView {
                         this.callbacks.onDuplicate(tileObj);
                     } else {
                         this.lastTapMap.set(tileObj.id, now);
+                        this.callbacks.onTapSpeak?.(tileObj.char);
                     }
                     return;
                 }
-
-                const sbRect = sidebar.getBoundingClientRect();
-                if (ev.clientX >= sbRect.left - 12) {
+                if (isSidebarInteractive(sidebar) && ev.clientX >= sidebar.getBoundingClientRect().left - 12) {
                     this.callbacks.onDropSound();
                     this.removeTile(tileObj.id);
                     return;
                 }
-
-                const wsRect = this.getRect();
-                tileObj.x = Math.max(6, Math.min(wsRect.width - TILE_W - 6, tileObj.x));
-                tileObj.y = Math.max(6, Math.min(wsRect.height - TILE_H - 6, tileObj.y));
-                el.style.left = `${tileObj.x}px`;
-                el.style.top = `${tileObj.y}px`;
-
+                clampTileToRect(tileObj, el, this.getRect());
                 const mergePartner = currentHoverTarget || currentResonanceTarget;
-                if (mergePartner) {
-                    this.callbacks.onAttemptMerge(tileObj, mergePartner);
-                } else {
-                    this.callbacks.onDropSound();
-                    this.runRepulsion();
-                }
+                if (mergePartner) this.callbacks.onAttemptMerge(tileObj, mergePartner);
+                else { this.callbacks.onDropSound(); this.runRepulsion(); }
             };
 
         el.addEventListener('pointermove', onMove);

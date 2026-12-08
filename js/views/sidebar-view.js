@@ -2,7 +2,7 @@ import { getTileInnerHtml, stripAccents } from './tile-renderer.js';
 
 const TILE_W = 104;
 const TILE_H = 112;
-const TOUCH_OFFSET_Y = -48;
+const TOUCH_OFFSET_Y = -34;
 const RESONANCE_DIST = 90;
 
 /**
@@ -128,7 +128,14 @@ export class SidebarView {
                     resonanceTarget = null;
 
                     const wsRect = this.callbacks.getWorkspaceRect();
-                    if (ev.clientX < wsRect.right) {
+                    const sidebar = document.getElementById('sidebar');
+                    const isMobile = window.innerWidth < 640;
+                    const sbRect = sidebar.getBoundingClientRect();
+                    if (isMobile && sidebar.classList.contains('mobile-drawer-open') && ev.clientX < sbRect.left - 8) {
+                        this.callbacks.onCloseMobileDrawer?.();
+                    }
+                    const overBoard = isMobile ? (!sidebar.classList.contains('mobile-drawer-open') || ev.clientX < sbRect.left) : (ev.clientX < wsRect.right);
+                    if (overBoard) {
                         const tempObj = {
                             id: -1,
                             x: ev.clientX - wsRect.left - TILE_W / 2,
@@ -168,7 +175,12 @@ export class SidebarView {
                     this.callbacks.highlightDropTarget(hoverTarget.id, false);
                 }
 
-                if (ev.clientX < wsRect.right + 10) {
+                const sidebar = document.getElementById('sidebar');
+                const isMobile = window.innerWidth < 640;
+                const dropOnBoard = isMobile
+                    ? (!sidebar.classList.contains('mobile-drawer-open') || ev.clientX < sidebar.getBoundingClientRect().left)
+                    : (ev.clientX < wsRect.right + 10);
+                if (dropOnBoard) {
                     const dropX = ev.clientX - wsRect.left - TILE_W / 2;
                     const dropY = (ev.clientY + touchShift) - wsRect.top - TILE_H / 2;
                     this.callbacks.onDropFromSidebar(item.char, dropX, dropY, hoverTarget || resonanceTarget);
@@ -187,14 +199,22 @@ export class SidebarView {
         });
     }
 
-    updateHeader({ unlockedCount, totalChars, xp, activeIngredientCount, hideDepleted, studyMode, soundEnabled, packMeta }) {
+    updateHeader({ unlockedCount, totalChars, daily, baseCount, activeIngredientCount, hideDepleted, studyMode, soundEnabled, packMeta }) {
         const remaining = totalChars - unlockedCount;
         const pct = totalChars > 0 ? Math.round((unlockedCount / totalChars) * 100) : 0;
+        const safeDaily = daily || { count: 0, goal: 10, streak: 0 };
 
         document.getElementById('progressText').textContent = `Mở: ${unlockedCount} / ${totalChars}`;
-        document.getElementById('xpText').textContent = `${xp} XP`;
+        const goalEl = document.getElementById('dailyGoalText');
+        if (goalEl) goalEl.textContent = `Hôm nay: ${safeDaily.count}/${safeDaily.goal}`;
+        const streakEl = document.getElementById('streakText');
+        if (streakEl) streakEl.textContent = `🔥 ${safeDaily.streak}`;
+        const hintEl = document.getElementById('firstRunHint');
+        if (hintEl) hintEl.classList.toggle('hidden', unlockedCount > (baseCount || 5));
         document.getElementById('progressBar').style.width = `${pct}%`;
         document.getElementById('tierBadge').textContent = `${unlockedCount}/${totalChars}`;
+        const drawerBtn = document.getElementById('btnMobileDrawer');
+        if (drawerBtn) drawerBtn.textContent = `📚 ${unlockedCount}/${totalChars}`;
         document.getElementById('soundIcon').textContent = soundEnabled ? '🔊' : '🔇';
 
         if (packMeta) {

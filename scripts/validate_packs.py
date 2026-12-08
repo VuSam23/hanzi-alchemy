@@ -78,6 +78,20 @@ def validate_pack(path: pathlib.Path, valid_icons: set[str], mmah_map: dict[str,
             hsk_val = item.get("hsk")
             if isinstance(hsk_val, bool) or not isinstance(hsk_val, int) or hsk_val not in (1, 2, 3, 4, 5, 6):
                 errors.append(f"{path.name}: Element '{char_key}' has invalid optional 'hsk' ({hsk_val!r})")
+        if "radicals" in item:
+            rads = item.get("radicals")
+            if not isinstance(rads, list) or not all(isinstance(r, str) and r.strip() for r in rads):
+                errors.append(f"{path.name}: Element '{char_key}' has invalid optional 'radicals'")
+        if "phonetic" in item and item.get("phonetic") is not None:
+            if not isinstance(item.get("phonetic"), str) or not item.get("phonetic").strip():
+                errors.append(f"{path.name}: Element '{char_key}' has invalid optional 'phonetic'")
+        ex = item.get("example")
+        if not isinstance(ex, dict) or not isinstance(ex.get("zh"), str) or not isinstance(ex.get("vi"), str) or not ex["zh"].strip() or not ex["vi"].strip() or char_key not in ex["zh"]:
+            errors.append(f"{path.name}: Element '{char_key}' must have valid 'example' containing char")
+        if "pinyinAlt" in item:
+            alts = item.get("pinyinAlt")
+            if not isinstance(alts, list) or not all(isinstance(a, dict) and isinstance(a.get("py"), str) and a["py"].strip() and isinstance(a.get("meaning"), str) and a["meaning"].strip() for a in alts):
+                errors.append(f"{path.name}: Element '{char_key}' has invalid optional 'pinyinAlt'")
 
         icon = (item.get("icon") or "").strip()
         if icon:

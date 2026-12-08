@@ -2,7 +2,12 @@
   "packId": "kitchen",
   "title": "Ẩm Thực & Bếp Núc",
   "description": "Từ 4 nguyên tố bếp cơ bản (Nước, Lửa, Gạo, Rau) chế biến món ăn, thức uống và vị giác HSK 1-2.",
-  "baseElements": ["水", "火", "米", "菜"],
+  "baseElements": [
+    "水",
+    "火",
+    "米",
+    "菜"
+  ],
   "tierLabels": {
     "1": "Tầng 1 (Sơ chế)",
     "2": "Tầng 2 (Món & Thức uống)",
@@ -17,7 +22,16 @@
       "icon": "fluent-emoji-flat:droplet",
       "type": "base",
       "tier": 0,
-      "structure": "Chữ tượng hình dòng nước chảy uốn lượn; khi làm bộ thủ bên trái biến thành 氵."
+      "hsk": 1,
+      "structure": "Chữ tượng hình dòng nước chảy uốn lượn; khi làm bộ thủ bên trái biến thành 氵.",
+      "radicals": [
+        "亅"
+      ],
+      "phonetic": null,
+      "example": {
+        "zh": "每天要多喝水",
+        "vi": "Mỗi ngày cần uống nhiều nước"
+      }
     },
     "火": {
       "char": "火",
@@ -27,7 +41,17 @@
       "icon": "fluent-emoji-flat:fire",
       "type": "base",
       "tier": 0,
-      "structure": "Chữ tượng hình ngọn lửa bập bùng; khi ở đáy chữ biến thành bộ Hỏa 灬."
+      "hsk": 3,
+      "structure": "Chữ tượng hình ngọn lửa bập bùng; khi ở đáy chữ biến thành bộ Hỏa 灬.",
+      "radicals": [
+        "丷",
+        "人"
+      ],
+      "phonetic": null,
+      "example": {
+        "zh": "厨房里有火",
+        "vi": "Trong bếp có lửa"
+      }
     },
     "米": {
       "char": "米",
@@ -37,7 +61,17 @@
       "icon": "fluent-emoji-flat:sheaf-of-rice",
       "type": "base",
       "tier": 0,
-      "structure": "Chữ tượng hình những hạt gạo trắng tách ra từ bông lúa."
+      "hsk": 2,
+      "structure": "Chữ tượng hình những hạt gạo trắng tách ra từ bông lúa.",
+      "radicals": [
+        "丷",
+        "木"
+      ],
+      "phonetic": null,
+      "example": {
+        "zh": "厨房里还有很多米",
+        "vi": "Trong bếp vẫn còn nhiều gạo"
+      }
     },
     "菜": {
       "char": "菜",
@@ -47,7 +81,17 @@
       "icon": "fluent-emoji-flat:leafy-green",
       "type": "base",
       "tier": 0,
-      "structure": "Bộ Thảo đầu 艹 (cây cỏ) + 采 (hái lượm) → rau xanh hái từ vườn để nấu ăn."
+      "hsk": 1,
+      "structure": "Bộ Thảo đầu 艹 (cây cỏ) + 采 (hái lượm) → rau xanh hái từ vườn để nấu ăn.",
+      "radicals": [
+        "艹",
+        "采"
+      ],
+      "phonetic": "采 cǎi",
+      "example": {
+        "zh": "桌上有三个菜",
+        "vi": "Trên bàn có ba món ăn"
+      }
     },
     "热水": {
       "char": "热水",
@@ -57,8 +101,23 @@
       "icon": "fluent-emoji-flat:thermometer",
       "type": "forged",
       "tier": 1,
-      "recipe": ["水", "火"],
-      "structure": "热 (nóng, có bộ Hỏa 灬) + 水 (nước) → nước được làm nóng lên."
+      "hsk": 2,
+      "recipe": [
+        "水",
+        "火"
+      ],
+      "structure": "热 (nóng, có bộ Hỏa 灬) + 水 (nước) → nước được làm nóng lên.",
+      "radicals": [
+        "灬",
+        "执",
+        "水",
+        "亅"
+      ],
+      "phonetic": null,
+      "example": {
+        "zh": "我喝了一杯热水",
+        "vi": "Tôi uống một cốc nước nóng"
+      }
     },
     "米饭": {
       "char": "米饭",
@@ -68,8 +127,24 @@
       "icon": "fluent-emoji-flat:cooked-rice",
       "type": "forged",
       "tier": 1,
-      "recipe": ["米", "火"],
-      "structure": "米 (gạo) + 饭 (bộ Thực 饣 chỉ đồ ăn + 反) → gạo nấu chín thành cơm."
+      "hsk": 1,
+      "recipe": [
+        "米",
+        "火"
+      ],
+      "structure": "米 (gạo) + 饭 (bộ Thực 饣 chỉ đồ ăn + 反) → gạo nấu chín thành cơm.",
+      "radicals": [
+        "米",
+        "丷",
+        "木",
+        "饣",
+        "反"
+      ],
+      "phonetic": "反 fǎn",
+      "example": {
+        "zh": "中午我吃米饭",
+        "vi": "Buổi trưa tôi ăn cơm"
+      }
     },
     "粥": {
       "char": "粥",
@@ -79,8 +154,21 @@
       "icon": "fluent-emoji-flat:bowl-with-spoon",
       "type": "forged",
       "tier": 1,
-      "recipe": ["米", "水"],
-      "structure": "Chữ 米 (gạo) nằm giữa hai bộ Cung 弓 tượng trưng hơi nước cuộn quanh nồi cháo."
+      "hsk": 4,
+      "recipe": [
+        "米",
+        "水"
+      ],
+      "structure": "Chữ 米 (gạo) nằm giữa hai bộ Cung 弓 tượng trưng hơi nước cuộn quanh nồi cháo.",
+      "radicals": [
+        "弓",
+        "米"
+      ],
+      "phonetic": null,
+      "example": {
+        "zh": "早上我喝白粥",
+        "vi": "Buổi sáng tôi ăn cháo trắng"
+      }
     },
     "汤": {
       "char": "汤",
@@ -90,8 +178,21 @@
       "icon": "fluent-emoji-flat:pot-of-food",
       "type": "forged",
       "tier": 1,
-      "recipe": ["菜", "水"],
-      "structure": "Bộ Thủy 氵 (nước) + phần phải rút gọn từ 昜 → nước dùng nấu cùng rau củ thành canh."
+      "hsk": 3,
+      "recipe": [
+        "菜",
+        "水"
+      ],
+      "structure": "Bộ Thủy 氵 (nước) + phần phải rút gọn từ 昜 → nước dùng nấu cùng rau củ thành canh.",
+      "radicals": [
+        "氵",
+        "昜"
+      ],
+      "phonetic": null,
+      "example": {
+        "zh": "爸爸喜欢喝热汤",
+        "vi": "Bố thích uống canh nóng"
+      }
     },
     "炒菜": {
       "char": "炒菜",
@@ -101,8 +202,23 @@
       "icon": "fluent-emoji-flat:shallow-pan-of-food",
       "type": "forged",
       "tier": 1,
-      "recipe": ["菜", "火"],
-      "structure": "炒 (bộ Hỏa 火 + 少 ít) + 菜 (rau) → đảo nhanh rau trên lửa lớn."
+      "hsk": 3,
+      "recipe": [
+        "菜",
+        "火"
+      ],
+      "structure": "炒 (bộ Hỏa 火 + 少 ít) + 菜 (rau) → đảo nhanh rau trên lửa lớn.",
+      "radicals": [
+        "火",
+        "少",
+        "艹",
+        "采"
+      ],
+      "phonetic": "采 cǎi",
+      "example": {
+        "zh": "爸爸很会炒菜",
+        "vi": "Bố rất biết xào rau"
+      }
     },
     "面": {
       "char": "面",
@@ -112,8 +228,20 @@
       "icon": "fluent-emoji-flat:flatbread",
       "type": "forged",
       "tier": 1,
-      "recipe": ["米", "米"],
-      "structure": "Phồn thể là 麵 (bộ Mạch 麦 chỉ lúa mì + 面 mượn âm); giản thể rút gọn thành 面 — bột mì mịn để làm bánh, sợi mì."
+      "hsk": 2,
+      "recipe": [
+        "米",
+        "米"
+      ],
+      "structure": "Phồn thể là 麵 (bộ Mạch 麦 chỉ lúa mì + 面 mượn âm); giản thể rút gọn thành 面 — bột mì mịn để làm bánh, sợi mì.",
+      "radicals": [
+        "面"
+      ],
+      "phonetic": null,
+      "example": {
+        "zh": "这是白面粉",
+        "vi": "Đây là bột mì trắng"
+      }
     },
     "盐": {
       "char": "盐",
@@ -123,8 +251,21 @@
       "icon": "fluent-emoji-flat:salt",
       "type": "forged",
       "tier": 1,
-      "recipe": ["水", "水"],
-      "structure": "Bên dưới có bộ Mãnh 皿 (chậu đựng) → kết tinh từ nước biển thành hạt muối."
+      "hsk": 4,
+      "recipe": [
+        "水",
+        "水"
+      ],
+      "structure": "Bên dưới có bộ Mãnh 皿 (chậu đựng) → kết tinh từ nước biển thành hạt muối.",
+      "radicals": [
+        "圤",
+        "皿"
+      ],
+      "phonetic": null,
+      "example": {
+        "zh": "炒菜要放一点盐",
+        "vi": "Xào rau cần cho một chút muối"
+      }
     },
     "辣": {
       "char": "辣",
@@ -134,8 +275,21 @@
       "icon": "fluent-emoji-flat:hot-pepper",
       "type": "forged",
       "tier": 1,
-      "recipe": ["火", "火"],
-      "structure": "Bộ Tân 辛 (vị cay) + 束 (bó lại) → vị cay nồng cháy lưỡi như lửa."
+      "hsk": 3,
+      "recipe": [
+        "火",
+        "火"
+      ],
+      "structure": "Bộ Tân 辛 (vị cay) + 束 (bó lại) → vị cay nồng cháy lưỡi như lửa.",
+      "radicals": [
+        "辛",
+        "束"
+      ],
+      "phonetic": null,
+      "example": {
+        "zh": "四川菜非常辣",
+        "vi": "Món Tứ Xuyên rất cay"
+      }
     },
     "水果": {
       "char": "水果",
@@ -145,8 +299,23 @@
       "icon": "fluent-emoji-flat:red-apple",
       "type": "forged",
       "tier": 1,
-      "recipe": ["菜", "菜"],
-      "structure": "水 (mọng nước) + 果 (trái trên cây 木) → hoa quả tươi ngọt."
+      "hsk": 1,
+      "recipe": [
+        "菜",
+        "菜"
+      ],
+      "structure": "水 (mọng nước) + 果 (trái trên cây 木) → hoa quả tươi ngọt.",
+      "radicals": [
+        "水",
+        "亅",
+        "木",
+        "田"
+      ],
+      "phonetic": null,
+      "example": {
+        "zh": "多吃水果很好",
+        "vi": "Ăn nhiều trái cây rất tốt"
+      }
     },
     "开水": {
       "char": "开水",
@@ -156,8 +325,22 @@
       "icon": "fluent-emoji-flat:teapot",
       "type": "forged",
       "tier": 2,
-      "recipe": ["热水", "火"],
-      "structure": "开 (mở/nổi bọt sôi) + 水 (nước) → nước nóng đun tiếp trên lửa đến khi sôi sục."
+      "hsk": 3,
+      "recipe": [
+        "热水",
+        "火"
+      ],
+      "structure": "开 (mở/nổi bọt sôi) + 水 (nước) → nước nóng đun tiếp trên lửa đến khi sôi sục.",
+      "radicals": [
+        "廾",
+        "水",
+        "亅"
+      ],
+      "phonetic": null,
+      "example": {
+        "zh": "杯里有热开水",
+        "vi": "Trong cốc có nước sôi nóng"
+      }
     },
     "茶": {
       "char": "茶",
@@ -167,8 +350,22 @@
       "icon": "fluent-emoji-flat:teacup-without-handle",
       "type": "forged",
       "tier": 2,
-      "recipe": ["菜", "开水"],
-      "structure": "Bộ Thảo đầu 艹 (lá) + 人 (người) + 木 (cây) → lá trà hãm với nước sôi."
+      "hsk": 1,
+      "recipe": [
+        "菜",
+        "开水"
+      ],
+      "structure": "Bộ Thảo đầu 艹 (lá) + 人 (người) + 木 (cây) → lá trà hãm với nước sôi.",
+      "radicals": [
+        "艹",
+        "人",
+        "木"
+      ],
+      "phonetic": null,
+      "example": {
+        "zh": "爷爷喜欢喝茶",
+        "vi": "Ông nội thích uống trà"
+      }
     },
     "果汁": {
       "char": "果汁",
@@ -178,8 +375,23 @@
       "icon": "fluent-emoji-flat:beverage-box",
       "type": "forged",
       "tier": 2,
-      "recipe": ["水果", "水"],
-      "structure": "果 (trái cây) + 汁 (bộ Thủy 氵 + 十) → nước cốt ép từ trái cây tươi."
+      "hsk": 3,
+      "recipe": [
+        "水果",
+        "水"
+      ],
+      "structure": "果 (trái cây) + 汁 (bộ Thủy 氵 + 十) → nước cốt ép từ trái cây tươi.",
+      "radicals": [
+        "木",
+        "田",
+        "氵",
+        "十"
+      ],
+      "phonetic": null,
+      "example": {
+        "zh": "妹妹喜欢喝果汁",
+        "vi": "Em gái thích uống nước ép"
+      }
     },
     "糖": {
       "char": "糖",
@@ -189,8 +401,21 @@
       "icon": "fluent-emoji-flat:candy",
       "type": "forged",
       "tier": 2,
-      "recipe": ["水果", "开水"],
-      "structure": "Bộ Mễ 米 (tinh thể hạt) + 唐 (mượn âm) → tinh thể ngọt cô đặc từ mía và quả."
+      "hsk": 3,
+      "recipe": [
+        "水果",
+        "开水"
+      ],
+      "structure": "Bộ Mễ 米 (tinh thể hạt) + 唐 (mượn âm) → tinh thể ngọt cô đặc từ mía và quả.",
+      "radicals": [
+        "米",
+        "唐"
+      ],
+      "phonetic": "唐 táng",
+      "example": {
+        "zh": "少吃一点糖吧",
+        "vi": "Ăn ít đường lại một chút nhé"
+      }
     },
     "甜": {
       "char": "甜",
@@ -200,8 +425,21 @@
       "icon": "fluent-emoji-flat:honey-pot",
       "type": "forged",
       "tier": 2,
-      "recipe": ["糖", "糖"],
-      "structure": "Bộ Thiệt 舌 (cái lưỡi) + 甘 (ngọt lịm) → đầu lưỡi nếm thấy vị ngọt."
+      "hsk": 3,
+      "recipe": [
+        "糖",
+        "糖"
+      ],
+      "structure": "Bộ Thiệt 舌 (cái lưỡi) + 甘 (ngọt lịm) → đầu lưỡi nếm thấy vị ngọt.",
+      "radicals": [
+        "舌",
+        "甘"
+      ],
+      "phonetic": null,
+      "example": {
+        "zh": "这个西瓜很甜",
+        "vi": "Quả dưa hấu này rất ngọt"
+      }
     },
     "面条": {
       "char": "面条",
@@ -211,8 +449,22 @@
       "icon": "fluent-emoji-flat:steaming-bowl",
       "type": "forged",
       "tier": 2,
-      "recipe": ["面", "水"],
-      "structure": "面 (bột mì) + 条 (sợi dài) → bột nhào nước kéo thành sợi mì."
+      "hsk": 2,
+      "recipe": [
+        "面",
+        "水"
+      ],
+      "structure": "面 (bột mì) + 条 (sợi dài) → bột nhào nước kéo thành sợi mì.",
+      "radicals": [
+        "面",
+        "木",
+        "夂"
+      ],
+      "phonetic": null,
+      "example": {
+        "zh": "姐姐喜欢吃面条",
+        "vi": "Chị gái thích ăn mì sợi"
+      }
     },
     "面包": {
       "char": "面包",
@@ -222,8 +474,22 @@
       "icon": "fluent-emoji-flat:bread",
       "type": "forged",
       "tier": 2,
-      "recipe": ["面", "火"],
-      "structure": "面 (bột mì) + 包 (bọc/ổ) → ổ bánh nướng vàng giòn từ bột mì."
+      "hsk": 2,
+      "recipe": [
+        "面",
+        "火"
+      ],
+      "structure": "面 (bột mì) + 包 (bọc/ổ) → ổ bánh nướng vàng giòn từ bột mì.",
+      "radicals": [
+        "面",
+        "勹",
+        "巳"
+      ],
+      "phonetic": null,
+      "example": {
+        "zh": "早餐我吃面包",
+        "vi": "Bữa sáng tôi ăn bánh mì"
+      }
     },
     "果茶": {
       "char": "果茶",
@@ -233,8 +499,23 @@
       "icon": "fluent-emoji-flat:tropical-drink",
       "type": "forged",
       "tier": 2,
-      "recipe": ["茶", "水果"],
-      "structure": "果 (trái cây) + 茶 (trà) → thức uống thanh mát từ trà pha cùng hoa quả."
+      "hsk": 4,
+      "recipe": [
+        "茶",
+        "水果"
+      ],
+      "structure": "果 (trái cây) + 茶 (trà) → thức uống thanh mát từ trà pha cùng hoa quả.",
+      "radicals": [
+        "木",
+        "田",
+        "艹",
+        "人"
+      ],
+      "phonetic": null,
+      "example": {
+        "zh": "这杯果茶很甜",
+        "vi": "Cốc trà trái cây này rất ngọt"
+      }
     },
     "苦": {
       "char": "苦",
@@ -244,8 +525,21 @@
       "icon": "fluent-emoji-flat:grimacing-face",
       "type": "forged",
       "tier": 2,
-      "recipe": ["菜", "辣"],
-      "structure": "Bộ Thảo đầu 艹 + 古 (cổ/lâu) → thảo mộc vị nồng gắt mang cảm giác đắng."
+      "hsk": 4,
+      "recipe": [
+        "菜",
+        "辣"
+      ],
+      "structure": "Bộ Thảo đầu 艹 + 古 (cổ/lâu) → thảo mộc vị nồng gắt mang cảm giác đắng.",
+      "radicals": [
+        "艹",
+        "古"
+      ],
+      "phonetic": "古 gǔ",
+      "example": {
+        "zh": "中药有点苦",
+        "vi": "Thuốc bắc hơi đắng"
+      }
     },
     "咖啡": {
       "char": "咖啡",
@@ -255,8 +549,22 @@
       "icon": "fluent-emoji-flat:hot-beverage",
       "type": "forged",
       "tier": 2,
-      "recipe": ["开水", "苦"],
-      "structure": "Hai chữ đều mang bộ Khẩu 口 dùng để phiên âm thức uống đắng thơm."
+      "hsk": 2,
+      "recipe": [
+        "开水",
+        "苦"
+      ],
+      "structure": "Hai chữ đều mang bộ Khẩu 口 dùng để phiên âm thức uống đắng thơm.",
+      "radicals": [
+        "口",
+        "加",
+        "非"
+      ],
+      "phonetic": "非 fēi",
+      "example": {
+        "zh": "我想喝热咖啡",
+        "vi": "Tôi muốn uống cà phê nóng"
+      }
     },
     "咸": {
       "char": "咸",
@@ -266,8 +574,21 @@
       "icon": "fluent-emoji-flat:pretzel",
       "type": "forged",
       "tier": 2,
-      "recipe": ["盐", "水"],
-      "structure": "Gồm bộ Qua 戈 và 口 (miệng) tạo chữ Hàm; phồn thể là 鹹 (bộ Lỗ 鹵 chỉ muối mỏ + 咸)."
+      "hsk": 4,
+      "recipe": [
+        "盐",
+        "水"
+      ],
+      "structure": "Gồm bộ Qua 戈 và 口 (miệng) tạo chữ Hàm; phồn thể là 鹹 (bộ Lỗ 鹵 chỉ muối mỏ + 咸).",
+      "radicals": [
+        "戊",
+        "口"
+      ],
+      "phonetic": null,
+      "example": {
+        "zh": "这个汤有点咸",
+        "vi": "Bát canh này hơi mặn"
+      }
     },
     "炒饭": {
       "char": "炒饭",
@@ -277,8 +598,23 @@
       "icon": "fluent-emoji-flat:curry-rice",
       "type": "forged",
       "tier": 2,
-      "recipe": ["米饭", "火"],
-      "structure": "炒 (chiên/rang bằng lửa) + 饭 (cơm) → cơm rang săn hạt thơm lừng."
+      "hsk": 3,
+      "recipe": [
+        "米饭",
+        "火"
+      ],
+      "structure": "炒 (chiên/rang bằng lửa) + 饭 (cơm) → cơm rang săn hạt thơm lừng.",
+      "radicals": [
+        "火",
+        "少",
+        "饣",
+        "反"
+      ],
+      "phonetic": "反 fǎn",
+      "example": {
+        "zh": "蛋炒饭真香",
+        "vi": "Cơm rang trứng thật thơm"
+      }
     },
     "包子": {
       "char": "包子",
@@ -288,8 +624,23 @@
       "icon": "fluent-emoji-flat:stuffed-flatbread",
       "type": "forged",
       "tier": 2,
-      "recipe": ["面", "菜"],
-      "structure": "包 (bọc nhân bên trong) + 子 → vỏ bột mì bọc nhân rau hấp chín."
+      "hsk": 3,
+      "recipe": [
+        "面",
+        "菜"
+      ],
+      "structure": "包 (bọc nhân bên trong) + 子 → vỏ bột mì bọc nhân rau hấp chín.",
+      "radicals": [
+        "勹",
+        "巳",
+        "子",
+        "了"
+      ],
+      "phonetic": null,
+      "example": {
+        "zh": "我爱吃热包子",
+        "vi": "Tôi thích ăn bánh bao nóng"
+      }
     },
     "饺子": {
       "char": "饺子",
@@ -299,8 +650,23 @@
       "icon": "fluent-emoji-flat:dumpling",
       "type": "forged",
       "tier": 2,
-      "recipe": ["面", "汤"],
-      "structure": "饺 gồm bộ Thực 饣 (đồ ăn) + 交 → bánh bột gói nhân hình bán nguyệt."
+      "hsk": 3,
+      "recipe": [
+        "面",
+        "汤"
+      ],
+      "structure": "饺 gồm bộ Thực 饣 (đồ ăn) + 交 → bánh bột gói nhân hình bán nguyệt.",
+      "radicals": [
+        "饣",
+        "交",
+        "子",
+        "了"
+      ],
+      "phonetic": "交 jiāo",
+      "example": {
+        "zh": "过年大家吃饺子",
+        "vi": "Tết mọi người ăn sủi cảo"
+      }
     },
     "蛋糕": {
       "char": "蛋糕",
@@ -310,8 +676,23 @@
       "icon": "fluent-emoji-flat:shortcake",
       "type": "forged",
       "tier": 3,
-      "recipe": ["面包", "糖"],
-      "structure": "蛋 (trứng) + 糕 (bánh mềm xốp, có bộ Mễ 米) → bánh ngọt mềm mịn."
+      "hsk": 3,
+      "recipe": [
+        "面包",
+        "糖"
+      ],
+      "structure": "蛋 (trứng) + 糕 (bánh mềm xốp, có bộ Mễ 米) → bánh ngọt mềm mịn.",
+      "radicals": [
+        "虫",
+        "疋",
+        "米",
+        "羔"
+      ],
+      "phonetic": null,
+      "example": {
+        "zh": "生日要吃蛋糕",
+        "vi": "Sinh nhật phải ăn bánh kem"
+      }
     },
     "火锅": {
       "char": "火锅",
@@ -321,8 +702,24 @@
       "icon": "fluent-emoji-flat:fondue",
       "type": "forged",
       "tier": 3,
-      "recipe": ["汤", "火"],
-      "structure": "火 (lửa đun liên tục) + 锅 (nồi, bộ Kim 钅) → nồi nước dùng sôi sùng sục."
+      "hsk": 4,
+      "recipe": [
+        "汤",
+        "火"
+      ],
+      "structure": "火 (lửa đun liên tục) + 锅 (nồi, bộ Kim 钅) → nồi nước dùng sôi sùng sục.",
+      "radicals": [
+        "火",
+        "丷",
+        "人",
+        "钅",
+        "呙"
+      ],
+      "phonetic": null,
+      "example": {
+        "zh": "冬天适合吃火锅",
+        "vi": "Mùa đông hợp ăn lẩu"
+      }
     },
     "锅巴": {
       "char": "锅巴",
@@ -332,8 +729,22 @@
       "icon": "fluent-emoji-flat:rice-cracker",
       "type": "forged",
       "tier": 3,
-      "recipe": ["炒饭", "火"],
-      "structure": "锅 (cái nồi, bộ Kim 钅) + 巴 (bám dính) → lớp cơm giòn rụm cháy cạnh dưới đáy nồi."
+      "hsk": 5,
+      "recipe": [
+        "炒饭",
+        "火"
+      ],
+      "structure": "锅 (cái nồi, bộ Kim 钅) + 巴 (bám dính) → lớp cơm giòn rụm cháy cạnh dưới đáy nồi.",
+      "radicals": [
+        "钅",
+        "呙",
+        "巳"
+      ],
+      "phonetic": null,
+      "example": {
+        "zh": "我很爱吃脆锅巴",
+        "vi": "Tôi rất thích ăn cơm cháy giòn"
+      }
     },
     "炒面": {
       "char": "炒面",
@@ -343,8 +754,22 @@
       "icon": "fluent-emoji-flat:takeout-box",
       "type": "forged",
       "tier": 3,
-      "recipe": ["炒菜", "面条"],
-      "structure": "炒 (xào trên lửa, bộ Hỏa 火) + 面 (sợi mì) → món mì xào thơm nóng."
+      "hsk": 4,
+      "recipe": [
+        "炒菜",
+        "面条"
+      ],
+      "structure": "炒 (xào trên lửa, bộ Hỏa 火) + 面 (sợi mì) → món mì xào thơm nóng.",
+      "radicals": [
+        "火",
+        "少",
+        "面"
+      ],
+      "phonetic": null,
+      "example": {
+        "zh": "我点了一盘炒面",
+        "vi": "Tôi gọi một đĩa mì xào"
+      }
     },
     "糖水": {
       "char": "糖水",
@@ -354,8 +779,23 @@
       "icon": "fluent-emoji-flat:shaved-ice",
       "type": "forged",
       "tier": 3,
-      "recipe": ["糖", "水"],
-      "structure": "糖 (đường) + 水 (nước) → món chè nước ngọt thanh giải nhiệt."
+      "hsk": 4,
+      "recipe": [
+        "糖",
+        "水"
+      ],
+      "structure": "糖 (đường) + 水 (nước) → món chè nước ngọt thanh giải nhiệt.",
+      "radicals": [
+        "米",
+        "唐",
+        "水",
+        "亅"
+      ],
+      "phonetic": "唐 táng",
+      "example": {
+        "zh": "妈妈煮了红豆糖水",
+        "vi": "Mẹ nấu chè đậu đỏ ngọt"
+      }
     },
     "米汤": {
       "char": "米汤",
@@ -365,8 +805,24 @@
       "icon": "fluent-emoji-flat:glass-of-milk",
       "type": "forged",
       "tier": 3,
-      "recipe": ["粥", "水"],
-      "structure": "米 (gạo) + 汤 (nước nấu) → phần nước sánh ngọt chắt từ nồi cơm/cháo."
+      "hsk": 5,
+      "recipe": [
+        "粥",
+        "水"
+      ],
+      "structure": "米 (gạo) + 汤 (nước nấu) → phần nước sánh ngọt chắt từ nồi cơm/cháo.",
+      "radicals": [
+        "米",
+        "丷",
+        "木",
+        "氵",
+        "昜"
+      ],
+      "phonetic": null,
+      "example": {
+        "zh": "小孩爱喝米汤",
+        "vi": "Trẻ nhỏ thích uống nước cơm"
+      }
     },
     "好吃": {
       "char": "好吃",
@@ -376,8 +832,23 @@
       "icon": "fluent-emoji-flat:face-savoring-food",
       "type": "forged",
       "tier": 3,
-      "recipe": ["炒饭", "饺子"],
-      "structure": "好 (tốt) + 吃 (ăn, có bộ Khẩu 口) → món ăn thơm ngon tuyệt hảo."
+      "hsk": 2,
+      "recipe": [
+        "炒饭",
+        "饺子"
+      ],
+      "structure": "好 (tốt) + 吃 (ăn, có bộ Khẩu 口) → món ăn thơm ngon tuyệt hảo.",
+      "radicals": [
+        "女",
+        "子",
+        "口",
+        "乞"
+      ],
+      "phonetic": null,
+      "example": {
+        "zh": "妈妈做的菜好吃",
+        "vi": "Món mẹ nấu rất ngon"
+      }
     },
     "好喝": {
       "char": "好喝",
@@ -387,8 +858,23 @@
       "icon": "fluent-emoji-flat:clinking-glasses",
       "type": "forged",
       "tier": 3,
-      "recipe": ["果茶", "果汁"],
-      "structure": "好 (tốt) + 喝 (uống, có bộ Khẩu 口) → thức uống giải khát ngon miệng."
+      "hsk": 2,
+      "recipe": [
+        "果茶",
+        "果汁"
+      ],
+      "structure": "好 (tốt) + 喝 (uống, có bộ Khẩu 口) → thức uống giải khát ngon miệng.",
+      "radicals": [
+        "女",
+        "子",
+        "口",
+        "曷"
+      ],
+      "phonetic": null,
+      "example": {
+        "zh": "这杯茶真好喝",
+        "vi": "Chén trà này uống thật ngon"
+      }
     }
   }
 }

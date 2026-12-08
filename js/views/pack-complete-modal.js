@@ -1,5 +1,6 @@
 import { PACK_REGISTRY } from '../config/packs.js';
 import { loadPack } from '../services/pack-service.js';
+import { closeModalWithFocus, openModalWithFocus } from './settings-modal.js';
 
 let completeTimer = null;
 
@@ -18,8 +19,7 @@ export function isPackCompleteOpen() {
 export function closePackCompleteModal() {
     const modal = document.getElementById('packCompleteModal');
     if (!modal) return;
-    modal.classList.add('hidden');
-    modal.classList.remove('flex');
+    closeModalWithFocus(modal);
 }
 
 async function findNextIncompletePack(currentPackId, getPackSummary) {
@@ -45,12 +45,13 @@ async function findNextIncompletePack(currentPackId, getPackSummary) {
 export function schedulePackCompleteCheck({
     pack,
     unlockedCount,
-    xp,
+    daily,
     shownSet,
     getActivePackId,
     getPackSummary,
     audioService,
-    onSwitchPack
+    onSwitchPack,
+    onOpenFeedback
 }) {
     if (!pack || unlockedCount < pack.totalChars || shownSet.has(pack.packId)) return;
     cancelPackCompleteTimer();
@@ -73,8 +74,8 @@ export function schedulePackCompleteCheck({
                 <div class="text-base font-black text-amber-300 mt-0.5">${unlockedCount}/${pack.totalChars}</div>
             </div>
             <div class="rounded-2xl bg-white/5 border border-emerald-400/25 p-2.5">
-                <div class="text-[10px] text-purple-200/75 font-semibold">Tổng XP gói</div>
-                <div class="text-base font-black text-emerald-300 mt-0.5">${xp} XP</div>
+                <div class="text-[10px] text-purple-200/75 font-semibold">Mục tiêu hôm nay</div>
+                <div class="text-base font-black text-emerald-300 mt-0.5">${(daily?.count ?? 0)}/${(daily?.goal ?? 10)} • 🔥 ${(daily?.streak ?? 0)}</div>
             </div>
         `;
 
@@ -97,9 +98,15 @@ export function schedulePackCompleteCheck({
         }
 
         stayBtn.onclick = () => closePackCompleteModal();
+        const fbBtn = document.getElementById('btnPackFeedback');
+        if (fbBtn) {
+            fbBtn.onclick = () => {
+                closePackCompleteModal();
+                if (onOpenFeedback) onOpenFeedback();
+            };
+        }
         if (audioService) audioService.playSFX('quest');
-        modal.classList.remove('hidden');
-        modal.classList.add('flex');
+        openModalWithFocus(modal);
     }, 1500);
 }
 

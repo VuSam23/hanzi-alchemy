@@ -1,8 +1,9 @@
 import { DEFAULT_PACK_ID, PACK_MAP } from '../config/packs.js';
+import { CURRENT_SCHEMA_VERSION } from '../models/state-migrate.js';
 
 const STORAGE_KEY = 'hanzi_alchemy_state_v2';
 const LEGACY_STORAGE_KEY = 'hanzi_concept_alchemy_v1';
-export const CURRENT_SCHEMA_VERSION = 4;
+export { CURRENT_SCHEMA_VERSION };
 const MAX_BACKUP_BYTES = 1024 * 1024;
 const FORBIDDEN_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
 
@@ -100,13 +101,14 @@ export function parseBackupFile(file) {
                     throw new Error('Invalid JSON object');
                 }
 
-                // Multi-pack format (v4+)
+                // Multi-pack format (v4 / v5)
                 if (parsed.packs && typeof parsed.packs === 'object' && !Array.isArray(parsed.packs)) {
                     const validPacks = {};
                     Object.keys(parsed.packs).forEach(pid => {
+                        const rawP = parsed.packs[pid];
                         if (!FORBIDDEN_KEYS.has(pid) && Object.prototype.hasOwnProperty.call(PACK_MAP, pid)
-                            && parsed.packs[pid] && Array.isArray(parsed.packs[pid].unlocked)) {
-                            validPacks[pid] = parsed.packs[pid];
+                            && rawP && (Array.isArray(rawP.discovered) || Array.isArray(rawP.unlocked))) {
+                            validPacks[pid] = rawP;
                         }
                     });
                     if (Object.keys(validPacks).length === 0) {

@@ -42,18 +42,17 @@ export function getTileInnerHtml(item, {
             : `<span class="shrink-0 text-[9px] font-extrabold text-emerald-300 bg-emerald-500/20 border border-emerald-400/35 px-1.5 py-0.5 rounded-full">✓ Xong</span>`;
 
         return `
-            <div class="flex items-center gap-1.5 sm:gap-2.5 w-full min-w-0 py-1 px-1">
+            <div class="flex items-center gap-2 sm:gap-2.5 w-full min-w-0 py-1 px-1">
                 <div class="w-[42px] h-[42px] flex items-center justify-center shrink-0">
                     ${renderIconHtml(item.icon, 42, 'el-icon pointer-events-none')}
                 </div>
                 <div class="min-w-0 flex-1 text-left">
-                    <div class="flex items-center justify-between gap-1">
-                        <span class="text-xs sm:text-[13px] font-extrabold text-amber-50 truncate">${item.meaning}</span>
+                    <div class="flex items-start justify-between gap-1.5">
+                        <span class="sidebar-meaning text-xs sm:text-[13px] font-extrabold text-amber-50 leading-snug">${item.meaning}</span>
                         ${statusBadge}
                     </div>
-                    <div class="flex items-baseline gap-1.5 leading-none mt-1">
-                        <span class="font-hanzi ${isMultiChar ? 'text-[15px]' : 'text-[18px]'} font-black text-purple-100 hanzi-text-shadow shrink-0">${item.char}</span>
-                        <span class="text-[11px] font-bold ${pinyinColor} truncate">${item.pinyin}</span>
+                    <div class="leading-none mt-1">
+                        <span class="font-hanzi ${isMultiChar ? 'text-[15px]' : 'text-[17px]'} font-black text-purple-100 hanzi-text-shadow">${item.char}</span>
                     </div>
                 </div>
             </div>
@@ -65,15 +64,13 @@ export function getTileInnerHtml(item, {
         : (isMultiChar ? 'text-[17px]' : 'text-[21px]');
 
     return `
-        <div class="w-[64px] h-[64px] flex items-center justify-center pointer-events-none">
-            ${renderIconHtml(item.icon, 64, 'el-icon pointer-events-none')}
+        <div class="relative w-[64px] h-[64px] flex items-center justify-center pointer-events-none">
+            ${renderIconHtml(item.icon, 60, 'el-icon pointer-events-none')}
+            <span class="pinyin-label absolute -top-1 -right-2 px-1.5 py-0.5 rounded-md bg-[#140618]/90 border border-amber-400/35 text-[9px] font-bold ${pinyinColor} leading-none shadow ${hidePinyin ? 'hidden' : ''}">${item.pinyin}</span>
         </div>
         <div class="text-center leading-tight pointer-events-none mt-0.5 w-full px-0.5">
-            <div class="meaning-label text-[12px] font-extrabold text-amber-50 hanzi-text-shadow truncate ${hideMeaning ? 'hidden' : ''}">${item.meaning}</div>
-            <div class="flex items-baseline justify-center gap-1 leading-none mt-0.5">
-                <span class="hanzi-char-label font-hanzi ${hanziSizeClass} font-black text-amber-200 hanzi-text-shadow transition-all">${item.char}</span>
-                <span class="pinyin-label text-[10px] font-bold ${pinyinColor} hanzi-text-shadow ${hidePinyin ? 'hidden' : ''}">${item.pinyin}</span>
-            </div>
+            <div class="hanzi-char-label font-hanzi ${hanziSizeClass} font-black text-amber-200 hanzi-text-shadow leading-none transition-all">${item.char}</div>
+            <div class="meaning-label text-[11px] font-extrabold text-amber-50 hanzi-text-shadow truncate mt-0.5 ${hideMeaning ? 'hidden' : ''}">${item.meaning}</div>
         </div>
     `;
 }

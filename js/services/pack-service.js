@@ -1,4 +1,4 @@
-import { getPackMeta, PACK_MAP } from '../config/packs.js';
+import { getPackMeta, PACK_MAP, PACK_REGISTRY } from '../config/packs.js';
 
 const packCache = new Map();
 
@@ -74,6 +74,47 @@ export async function loadPack(packId) {
  */
 export function getCachedPack(packId) {
     return PACK_MAP[packId] ? (packCache.get(packId) || null) : null;
+}
+
+export async function preloadAllPacks() {
+    await Promise.all(PACK_REGISTRY.map(meta => loadPack(meta.id).catch(() => null)));
+    return getAllCachedPacks();
+}
+
+export function getAllCachedPacks() {
+    return PACK_REGISTRY.map(m => packCache.get(m.id)).filter(Boolean);
+}
+
+/**
+ * Counts unique unlocked words per HSK tier using cached packs + user vocab/discovered sets.
+ */
+export function computeHskCoverage(packsState = {}, vocab = {}) {
+    const hskByChar = {};
+    getAllCachedPacks().forEach(pack => {
+        pack.allKeys.forEach(k => {
+            const hsk = pack.db[k]?.hsk;
+            if (typeof hsk === 'number' && (!hskByChar[k] || hsk < hskByChar[k])) {
+                hskByChar[k] = hsk;
+            }
+        });
+    });
+
+    const uniqueUnlocked = new Set(Object.keys(vocab || {}));
+    PACK_REGISTRY.forEach(meta => {
+        const list = packsState?.[meta.id]?.discovered || packsState?.[meta.id]?.unlocked || [];
+        if (Array.isArray(list)) list.forEach(ch => uniqueUnlocked.add(ch));
+    });
+
+    let hsk1 = 0;
+    let hsk2 = 0;
+    let hsk3Plus = 0;
+    uniqueUnlocked.forEach(ch => {
+        const lvl = hskByChar[ch];
+        if (lvl === 1) hsk1 += 1;
+        else if (lvl === 2) hsk2 += 1;
+        else if (lvl >= 3) hsk3Plus += 1;
+    });
+    return { hsk1, hsk2, hsk3Plus };
 }
 
 /**

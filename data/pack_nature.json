@@ -22,7 +22,16 @@
       "icon": "fluent-emoji-flat:droplet",
       "type": "base",
       "tier": 0,
-      "structure": "Chữ tượng hình dòng nước chảy uốn lượn; khi đứng bên trái chữ khác biến thành bộ 氵 (ba chấm thủy)."
+      "hsk": 1,
+      "structure": "Chữ tượng hình dòng nước chảy uốn lượn; khi đứng bên trái chữ khác biến thành bộ 氵 (ba chấm thủy).",
+      "radicals": [
+        "亅"
+      ],
+      "phonetic": null,
+      "example": {
+        "zh": "每天要多喝水",
+        "vi": "Mỗi ngày cần uống nhiều nước"
+      }
     },
     "火": {
       "char": "火",
@@ -32,7 +41,17 @@
       "icon": "fluent-emoji-flat:fire",
       "type": "base",
       "tier": 0,
-      "structure": "Chữ tượng hình ngọn lửa bập bùng có tia lửa bắn ra hai bên; khi nằm ở đáy chữ đôi khi biến thành 灬."
+      "hsk": 3,
+      "structure": "Chữ tượng hình ngọn lửa bập bùng có tia lửa bắn ra hai bên; khi nằm ở đáy chữ đôi khi biến thành 灬.",
+      "radicals": [
+        "丷",
+        "人"
+      ],
+      "phonetic": null,
+      "example": {
+        "zh": "厨房里有火",
+        "vi": "Trong bếp có lửa"
+      }
     },
     "土": {
       "char": "土",
@@ -42,7 +61,16 @@
       "icon": "fluent-emoji-flat:rock",
       "type": "base",
       "tier": 0,
-      "structure": "Chữ tượng hình mô đất nhô lên trên mặt đất phẳng (nét ngang đáy dài hơn nét ngang trên)."
+      "hsk": 3,
+      "structure": "Chữ tượng hình mô đất nhô lên trên mặt đất phẳng (nét ngang đáy dài hơn nét ngang trên).",
+      "radicals": [
+        "十"
+      ],
+      "phonetic": null,
+      "example": {
+        "zh": "土里长出小草",
+        "vi": "Trong đất mọc ra cỏ non"
+      }
     },
     "风": {
       "char": "风",
@@ -52,7 +80,17 @@
       "icon": "fluent-emoji-flat:wind-face",
       "type": "base",
       "tier": 0,
-      "structure": "Phồn thể 風 mang bộ Trùng 虫 bên trong (người xưa tin gió thổi sinh côn trùng); giản thể gồm khung 几 ôm lấy nét 乂."
+      "hsk": 3,
+      "structure": "Phồn thể 風 mang bộ Trùng 虫 bên trong (người xưa tin gió thổi sinh côn trùng); giản thể gồm khung 几 ôm lấy nét 乂.",
+      "radicals": [
+        "几",
+        "乂"
+      ],
+      "phonetic": null,
+      "example": {
+        "zh": "今天风很大",
+        "vi": "Hôm nay gió rất to"
+      }
     },
     "泥": {
       "char": "泥",
@@ -62,11 +100,21 @@
       "icon": "fluent-emoji-flat:brown-circle",
       "type": "forged",
       "tier": 1,
+      "hsk": 4,
       "recipe": [
         "水",
         "土"
       ],
-      "structure": "Bộ Thủy 氵 (nước) + 尼 (gần kề, mượn âm) → đất thấm nước quyện lại thành bùn nhão."
+      "structure": "Bộ Thủy 氵 (nước) + 尼 (gần kề, mượn âm) → đất thấm nước quyện lại thành bùn nhão.",
+      "radicals": [
+        "氵",
+        "尼"
+      ],
+      "phonetic": "尼 ní",
+      "example": {
+        "zh": "雨后路上都是泥",
+        "vi": "Sau mưa trên đường toàn bùn"
+      }
     },
     "蒸汽": {
       "char": "蒸汽",
@@ -76,11 +124,23 @@
       "icon": "fluent-emoji-flat:hot-springs",
       "type": "forged",
       "tier": 1,
+      "hsk": 5,
       "recipe": [
         "水",
         "火"
       ],
-      "structure": "蒸 (hấp nóng, chứa bộ Hỏa 灬 ở đáy) + 汽 (bộ Thủy 氵 + Khí 气) → hơi nước bốc lên khi gặp nhiệt."
+      "structure": "蒸 (hấp nóng, chứa bộ Hỏa 灬 ở đáy) + 汽 (bộ Thủy 氵 + Khí 气) → hơi nước bốc lên khi gặp nhiệt.",
+      "radicals": [
+        "艹",
+        "烝",
+        "氵",
+        "气"
+      ],
+      "phonetic": null,
+      "example": {
+        "zh": "壶口冒出蒸汽",
+        "vi": "Miệng ấm bốc ra hơi nước"
+      }
     },
     "岩浆": {
       "char": "岩浆",
@@ -90,11 +150,24 @@
       "icon": "fluent-emoji-flat:comet",
       "type": "forged",
       "tier": 1,
+      "hsk": 6,
       "recipe": [
         "土",
         "火"
       ],
-      "structure": "岩 (núi 山 trên đá 石) + 浆 (chất lỏng sánh, có bộ Thủy 水) → đá nung chảy đỏ rực thành dung nham."
+      "structure": "岩 (núi 山 trên đá 石) + 浆 (chất lỏng sánh, có bộ Thủy 水) → đá nung chảy đỏ rực thành dung nham.",
+      "radicals": [
+        "山",
+        "石",
+        "水",
+        "丬",
+        "夕"
+      ],
+      "phonetic": null,
+      "example": {
+        "zh": "火山喷出岩浆",
+        "vi": "Núi lửa phun ra dung nham"
+      }
     },
     "山": {
       "char": "山",
@@ -104,11 +177,20 @@
       "icon": "fluent-emoji-flat:mountain",
       "type": "forged",
       "tier": 1,
+      "hsk": 3,
       "recipe": [
         "土",
         "土"
       ],
-      "structure": "Chữ tượng hình ba đỉnh núi nhấp nhô vươn cao lên bầu trời."
+      "structure": "Chữ tượng hình ba đỉnh núi nhấp nhô vươn cao lên bầu trời.",
+      "radicals": [
+        "凵"
+      ],
+      "phonetic": null,
+      "example": {
+        "zh": "我们去爬山吧",
+        "vi": "Chúng ta đi leo núi nhé"
+      }
     },
     "大海": {
       "char": "大海",
@@ -118,11 +200,23 @@
       "icon": "fluent-emoji-flat:water-wave",
       "type": "forged",
       "tier": 1,
+      "hsk": 2,
       "recipe": [
         "水",
         "水"
       ],
-      "structure": "大 (to lớn) + 海 (bộ Thủy 氵 + 每 mỗi/mọi) → nơi muôn dòng nước lớn tụ về thành biển cả."
+      "structure": "大 (to lớn) + 海 (bộ Thủy 氵 + 每 mỗi/mọi) → nơi muôn dòng nước lớn tụ về thành biển cả.",
+      "radicals": [
+        "大",
+        "人",
+        "氵",
+        "每"
+      ],
+      "phonetic": null,
+      "example": {
+        "zh": "我很喜欢大海",
+        "vi": "Tôi rất thích biển cả"
+      }
     },
     "烟": {
       "char": "烟",
@@ -132,11 +226,21 @@
       "icon": "fluent-emoji-flat:fog",
       "type": "forged",
       "tier": 1,
+      "hsk": 4,
       "recipe": [
         "火",
         "风"
       ],
-      "structure": "Bộ Hỏa 火 (lửa) + chữ 因 (mượn âm) → làn khói bay lên từ ngọn lửa."
+      "structure": "Bộ Hỏa 火 (lửa) + chữ 因 (mượn âm) → làn khói bay lên từ ngọn lửa.",
+      "radicals": [
+        "火",
+        "因"
+      ],
+      "phonetic": "因 yīn",
+      "example": {
+        "zh": "远处有白烟",
+        "vi": "Đằng xa có khói trắng"
+      }
     },
     "尘": {
       "char": "尘",
@@ -146,11 +250,21 @@
       "icon": "fluent-emoji-flat:dashing-away",
       "type": "forged",
       "tier": 1,
+      "hsk": 5,
       "recipe": [
         "土",
         "风"
       ],
-      "structure": "Chữ 小 (nhỏ bé) nằm trên bộ Thổ 土 (đất) → những hạt đất nhỏ li ti bay trong gió là bụi."
+      "structure": "Chữ 小 (nhỏ bé) nằm trên bộ Thổ 土 (đất) → những hạt đất nhỏ li ti bay trong gió là bụi.",
+      "radicals": [
+        "小",
+        "土"
+      ],
+      "phonetic": null,
+      "example": {
+        "zh": "桌子上有很多尘",
+        "vi": "Trên bàn có nhiều bụi"
+      }
     },
     "云": {
       "char": "云",
@@ -160,11 +274,21 @@
       "icon": "fluent-emoji-flat:cloud",
       "type": "forged",
       "tier": 1,
+      "hsk": 3,
       "recipe": [
         "水",
         "风"
       ],
-      "structure": "Nét ngang trên chỉ bầu trời, phần 厶 bên dưới mô phỏng làn mây cuộn tròn trôi lơ lửng."
+      "structure": "Nét ngang trên chỉ bầu trời, phần 厶 bên dưới mô phỏng làn mây cuộn tròn trôi lơ lửng.",
+      "radicals": [
+        "二",
+        "厶"
+      ],
+      "phonetic": null,
+      "example": {
+        "zh": "天上有白云",
+        "vi": "Trên trời có mây trắng"
+      }
     },
     "雨": {
       "char": "雨",
@@ -174,11 +298,20 @@
       "icon": "fluent-emoji-flat:cloud-with-rain",
       "type": "forged",
       "tier": 2,
+      "hsk": 1,
       "recipe": [
         "云",
         "水"
       ],
-      "structure": "Khung trên là bầu trời và đám mây, 4 chấm bên trong tượng trưng những giọt mưa rơi xuống."
+      "structure": "Khung trên là bầu trời và đám mây, 4 chấm bên trong tượng trưng những giọt mưa rơi xuống.",
+      "radicals": [
+        "帀"
+      ],
+      "phonetic": null,
+      "example": {
+        "zh": "外面正在下雨",
+        "vi": "Bên ngoài trời đang mưa"
+      }
     },
     "冷": {
       "char": "冷",
@@ -188,11 +321,21 @@
       "icon": "fluent-emoji-flat:cold-face",
       "type": "forged",
       "tier": 2,
+      "hsk": 1,
       "recipe": [
         "云",
         "风"
       ],
-      "structure": "Bộ Băng 冫 (hai chấm băng giá) + 令 (mượn âm) → cảm giác lạnh buốt."
+      "structure": "Bộ Băng 冫 (hai chấm băng giá) + 令 (mượn âm) → cảm giác lạnh buốt.",
+      "radicals": [
+        "冫",
+        "令"
+      ],
+      "phonetic": "令 lìng",
+      "example": {
+        "zh": "今天天气很冷",
+        "vi": "Hôm nay thời tiết rất lạnh"
+      }
     },
     "冰": {
       "char": "冰",
@@ -202,11 +345,21 @@
       "icon": "fluent-emoji-flat:ice",
       "type": "forged",
       "tier": 2,
+      "hsk": 3,
       "recipe": [
         "水",
         "冷"
       ],
-      "structure": "Bộ Băng 冫 (đông giá) ghép cùng bộ Thủy 水 (nước) → nước đóng cứng lại thành đá."
+      "structure": "Bộ Băng 冫 (đông giá) ghép cùng bộ Thủy 水 (nước) → nước đóng cứng lại thành đá.",
+      "radicals": [
+        "冫",
+        "水"
+      ],
+      "phonetic": null,
+      "example": {
+        "zh": "冬天有很多冰",
+        "vi": "Mùa đông có nhiều nước đá"
+      }
     },
     "雪": {
       "char": "雪",
@@ -216,11 +369,21 @@
       "icon": "fluent-emoji-flat:snowflake",
       "type": "forged",
       "tier": 2,
+      "hsk": 2,
       "recipe": [
         "雨",
         "冷"
       ],
-      "structure": "Bộ Vũ 雨 (mưa) nằm trên nét 彐 tượng trưng bàn tay quét → thứ mưa trắng rơi xuống có thể dùng tay quét đi."
+      "structure": "Bộ Vũ 雨 (mưa) nằm trên nét 彐 tượng trưng bàn tay quét → thứ mưa trắng rơi xuống có thể dùng tay quét đi.",
+      "radicals": [
+        "雨",
+        "彐"
+      ],
+      "phonetic": null,
+      "example": {
+        "zh": "冬天常常下雪",
+        "vi": "Mùa đông thường có tuyết rơi"
+      }
     },
     "火山": {
       "char": "火山",
@@ -230,11 +393,24 @@
       "icon": "fluent-emoji-flat:volcano",
       "type": "forged",
       "tier": 2,
+      "hsk": 5,
       "recipe": [
         "山",
         "火"
       ],
-      "structure": "Ghép trực tiếp từ 火 (Lửa) và 山 (Núi) → ngọn núi phun trào lửa đỏ."
+      "structure": "Ghép trực tiếp từ 火 (Lửa) và 山 (Núi) → ngọn núi phun trào lửa đỏ.",
+      "radicals": [
+        "火",
+        "丷",
+        "人",
+        "山",
+        "凵"
+      ],
+      "phonetic": null,
+      "example": {
+        "zh": "那是一座火山",
+        "vi": "Kia là một ngọn núi lửa"
+      }
     },
     "草": {
       "char": "草",
@@ -244,11 +420,21 @@
       "icon": "fluent-emoji-flat:herb",
       "type": "forged",
       "tier": 2,
+      "hsk": 3,
       "recipe": [
         "雨",
         "土"
       ],
-      "structure": "Bộ Thảo đầu 艹 (cây cỏ) nằm trên chữ 早 (sớm, mượn âm) → ngọn cỏ xanh mọc từ đất ẩm."
+      "structure": "Bộ Thảo đầu 艹 (cây cỏ) nằm trên chữ 早 (sớm, mượn âm) → ngọn cỏ xanh mọc từ đất ẩm.",
+      "radicals": [
+        "艹",
+        "早"
+      ],
+      "phonetic": "早 zǎo",
+      "example": {
+        "zh": "公园里有很多草",
+        "vi": "Trong công viên có nhiều cỏ"
+      }
     },
     "木": {
       "char": "木",
@@ -258,11 +444,21 @@
       "icon": "fluent-emoji-flat:deciduous-tree",
       "type": "forged",
       "tier": 2,
+      "hsk": 4,
       "recipe": [
         "草",
         "土"
       ],
-      "structure": "Chữ tượng hình cái cây có thân thẳng, cành lá xòe rộng và bộ rễ cắm sâu vào đất."
+      "structure": "Chữ tượng hình cái cây có thân thẳng, cành lá xòe rộng và bộ rễ cắm sâu vào đất.",
+      "radicals": [
+        "十",
+        "八"
+      ],
+      "phonetic": null,
+      "example": {
+        "zh": "桌子是木头做的",
+        "vi": "Bàn làm từ gỗ cây"
+      }
     },
     "森林": {
       "char": "森林",
@@ -272,11 +468,20 @@
       "icon": "fluent-emoji-flat:evergreen-tree",
       "type": "forged",
       "tier": 2,
+      "hsk": 4,
       "recipe": [
         "木",
         "木"
       ],
-      "structure": "森 (3 chữ Mộc 木 chồng lên) + 林 (2 chữ Mộc 木 đứng cạnh) → năm cái cây tạo nên rừng rậm bạt ngàn."
+      "structure": "森 (3 chữ Mộc 木 chồng lên) + 林 (2 chữ Mộc 木 đứng cạnh) → năm cái cây tạo nên rừng rậm bạt ngàn.",
+      "radicals": [
+        "木"
+      ],
+      "phonetic": null,
+      "example": {
+        "zh": "森林里有很多树",
+        "vi": "Trong rừng rậm có nhiều cây"
+      }
     },
     "砖": {
       "char": "砖",
@@ -286,11 +491,21 @@
       "icon": "fluent-emoji-flat:brick",
       "type": "forged",
       "tier": 3,
+      "hsk": 5,
       "recipe": [
         "泥",
         "火"
       ],
-      "structure": "Bộ Thạch 石 (đá cứng) + 专 (mượn âm) → bùn đất nung qua lửa cứng như đá thành viên gạch."
+      "structure": "Bộ Thạch 石 (đá cứng) + 专 (mượn âm) → bùn đất nung qua lửa cứng như đá thành viên gạch.",
+      "radicals": [
+        "石",
+        "专"
+      ],
+      "phonetic": "专 zhuān",
+      "example": {
+        "zh": "工人用砖盖房子",
+        "vi": "Công nhân dùng gạch xây nhà"
+      }
     },
     "房子": {
       "char": "房子",
@@ -300,11 +515,23 @@
       "icon": "fluent-emoji-flat:house",
       "type": "forged",
       "tier": 3,
+      "hsk": 3,
       "recipe": [
         "砖",
         "砖"
       ],
-      "structure": "房 gồm bộ Hộ 户 (cánh cửa nhà) + 方 (vuông vức) kèm hậu tố danh từ 子 → ngôi nhà vững chãi."
+      "structure": "房 gồm bộ Hộ 户 (cánh cửa nhà) + 方 (vuông vức) kèm hậu tố danh từ 子 → ngôi nhà vững chãi.",
+      "radicals": [
+        "户",
+        "方",
+        "子",
+        "了"
+      ],
+      "phonetic": "方 fāng",
+      "example": {
+        "zh": "这所房子很新",
+        "vi": "Ngôi nhà này rất mới"
+      }
     },
     "生命": {
       "char": "生命",
@@ -314,11 +541,23 @@
       "icon": "fluent-emoji-flat:dna",
       "type": "forged",
       "tier": 3,
+      "hsk": 4,
       "recipe": [
         "泥",
         "水"
       ],
-      "structure": "生 (mầm non nhô lên từ đất, sinh sôi) + 命 (mạng sống) → khởi nguồn của sự sống."
+      "structure": "生 (mầm non nhô lên từ đất, sinh sôi) + 命 (mạng sống) → khởi nguồn của sự sống.",
+      "radicals": [
+        "生",
+        "土",
+        "口",
+        "令"
+      ],
+      "phonetic": null,
+      "example": {
+        "zh": "水是生命之源",
+        "vi": "Nước là nguồn của sự sống"
+      }
     },
     "人": {
       "char": "人",
@@ -328,11 +567,20 @@
       "icon": "fluent-emoji-flat:person-standing",
       "type": "forged",
       "tier": 3,
+      "hsk": 1,
       "recipe": [
         "生命",
         "土"
       ],
-      "structure": "Chữ tượng hình dáng con người bước đi vững vàng trên hai chân."
+      "structure": "Chữ tượng hình dáng con người bước đi vững vàng trên hai chân.",
+      "radicals": [
+        "人"
+      ],
+      "phonetic": null,
+      "example": {
+        "zh": "他是一个好人",
+        "vi": "Anh ấy là một người tốt"
+      }
     },
     "休息": {
       "char": "休息",
@@ -342,11 +590,23 @@
       "icon": "fluent-emoji-flat:sleeping-face",
       "type": "forged",
       "tier": 3,
+      "hsk": 2,
       "recipe": [
         "人",
         "木"
       ],
-      "structure": "休 gồm bộ Nhân đứng 亻 tựa vào gốc cây 木 + 息 (tự 自 + tâm 心, điều hòa hơi thở) → nghỉ ngơi."
+      "structure": "休 gồm bộ Nhân đứng 亻 tựa vào gốc cây 木 + 息 (tự 自 + tâm 心, điều hòa hơi thở) → nghỉ ngơi.",
+      "radicals": [
+        "亻",
+        "木",
+        "心",
+        "自"
+      ],
+      "phonetic": null,
+      "example": {
+        "zh": "我回家休息了",
+        "vi": "Tôi về nhà nghỉ ngơi rồi"
+      }
     },
     "家": {
       "char": "家",
@@ -356,11 +616,21 @@
       "icon": "fluent-emoji-flat:house-with-garden",
       "type": "forged",
       "tier": 3,
+      "hsk": 1,
       "recipe": [
         "人",
         "房子"
       ],
-      "structure": "Bộ Miên 宀 (mái nhà) che chở cho bộ Thỉ 豕 (con lợn — tài sản gia đình thời xưa) → tổ ấm gia đình."
+      "structure": "Bộ Miên 宀 (mái nhà) che chở cho bộ Thỉ 豕 (con lợn — tài sản gia đình thời xưa) → tổ ấm gia đình.",
+      "radicals": [
+        "宀",
+        "豕"
+      ],
+      "phonetic": null,
+      "example": {
+        "zh": "我的家很温暖",
+        "vi": "Gia đình tôi rất ấm áp"
+      }
     },
     "朋友": {
       "char": "朋友",
@@ -370,11 +640,21 @@
       "icon": "fluent-emoji-flat:handshake",
       "type": "forged",
       "tier": 3,
+      "hsk": 1,
       "recipe": [
         "人",
         "人"
       ],
-      "structure": "朋 (hai chuỗi ngọc/vầng trăng 月 sóng đôi) + 友 (hai bàn tay nắm lấy nhau) → bạn bè thân thiết."
+      "structure": "朋 (hai chuỗi ngọc/vầng trăng 月 sóng đôi) + 友 (hai bàn tay nắm lấy nhau) → bạn bè thân thiết.",
+      "radicals": [
+        "月",
+        "又"
+      ],
+      "phonetic": null,
+      "example": {
+        "zh": "他是我的好朋友",
+        "vi": "Cậu ấy là bạn thân của tôi"
+      }
     },
     "水果": {
       "char": "水果",
@@ -384,11 +664,23 @@
       "icon": "fluent-emoji-flat:red-apple",
       "type": "forged",
       "tier": 3,
+      "hsk": 1,
       "recipe": [
         "木",
         "雨"
       ],
-      "structure": "水 (nước) + 果 (trái tròn mọc trên ngọn cây 木) → trái cây tươi mọng nước."
+      "structure": "水 (nước) + 果 (trái tròn mọc trên ngọn cây 木) → trái cây tươi mọng nước.",
+      "radicals": [
+        "水",
+        "亅",
+        "木",
+        "田"
+      ],
+      "phonetic": null,
+      "example": {
+        "zh": "多吃水果很好",
+        "vi": "Ăn nhiều trái cây rất tốt"
+      }
     },
     "米": {
       "char": "米",
@@ -398,11 +690,21 @@
       "icon": "fluent-emoji-flat:sheaf-of-rice",
       "type": "forged",
       "tier": 3,
+      "hsk": 2,
       "recipe": [
         "草",
         "草"
       ],
-      "structure": "Chữ tượng hình những hạt gạo trắng tách ra từ bông lúa."
+      "structure": "Chữ tượng hình những hạt gạo trắng tách ra từ bông lúa.",
+      "radicals": [
+        "丷",
+        "木"
+      ],
+      "phonetic": null,
+      "example": {
+        "zh": "厨房里还有很多米",
+        "vi": "Trong bếp vẫn còn nhiều gạo"
+      }
     },
     "米饭": {
       "char": "米饭",
@@ -412,11 +714,24 @@
       "icon": "fluent-emoji-flat:cooked-rice",
       "type": "forged",
       "tier": 3,
+      "hsk": 1,
       "recipe": [
         "米",
         "火"
       ],
-      "structure": "米 (gạo) + 饭 (bộ Thực 饣 chỉ đồ ăn + 反 mượn âm) → gạo nấu chín thành cơm."
+      "structure": "米 (gạo) + 饭 (bộ Thực 饣 chỉ đồ ăn + 反 mượn âm) → gạo nấu chín thành cơm.",
+      "radicals": [
+        "米",
+        "丷",
+        "木",
+        "饣",
+        "反"
+      ],
+      "phonetic": "反 fǎn",
+      "example": {
+        "zh": "中午我吃米饭",
+        "vi": "Buổi trưa tôi ăn cơm"
+      }
     },
     "粥": {
       "char": "粥",
@@ -426,11 +741,21 @@
       "icon": "fluent-emoji-flat:bowl-with-spoon",
       "type": "forged",
       "tier": 3,
+      "hsk": 4,
       "recipe": [
         "米",
         "水"
       ],
-      "structure": "Chữ 米 (gạo) nằm giữa hai bộ Cung 弓 tượng trưng hơi nước cuộn quanh nồi cháo."
+      "structure": "Chữ 米 (gạo) nằm giữa hai bộ Cung 弓 tượng trưng hơi nước cuộn quanh nồi cháo.",
+      "radicals": [
+        "弓",
+        "米"
+      ],
+      "phonetic": null,
+      "example": {
+        "zh": "早上我喝白粥",
+        "vi": "Buổi sáng tôi ăn cháo trắng"
+      }
     },
     "吃": {
       "char": "吃",
@@ -440,11 +765,21 @@
       "icon": "fluent-emoji-flat:face-savoring-food",
       "type": "forged",
       "tier": 3,
+      "hsk": 1,
       "recipe": [
         "人",
         "米饭"
       ],
-      "structure": "Bộ Khẩu 口 (cái miệng) + 乞 (mượn âm) → hành động đưa thức ăn vào miệng để ăn."
+      "structure": "Bộ Khẩu 口 (cái miệng) + 乞 (mượn âm) → hành động đưa thức ăn vào miệng để ăn.",
+      "radicals": [
+        "口",
+        "乞"
+      ],
+      "phonetic": null,
+      "example": {
+        "zh": "你吃早饭了吗",
+        "vi": "Bạn đã ăn sáng chưa"
+      }
     },
     "喝": {
       "char": "喝",
@@ -454,11 +789,27 @@
       "icon": "fluent-emoji-flat:cup-with-straw",
       "type": "forged",
       "tier": 3,
+      "hsk": 1,
       "recipe": [
         "人",
         "水"
       ],
-      "structure": "Bộ Khẩu 口 (cái miệng) + 曷 (mượn âm) → hành động dùng miệng uống nước."
+      "structure": "Bộ Khẩu 口 (cái miệng) + 曷 (mượn âm) → hành động dùng miệng uống nước.",
+      "radicals": [
+        "口",
+        "曷"
+      ],
+      "phonetic": null,
+      "example": {
+        "zh": "请多喝一点水",
+        "vi": "Hãy uống thêm chút nước nhé"
+      },
+      "pinyinAlt": [
+        {
+          "py": "hè",
+          "meaning": "hét lớn, hô vang"
+        }
+      ]
     },
     "做饭": {
       "char": "做饭",
@@ -468,11 +819,23 @@
       "icon": "fluent-emoji-flat:cooking",
       "type": "forged",
       "tier": 3,
+      "hsk": 2,
       "recipe": [
         "火",
         "木"
       ],
-      "structure": "做 (làm, có bộ Nhân đứng 亻) + 饭 (cơm, có bộ Thực 饣) → nhóm lửa nấu cơm, làm bếp."
+      "structure": "做 (làm, có bộ Nhân đứng 亻) + 饭 (cơm, có bộ Thực 饣) → nhóm lửa nấu cơm, làm bếp.",
+      "radicals": [
+        "亻",
+        "故",
+        "饣",
+        "反"
+      ],
+      "phonetic": "反 fǎn",
+      "example": {
+        "zh": "妈妈在家做饭",
+        "vi": "Mẹ đang nấu ăn ở nhà"
+      }
     }
   }
 }

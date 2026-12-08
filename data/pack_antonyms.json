@@ -2,7 +2,12 @@
   "packId": "antonyms",
   "title": "Thế Giới Đối Nghĩa",
   "description": "Khám phá các cặp tính từ và động từ trái nghĩa HSK 1-2 thông qua nguyên tố xúc tác 反 (Phản).",
-  "baseElements": ["大", "热", "多", "反"],
+  "baseElements": [
+    "大",
+    "热",
+    "多",
+    "反"
+  ],
   "tierLabels": {
     "1": "Tầng 1 (Cơ bản)",
     "2": "Tầng 2 (Trạng thái)",
@@ -17,7 +22,22 @@
       "icon": "./assets/icons/size-big.svg",
       "type": "base",
       "tier": 0,
-      "structure": "Chữ tượng hình người dang rộng hai tay hai chân để diễn tả kích thước to lớn."
+      "hsk": 1,
+      "structure": "Chữ tượng hình người dang rộng hai tay hai chân để diễn tả kích thước to lớn.",
+      "radicals": [
+        "人"
+      ],
+      "phonetic": null,
+      "example": {
+        "zh": "那座山很大",
+        "vi": "Ngọn núi kia rất to"
+      },
+      "pinyinAlt": [
+        {
+          "py": "dài",
+          "meaning": "trong 大夫 (bác sĩ)"
+        }
+      ]
     },
     "热": {
       "char": "热",
@@ -27,7 +47,17 @@
       "icon": "fluent-emoji-flat:hot-face",
       "type": "base",
       "tier": 0,
-      "structure": "Bên dưới có bộ Hỏa 灬 (bốn chấm lửa) nung nóng phía trên."
+      "hsk": 1,
+      "structure": "Bên dưới có bộ Hỏa 灬 (bốn chấm lửa) nung nóng phía trên.",
+      "radicals": [
+        "执",
+        "灬"
+      ],
+      "phonetic": null,
+      "example": {
+        "zh": "夏天非常热",
+        "vi": "Mùa hè vô cùng nóng bức"
+      }
     },
     "多": {
       "char": "多",
@@ -37,7 +67,16 @@
       "icon": "fluent-emoji-flat:sparkles",
       "type": "base",
       "tier": 0,
-      "structure": "Hai chữ Tịch 夕 (buổi tối) chồng lên nhau — hết đêm này sang đêm khác, rất nhiều."
+      "hsk": 1,
+      "structure": "Hai chữ Tịch 夕 (buổi tối) chồng lên nhau — hết đêm này sang đêm khác, rất nhiều.",
+      "radicals": [
+        "夕"
+      ],
+      "phonetic": null,
+      "example": {
+        "zh": "学校里人很多",
+        "vi": "Trong trường học có rất nhiều người"
+      }
     },
     "反": {
       "char": "反",
@@ -47,7 +86,17 @@
       "icon": "fluent-emoji-flat:counterclockwise-arrows-button",
       "type": "base",
       "tier": 0,
-      "structure": "Bàn tay 又 lật ngược lại dưới vách đá 厂 — xúc tác đảo chiều ý nghĩa."
+      "hsk": 4,
+      "structure": "Bàn tay 又 lật ngược lại dưới vách đá 厂 — xúc tác đảo chiều ý nghĩa.",
+      "radicals": [
+        "厂",
+        "又"
+      ],
+      "phonetic": null,
+      "example": {
+        "zh": "不要说反话",
+        "vi": "Đừng nói lời ngược lại"
+      }
     },
     "小": {
       "char": "小",
@@ -57,8 +106,21 @@
       "icon": "./assets/icons/size-small.svg",
       "type": "forged",
       "tier": 1,
-      "recipe": ["大", "反"],
-      "structure": "Ba hạt cát nhỏ li ti tách rời nhau, đối lập hoàn toàn với 大 (to)."
+      "hsk": 1,
+      "recipe": [
+        "大",
+        "反"
+      ],
+      "structure": "Ba hạt cát nhỏ li ti tách rời nhau, đối lập hoàn toàn với 大 (to).",
+      "radicals": [
+        "亅",
+        "八"
+      ],
+      "phonetic": null,
+      "example": {
+        "zh": "那只小狗很乖",
+        "vi": "Chú chó nhỏ kia rất ngoan"
+      }
     },
     "冷": {
       "char": "冷",
@@ -68,8 +130,21 @@
       "icon": "fluent-emoji-flat:cold-face",
       "type": "forged",
       "tier": 1,
-      "recipe": ["热", "反"],
-      "structure": "Bộ Băng 冫 (hai chấm băng) + 令 (mượn âm) → lạnh lẽo, ngược với 热."
+      "hsk": 1,
+      "recipe": [
+        "热",
+        "反"
+      ],
+      "structure": "Bộ Băng 冫 (hai chấm băng) + 令 (mượn âm) → lạnh lẽo, ngược với 热.",
+      "radicals": [
+        "冫",
+        "令"
+      ],
+      "phonetic": "令 lìng",
+      "example": {
+        "zh": "今天天气很冷",
+        "vi": "Hôm nay thời tiết rất lạnh"
+      }
     },
     "少": {
       "char": "少",
@@ -79,8 +154,26 @@
       "icon": "fluent-emoji-flat:droplet",
       "type": "forged",
       "tier": 1,
-      "recipe": ["多", "反"],
-      "structure": "Chữ 小 (nhỏ) thêm nét phẩy cắt bớt đi → số lượng ít ỏi, ngược với 多."
+      "hsk": 1,
+      "recipe": [
+        "多",
+        "反"
+      ],
+      "structure": "Chữ 小 (nhỏ) thêm nét phẩy cắt bớt đi → số lượng ít ỏi, ngược với 多.",
+      "radicals": [
+        "小"
+      ],
+      "phonetic": null,
+      "example": {
+        "zh": "今天人很少",
+        "vi": "Hôm nay ít người lắm"
+      },
+      "pinyinAlt": [
+        {
+          "py": "shào",
+          "meaning": "trẻ tuổi (thiếu niên)"
+        }
+      ]
     },
     "高": {
       "char": "高",
@@ -90,8 +183,22 @@
       "icon": "./assets/icons/height-tall.svg",
       "type": "forged",
       "tier": 1,
-      "recipe": ["大", "大"],
-      "structure": "Chữ tượng hình tòa lầu gác nhiều tầng vươn cao lên trời."
+      "hsk": 2,
+      "recipe": [
+        "大",
+        "大"
+      ],
+      "structure": "Chữ tượng hình tòa lầu gác nhiều tầng vươn cao lên trời.",
+      "radicals": [
+        "亠",
+        "口",
+        "冋"
+      ],
+      "phonetic": null,
+      "example": {
+        "zh": "我哥哥非常高",
+        "vi": "Anh trai tôi rất cao"
+      }
     },
     "长": {
       "char": "长",
@@ -101,8 +208,26 @@
       "icon": "./assets/icons/length-long.svg",
       "type": "forged",
       "tier": 1,
-      "recipe": ["大", "多"],
-      "structure": "Phồn thể 長 vẽ mái tóc dài thướt tha; giản thể rút gọn thành 长."
+      "hsk": 2,
+      "recipe": [
+        "大",
+        "多"
+      ],
+      "structure": "Phồn thể 長 vẽ mái tóc dài thướt tha; giản thể rút gọn thành 长.",
+      "radicals": [
+        "长"
+      ],
+      "phonetic": null,
+      "example": {
+        "zh": "这条路很长",
+        "vi": "Con đường này rất dài"
+      },
+      "pinyinAlt": [
+        {
+          "py": "zhǎng",
+          "meaning": "mọc, trưởng thành"
+        }
+      ]
     },
     "亮": {
       "char": "亮",
@@ -112,8 +237,23 @@
       "icon": "fluent-emoji-flat:light-bulb",
       "type": "forged",
       "tier": 1,
-      "recipe": ["大", "热"],
-      "structure": "Phần trên giống chữ 高 (cao), dưới là 儿 → ánh sáng tỏa rạng từ trên cao."
+      "hsk": 4,
+      "recipe": [
+        "大",
+        "热"
+      ],
+      "structure": "Phần trên giống chữ 高 (cao), dưới là 儿 → ánh sáng tỏa rạng từ trên cao.",
+      "radicals": [
+        "亠",
+        "口",
+        "冖",
+        "几"
+      ],
+      "phonetic": null,
+      "example": {
+        "zh": "这个房间很亮",
+        "vi": "Căn phòng này rất sáng"
+      }
     },
     "开心": {
       "char": "开心",
@@ -123,8 +263,21 @@
       "icon": "fluent-emoji-flat:grinning-face-with-smiling-eyes",
       "type": "forged",
       "tier": 1,
-      "recipe": ["热", "多"],
-      "structure": "开 (mở rộng) + 心 (trái tim) → mở lòng đón niềm vui, tâm trạng phấn khởi."
+      "hsk": 3,
+      "recipe": [
+        "热",
+        "多"
+      ],
+      "structure": "开 (mở rộng) + 心 (trái tim) → mở lòng đón niềm vui, tâm trạng phấn khởi.",
+      "radicals": [
+        "廾",
+        "心"
+      ],
+      "phonetic": null,
+      "example": {
+        "zh": "今天我非常开心",
+        "vi": "Hôm nay tôi vô cùng vui vẻ"
+      }
     },
     "快": {
       "char": "快",
@@ -134,8 +287,21 @@
       "icon": "fluent-emoji-flat:high-voltage",
       "type": "forged",
       "tier": 1,
-      "recipe": ["热", "热"],
-      "structure": "Bộ Tâm đứng 忄 + 夬 (dứt khoát) → nhanh nhẹn, sảng khoái."
+      "hsk": 2,
+      "recipe": [
+        "热",
+        "热"
+      ],
+      "structure": "Bộ Tâm đứng 忄 + 夬 (dứt khoát) → nhanh nhẹn, sảng khoái.",
+      "radicals": [
+        "忄",
+        "夬"
+      ],
+      "phonetic": null,
+      "example": {
+        "zh": "他走得很快",
+        "vi": "Anh ấy đi rất nhanh"
+      }
     },
     "重": {
       "char": "重",
@@ -145,8 +311,27 @@
       "icon": "./assets/icons/weight-heavy.svg",
       "type": "forged",
       "tier": 1,
-      "recipe": ["多", "多"],
-      "structure": "Gồm 千 (nghìn) chồng lên 里 (dặm/làng) → sức nặng nghìn cân."
+      "hsk": 3,
+      "recipe": [
+        "多",
+        "多"
+      ],
+      "structure": "Gồm 千 (nghìn) chồng lên 里 (dặm/làng) → sức nặng nghìn cân.",
+      "radicals": [
+        "千",
+        "里"
+      ],
+      "phonetic": null,
+      "example": {
+        "zh": "这个盒子很重",
+        "vi": "Chiếc hộp này rất nặng"
+      },
+      "pinyinAlt": [
+        {
+          "py": "chóng",
+          "meaning": "trùng lặp, làm lại"
+        }
+      ]
     },
     "假": {
       "char": "假",
@@ -156,8 +341,27 @@
       "icon": "fluent-emoji-flat:performing-arts",
       "type": "forged",
       "tier": 1,
-      "recipe": ["反", "反"],
-      "structure": "Bộ Nhân đứng 亻 + 叚 (mượn tạm) → đồ mượn, không phải thật."
+      "hsk": 3,
+      "recipe": [
+        "反",
+        "反"
+      ],
+      "structure": "Bộ Nhân đứng 亻 + 叚 (mượn tạm) → đồ mượn, không phải thật.",
+      "radicals": [
+        "亻",
+        "叚"
+      ],
+      "phonetic": null,
+      "example": {
+        "zh": "这个消息是假的",
+        "vi": "Tin tức này là giả"
+      },
+      "pinyinAlt": [
+        {
+          "py": "jià",
+          "meaning": "kỳ nghỉ, xin nghỉ phép"
+        }
+      ]
     },
     "矮": {
       "char": "矮",
@@ -167,8 +371,21 @@
       "icon": "./assets/icons/height-short.svg",
       "type": "forged",
       "tier": 2,
-      "recipe": ["高", "反"],
-      "structure": "Bộ Thỉ 矢 (mũi tên — thước đo) + 委 (cúi xuống) → dáng người thấp, ngược với 高."
+      "hsk": 3,
+      "recipe": [
+        "高",
+        "反"
+      ],
+      "structure": "Bộ Thỉ 矢 (mũi tên — thước đo) + 委 (cúi xuống) → dáng người thấp, ngược với 高.",
+      "radicals": [
+        "矢",
+        "委"
+      ],
+      "phonetic": null,
+      "example": {
+        "zh": "那棵小树很矮",
+        "vi": "Cái cây nhỏ kia rất thấp"
+      }
     },
     "短": {
       "char": "短",
@@ -178,8 +395,21 @@
       "icon": "./assets/icons/length-short.svg",
       "type": "forged",
       "tier": 2,
-      "recipe": ["长", "反"],
-      "structure": "Bộ Thỉ 矢 (mũi tên ngắn) + 豆 (hạt đậu) → kích thước ngắn, ngược với 长."
+      "hsk": 3,
+      "recipe": [
+        "长",
+        "反"
+      ],
+      "structure": "Bộ Thỉ 矢 (mũi tên ngắn) + 豆 (hạt đậu) → kích thước ngắn, ngược với 长.",
+      "radicals": [
+        "矢",
+        "豆"
+      ],
+      "phonetic": "豆 dòu",
+      "example": {
+        "zh": "这支铅笔很短",
+        "vi": "Chiếc bút chì này rất ngắn"
+      }
     },
     "黑": {
       "char": "黑",
@@ -189,8 +419,20 @@
       "icon": "fluent-emoji-flat:new-moon",
       "type": "forged",
       "tier": 2,
-      "recipe": ["亮", "反"],
-      "structure": "Ống khói bị muội than từ ngọn lửa 灬 bám đen kịt, ngược với 亮."
+      "hsk": 2,
+      "recipe": [
+        "亮",
+        "反"
+      ],
+      "structure": "Ống khói bị muội than từ ngọn lửa 灬 bám đen kịt, ngược với 亮.",
+      "radicals": [
+        "灬"
+      ],
+      "phonetic": null,
+      "example": {
+        "zh": "夜晚天很黑",
+        "vi": "Ban đêm trời rất tối"
+      }
     },
     "难过": {
       "char": "难过",
@@ -200,8 +442,23 @@
       "icon": "fluent-emoji-flat:crying-face",
       "type": "forged",
       "tier": 2,
-      "recipe": ["开心", "反"],
-      "structure": "难 (khó khăn) + 过 (vượt qua) → lòng nặng trĩu khó nguôi, ngược với 开心."
+      "hsk": 3,
+      "recipe": [
+        "开心",
+        "反"
+      ],
+      "structure": "难 (khó khăn) + 过 (vượt qua) → lòng nặng trĩu khó nguôi, ngược với 开心.",
+      "radicals": [
+        "又",
+        "隹",
+        "辶",
+        "寸"
+      ],
+      "phonetic": null,
+      "example": {
+        "zh": "他心里很难过",
+        "vi": "Trong lòng cậu ấy rất buồn"
+      }
     },
     "慢": {
       "char": "慢",
@@ -211,8 +468,21 @@
       "icon": "fluent-emoji-flat:snail",
       "type": "forged",
       "tier": 2,
-      "recipe": ["快", "反"],
-      "structure": "Bộ Tâm đứng 忄 + 曼 (kéo dài) → thong thả, chậm rãi, ngược với 快."
+      "hsk": 2,
+      "recipe": [
+        "快",
+        "反"
+      ],
+      "structure": "Bộ Tâm đứng 忄 + 曼 (kéo dài) → thong thả, chậm rãi, ngược với 快.",
+      "radicals": [
+        "忄",
+        "曼"
+      ],
+      "phonetic": "曼 màn",
+      "example": {
+        "zh": "请你说慢一点",
+        "vi": "Xin bạn nói chậm một chút"
+      }
     },
     "轻": {
       "char": "轻",
@@ -222,8 +492,22 @@
       "icon": "./assets/icons/weight-light.svg",
       "type": "forged",
       "tier": 2,
-      "recipe": ["重", "反"],
-      "structure": "Chữ giản thể gồm bộ Xa 车 (xe) + phần phải rút gọn 圣 (phồn thể 輕 dùng 巠) → xe nhẹ dễ đi, ngược với 重."
+      "hsk": 4,
+      "recipe": [
+        "重",
+        "反"
+      ],
+      "structure": "Chữ giản thể gồm bộ Xa 车 (xe) + phần phải rút gọn 圣 (phồn thể 輕 dùng 巠) → xe nhẹ dễ đi, ngược với 重.",
+      "radicals": [
+        "车",
+        "又",
+        "工"
+      ],
+      "phonetic": null,
+      "example": {
+        "zh": "这个箱子很轻",
+        "vi": "Chiếc va-li này rất nhẹ"
+      }
     },
     "真": {
       "char": "真",
@@ -233,8 +517,21 @@
       "icon": "fluent-emoji-flat:check-mark-button",
       "type": "forged",
       "tier": 2,
-      "recipe": ["假", "反"],
-      "structure": "Đặt thẳng ngay ngắn trên giá đỡ 八 → sự thật không giả dối, ngược với 假."
+      "hsk": 2,
+      "recipe": [
+        "假",
+        "反"
+      ],
+      "structure": "Đặt thẳng ngay ngắn trên giá đỡ 八 → sự thật không giả dối, ngược với 假.",
+      "radicals": [
+        "直",
+        "几"
+      ],
+      "phonetic": null,
+      "example": {
+        "zh": "你的字真漂亮",
+        "vi": "Chữ của bạn thật đẹp"
+      }
     },
     "上": {
       "char": "上",
@@ -244,8 +541,20 @@
       "icon": "fluent-emoji-flat:up-arrow",
       "type": "forged",
       "tier": 2,
-      "recipe": ["高", "亮"],
-      "structure": "Chữ chỉ sự: một nét dọc nhô lên phía trên đường chuẩn nằm ngang."
+      "hsk": 1,
+      "recipe": [
+        "高",
+        "亮"
+      ],
+      "structure": "Chữ chỉ sự: một nét dọc nhô lên phía trên đường chuẩn nằm ngang.",
+      "radicals": [
+        "⺊"
+      ],
+      "phonetic": null,
+      "example": {
+        "zh": "书在桌子上",
+        "vi": "Sách ở trên bàn"
+      }
     },
     "下": {
       "char": "下",
@@ -255,8 +564,20 @@
       "icon": "fluent-emoji-flat:down-arrow",
       "type": "forged",
       "tier": 2,
-      "recipe": ["上", "反"],
-      "structure": "Chữ chỉ sự: nét dọc hướng xuống dưới đường chuẩn ngang, ngược với 上."
+      "hsk": 1,
+      "recipe": [
+        "上",
+        "反"
+      ],
+      "structure": "Chữ chỉ sự: nét dọc hướng xuống dưới đường chuẩn ngang, ngược với 上.",
+      "radicals": [
+        "卜"
+      ],
+      "phonetic": null,
+      "example": {
+        "zh": "房子在山下",
+        "vi": "Ngôi nhà ở dưới núi"
+      }
     },
     "好": {
       "char": "好",
@@ -266,8 +587,27 @@
       "icon": "fluent-emoji-flat:thumbs-up",
       "type": "forged",
       "tier": 2,
-      "recipe": ["开心", "真"],
-      "structure": "Bộ Nữ 女 (người mẹ) bên chữ Tử 子 (con) → mẹ ôm con là điều tốt đẹp nhất."
+      "hsk": 1,
+      "recipe": [
+        "开心",
+        "真"
+      ],
+      "structure": "Bộ Nữ 女 (người mẹ) bên chữ Tử 子 (con) → mẹ ôm con là điều tốt đẹp nhất.",
+      "radicals": [
+        "女",
+        "子"
+      ],
+      "phonetic": null,
+      "example": {
+        "zh": "今天天气真好",
+        "vi": "Hôm nay thời tiết thật tốt"
+      },
+      "pinyinAlt": [
+        {
+          "py": "hào",
+          "meaning": "yêu thích, ham muốn"
+        }
+      ]
     },
     "坏": {
       "char": "坏",
@@ -277,8 +617,21 @@
       "icon": "fluent-emoji-flat:thumbs-down",
       "type": "forged",
       "tier": 2,
-      "recipe": ["好", "反"],
-      "structure": "Bộ Thổ 土 (đất) + 不 (không) → đất không thành hình, hư hỏng, ngược với 好."
+      "hsk": 3,
+      "recipe": [
+        "好",
+        "反"
+      ],
+      "structure": "Bộ Thổ 土 (đất) + 不 (không) → đất không thành hình, hư hỏng, ngược với 好.",
+      "radicals": [
+        "土",
+        "不"
+      ],
+      "phonetic": null,
+      "example": {
+        "zh": "这个苹果坏了",
+        "vi": "Quả táo này hỏng rồi"
+      }
     },
     "新": {
       "char": "新",
@@ -288,8 +641,21 @@
       "icon": "fluent-emoji-flat:new-button",
       "type": "forged",
       "tier": 2,
-      "recipe": ["亮", "好"],
-      "structure": "Bên trái gồm 辛 (cái đục, rút gọn thành 立) + 木 (cây gỗ), bên phải là 斤 (cái rìu) → dùng rìu đẽo gỗ mới."
+      "hsk": 2,
+      "recipe": [
+        "亮",
+        "好"
+      ],
+      "structure": "Bên trái gồm 辛 (cái đục, rút gọn thành 立) + 木 (cây gỗ), bên phải là 斤 (cái rìu) → dùng rìu đẽo gỗ mới.",
+      "radicals": [
+        "亲",
+        "斤"
+      ],
+      "phonetic": null,
+      "example": {
+        "zh": "这是我的新书",
+        "vi": "Đây là sách mới của tôi"
+      }
     },
     "旧": {
       "char": "旧",
@@ -299,8 +665,20 @@
       "icon": "fluent-emoji-flat:hourglass-done",
       "type": "forged",
       "tier": 2,
-      "recipe": ["新", "反"],
-      "structure": "Nét sổ đứng 丨 bên cạnh chữ Nhật 日 (mặt trời qua nhiều ngày) → cũ kỹ, ngược với 新."
+      "hsk": 3,
+      "recipe": [
+        "新",
+        "反"
+      ],
+      "structure": "Nét sổ đứng 丨 bên cạnh chữ Nhật 日 (mặt trời qua nhiều ngày) → cũ kỹ, ngược với 新.",
+      "radicals": [
+        "日"
+      ],
+      "phonetic": null,
+      "example": {
+        "zh": "那件衣服很旧",
+        "vi": "Chiếc áo kia rất cũ"
+      }
     },
     "开": {
       "char": "开",
@@ -310,8 +688,20 @@
       "icon": "fluent-emoji-flat:unlocked",
       "type": "forged",
       "tier": 3,
-      "recipe": ["开心", "大"],
-      "structure": "Hai tay tháo thanh chốt ngang để mở rộng cánh cửa."
+      "hsk": 1,
+      "recipe": [
+        "开心",
+        "大"
+      ],
+      "structure": "Hai tay tháo thanh chốt ngang để mở rộng cánh cửa.",
+      "radicals": [
+        "廾"
+      ],
+      "phonetic": null,
+      "example": {
+        "zh": "门已经开了",
+        "vi": "Cửa đã mở rồi"
+      }
     },
     "关": {
       "char": "关",
@@ -321,8 +711,21 @@
       "icon": "fluent-emoji-flat:locked",
       "type": "forged",
       "tier": 3,
-      "recipe": ["开", "反"],
-      "structure": "Cài then ngang giữ chặt hai cánh cửa, ngược với 开."
+      "hsk": 2,
+      "recipe": [
+        "开",
+        "反"
+      ],
+      "structure": "Cài then ngang giữ chặt hai cánh cửa, ngược với 开.",
+      "radicals": [
+        "丷",
+        "天"
+      ],
+      "phonetic": null,
+      "example": {
+        "zh": "请你把门关上",
+        "vi": "Mời bạn đóng cửa lại"
+      }
     },
     "来": {
       "char": "来",
@@ -332,8 +735,21 @@
       "icon": "fluent-emoji-flat:inbox-tray",
       "type": "forged",
       "tier": 3,
-      "recipe": ["近", "快"],
-      "structure": "Vốn vẽ cây lúa mì (món quà trời ban đến); mượn nghĩa là đi tới, đến."
+      "hsk": 1,
+      "recipe": [
+        "近",
+        "快"
+      ],
+      "structure": "Vốn vẽ cây lúa mì (món quà trời ban đến); mượn nghĩa là đi tới, đến.",
+      "radicals": [
+        "未",
+        "丷"
+      ],
+      "phonetic": null,
+      "example": {
+        "zh": "欢迎你来我家",
+        "vi": "Chào mừng bạn đến nhà tôi"
+      }
     },
     "去": {
       "char": "去",
@@ -343,8 +759,21 @@
       "icon": "fluent-emoji-flat:outbox-tray",
       "type": "forged",
       "tier": 3,
-      "recipe": ["来", "反"],
-      "structure": "Người rời khỏi chỗ ở ban đầu để đi nơi khác, ngược với 来."
+      "hsk": 1,
+      "recipe": [
+        "来",
+        "反"
+      ],
+      "structure": "Người rời khỏi chỗ ở ban đầu để đi nơi khác, ngược với 来.",
+      "radicals": [
+        "土",
+        "厶"
+      ],
+      "phonetic": null,
+      "example": {
+        "zh": "我们一起去学校",
+        "vi": "Chúng ta cùng đi đến trường"
+      }
     },
     "近": {
       "char": "近",
@@ -354,8 +783,21 @@
       "icon": "fluent-emoji-flat:round-pushpin",
       "type": "forged",
       "tier": 3,
-      "recipe": ["小", "快"],
-      "structure": "Bộ Quai xước 辶 (bước chân) + 斤 (mượn âm) → khoảng cách bước chân ngắn, gần."
+      "hsk": 2,
+      "recipe": [
+        "小",
+        "快"
+      ],
+      "structure": "Bộ Quai xước 辶 (bước chân) + 斤 (mượn âm) → khoảng cách bước chân ngắn, gần.",
+      "radicals": [
+        "辶",
+        "斤"
+      ],
+      "phonetic": "斤 jīn",
+      "example": {
+        "zh": "学校离我家很近",
+        "vi": "Trường học rất gần nhà tôi"
+      }
     },
     "远": {
       "char": "远",
@@ -365,8 +807,21 @@
       "icon": "fluent-emoji-flat:telescope",
       "type": "forged",
       "tier": 3,
-      "recipe": ["近", "反"],
-      "structure": "Bộ Quai xước 辶 (đi đường) + 元 (mượn âm) → đường đi xa xôi, ngược với 近."
+      "hsk": 2,
+      "recipe": [
+        "近",
+        "反"
+      ],
+      "structure": "Bộ Quai xước 辶 (đi đường) + 元 (mượn âm) → đường đi xa xôi, ngược với 近.",
+      "radicals": [
+        "辶",
+        "元"
+      ],
+      "phonetic": "元 yuán",
+      "example": {
+        "zh": "他家离这里很远",
+        "vi": "Nhà anh ấy rất xa chỗ này"
+      }
     },
     "贵": {
       "char": "贵",
@@ -376,8 +831,21 @@
       "icon": "fluent-emoji-flat:gem-stone",
       "type": "forged",
       "tier": 3,
-      "recipe": ["重", "好"],
-      "structure": "Dưới có bộ Bối 贝 (vỏ sò — tiền tệ cổ) → vật có giá trị cao, đắt đỏ."
+      "hsk": 2,
+      "recipe": [
+        "重",
+        "好"
+      ],
+      "structure": "Dưới có bộ Bối 贝 (vỏ sò — tiền tệ cổ) → vật có giá trị cao, đắt đỏ.",
+      "radicals": [
+        "中",
+        "贝"
+      ],
+      "phonetic": null,
+      "example": {
+        "zh": "这件衣服太贵了",
+        "vi": "Chiếc áo này đắt quá rồi"
+      }
     },
     "便宜": {
       "char": "便宜",
@@ -387,8 +855,29 @@
       "icon": "fluent-emoji-flat:coin",
       "type": "forged",
       "tier": 3,
-      "recipe": ["贵", "反"],
-      "structure": "便 (thuận tiện) + 宜 (thích hợp) → giá cả phải chăng, rẻ, ngược với 贵."
+      "hsk": 2,
+      "recipe": [
+        "贵",
+        "反"
+      ],
+      "structure": "便 (thuận tiện) + 宜 (thích hợp) → giá cả phải chăng, rẻ, ngược với 贵.",
+      "radicals": [
+        "亻",
+        "更",
+        "宀",
+        "且"
+      ],
+      "phonetic": null,
+      "example": {
+        "zh": "这个水果很便宜",
+        "vi": "Loại trái cây này rất rẻ"
+      },
+      "pinyinAlt": [
+        {
+          "py": "biànyí",
+          "meaning": "tiện lợi, tùy nghi"
+        }
+      ]
     },
     "早": {
       "char": "早",
@@ -398,8 +887,21 @@
       "icon": "fluent-emoji-flat:sunrise",
       "type": "forged",
       "tier": 3,
-      "recipe": ["新", "亮"],
-      "structure": "Chữ Nhật 日 (mặt trời) vừa nhô lên khỏi nét 十 (dấu mốc buổi sáng)."
+      "hsk": 2,
+      "recipe": [
+        "新",
+        "亮"
+      ],
+      "structure": "Chữ Nhật 日 (mặt trời) vừa nhô lên khỏi nét 十 (dấu mốc buổi sáng).",
+      "radicals": [
+        "日",
+        "十"
+      ],
+      "phonetic": null,
+      "example": {
+        "zh": "我每天起得很早",
+        "vi": "Mỗi ngày tôi dậy rất sớm"
+      }
     },
     "晚": {
       "char": "晚",
@@ -409,9 +911,21 @@
       "icon": "fluent-emoji-flat:night-with-stars",
       "type": "forged",
       "tier": 3,
-      "recipe": ["早", "反"],
-      "structure": "Bộ Nhật 日 (mặt trời) + 免 (mượn âm) → mặt trời lặn xuống, trời tối muộn, ngược với 早."
+      "hsk": 2,
+      "recipe": [
+        "早",
+        "反"
+      ],
+      "structure": "Bộ Nhật 日 (mặt trời) + 免 (mượn âm) → mặt trời lặn xuống, trời tối muộn, ngược với 早.",
+      "radicals": [
+        "日",
+        "免"
+      ],
+      "phonetic": null,
+      "example": {
+        "zh": "今天他回家很晚",
+        "vi": "Hôm nay anh ấy về nhà muộn"
+      }
     }
   }
 }
-
