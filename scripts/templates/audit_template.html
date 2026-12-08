@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hanzi Alchemy — Báo Cáo Kiểm Định Từ Vựng</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        hanzi: ['"Noto Serif SC"', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>{{STYLES}}</style>
+</head>
+<body class="bg-[#16071B] text-[#F6EFE6] font-sans min-h-screen antialiased">
+    <header class="sticky top-0 z-30 bg-[#120516]/95 backdrop-blur-md border-b border-amber-400/20 shadow-xl">
+        <div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-3.5 flex flex-col gap-3">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                    <h1 class="text-lg sm:text-xl font-extrabold text-amber-200 flex items-center gap-2">
+                        <span>🔍</span>
+                        <span>Hanzi Alchemy — Bảng Kiểm Định Dữ Liệu</span>
+                    </h1>
+                    <p id="reportMeta" class="text-xs text-purple-200/70 mt-0.5"></p>
+                </div>
+                <div class="flex items-center gap-2 flex-wrap">
+                    <button id="btnDownloadSheet" type="button" class="px-3 py-1.5 rounded-xl bg-purple-500/20 hover:bg-purple-500/35 border border-purple-400/40 text-purple-100 text-xs font-bold transition active:scale-95">
+                        🖼️ Tải ảnh lưới PNG
+                    </button>
+                    <button id="btnVisionAudit" type="button" class="px-3 py-1.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/35 border border-emerald-400/40 text-emerald-200 text-xs font-extrabold transition active:scale-95">
+                        🤖 AI Tự Soi & Đề Xuất
+                    </button>
+                    <button id="btnClearFlags" type="button" class="px-3 py-1.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/30 border border-rose-400/35 text-rose-200 text-xs font-bold transition active:scale-95">
+                        🗑️ Xóa toàn bộ đánh dấu
+                    </button>
+                    <button id="btnCopyMarkdown" type="button" class="px-3.5 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-[#1E0B24] text-xs font-extrabold transition shadow-lg active:scale-95">
+                        📋 Copy lệnh sửa (<span id="flaggedTotalBadge">0</span>)
+                    </button>
+                </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <div id="packTabs" class="flex items-center gap-2 overflow-x-auto pb-0.5"></div>
+                <div id="packStats" class="flex items-center gap-2 flex-wrap text-xs"></div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2.5">
+                <div class="relative flex-1 min-w-[220px] max-w-md">
+                    <input id="searchInput" type="text" placeholder="Tìm chữ Hán, Pinyin, nghĩa Việt, mã icon..." class="w-full pl-3 pr-8 py-1.5 text-xs bg-[#220D2A] text-amber-50 placeholder-purple-300/45 border border-purple-400/25 rounded-xl focus:outline-none focus:border-amber-400/70">
+                    <button id="btnClearSearch" type="button" class="hidden absolute right-2 top-1/2 -translate-y-1/2 text-purple-300/70 hover:text-white text-xs">✕</button>
+                </div>
+                <div id="filterPills" class="flex items-center gap-1.5 flex-wrap"></div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-[1440px] mx-auto px-4 sm:px-6 py-4">
+        <div class="rounded-2xl border border-amber-400/20 bg-[#1B0922]/90 overflow-x-auto shadow-2xl">
+            <table class="w-full text-left border-collapse min-w-[1020px]">
+                <thead class="bg-[#130518] text-[11px] uppercase tracking-wider text-amber-300/85 border-b border-amber-400/20">
+                    <tr>
+                        <th class="py-3 px-3 w-[150px]">1. Icon & Mã Icon</th>
+                        <th class="py-3 px-3 w-[200px]">2. Chữ Hán / Pinyin / Nghĩa</th>
+                        <th class="py-3 px-3 w-[180px]">3. Được ghép từ</th>
+                        <th class="py-3 px-3 w-[210px]">4. Nhánh tiến hóa</th>
+                        <th class="py-3 px-3">5. Giải thích chiết tự (214 bộ thủ)</th>
+                        <th class="py-3 px-3 w-[270px]">6. Đánh giá & Gợi ý Icon</th>
+                    </tr>
+                </thead>
+                <tbody id="auditTableBody" class="divide-y divide-white/10 text-xs"></tbody>
+            </table>
+            <div id="emptyState" class="hidden py-12 text-center text-sm text-purple-200/60">
+                Không có từ vựng nào khớp với bộ lọc hiện tại.
+            </div>
+        </div>
+    </main>
+
+    <!-- Gemini Vision API Key Modal -->
+    <div id="visionModal" role="dialog" aria-modal="true" aria-labelledby="visionModalTitle" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+        <div class="bg-[#1B0922] border border-emerald-400/40 max-w-md w-full rounded-3xl p-5 shadow-2xl space-y-3.5">
+            <div class="flex items-center justify-between gap-2">
+                <h2 id="visionModalTitle" class="text-base font-extrabold text-emerald-200 flex items-center gap-2">
+                    <span>🤖</span><span>AI Tự Soi Ảnh Lưới (Gemini Vision)</span>
+                </h2>
+                <button id="btnCloseVisionModal" type="button" class="w-8 h-8 rounded-xl bg-white/10 hover:bg-white/20 text-amber-100 font-bold">✕</button>
+            </div>
+            <p class="text-xs text-purple-200/80 leading-relaxed">
+                Hệ thống sẽ xuất ảnh lưới 6 cột của gói đang mở, gửi tới Gemini Vision để bắt các icon bị chìm nền tối hoặc lệch nghĩa, rồi tự tìm icon thay thế trong 4 bộ whitelist.
+            </p>
+            <div>
+                <label for="geminiKeyInput" class="block text-[11px] font-bold text-amber-200 mb-1">Gemini API Key (chỉ lưu trong trình duyệt):</label>
+                <div class="flex gap-1.5">
+                    <input id="geminiKeyInput" type="password" placeholder="AIza..." class="flex-1 px-3 py-2 rounded-xl bg-[#120516] border border-purple-400/30 text-xs text-amber-50 focus:outline-none focus:border-emerald-400">
+                    <button id="btnToggleKeyVis" type="button" class="px-2.5 rounded-xl bg-white/5 hover:bg-white/15 border border-white/15 text-xs">👁️</button>
+                    <button id="btnClearApiKey" type="button" class="px-2.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/30 border border-rose-400/30 text-rose-200 text-xs font-bold">Xóa</button>
+                </div>
+            </div>
+            <div id="visionStatusBox" class="hidden rounded-xl px-3 py-2 text-xs leading-snug"></div>
+            <div class="flex justify-end gap-2 pt-1">
+                <button id="btnCancelVision" type="button" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-bold text-purple-100">Đóng</button>
+                <button id="btnRunVision" type="button" class="px-4 py-2 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-[#0A201A] text-xs font-extrabold transition shadow-lg">
+                    🚀 Bắt đầu soi gói này
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="auditToast" class="hidden fixed bottom-4 right-4 z-50 px-4 py-2.5 rounded-xl bg-[#130518]/95 border border-amber-400/50 text-xs font-bold text-amber-100 shadow-2xl"></div>
+
+    <script>window.__AUDIT_DATA__ = {{AUDIT_DATA_JSON}}; window.__LOCAL_SVG_MAP__ = {{LOCAL_SVG_MAP_JSON}};</script>
+    <script>{{SCRIPT}}</script>
+</body>
+</html>

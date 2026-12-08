@@ -1,0 +1,478 @@
+{
+  "packId": "nature",
+  "title": "Thiên Nhiên & Đời Sống",
+  "description": "4 nguyên tố tự nhiên kết hợp thành thiên nhiên, thời tiết và đời sống HSK 1-2.",
+  "baseElements": [
+    "水",
+    "火",
+    "土",
+    "风"
+  ],
+  "tierLabels": {
+    "1": "Tầng 1 (Tự nhiên)",
+    "2": "Tầng 2 (Thời tiết)",
+    "3": "Tầng 3 (Đời sống)"
+  },
+  "elements": {
+    "水": {
+      "char": "水",
+      "pinyin": "shuǐ",
+      "hanviet": "Thủy",
+      "meaning": "Nước",
+      "icon": "fluent-emoji-flat:droplet",
+      "type": "base",
+      "tier": 0,
+      "structure": "Chữ tượng hình dòng nước chảy uốn lượn; khi đứng bên trái chữ khác biến thành bộ 氵 (ba chấm thủy)."
+    },
+    "火": {
+      "char": "火",
+      "pinyin": "huǒ",
+      "hanviet": "Hỏa",
+      "meaning": "Lửa",
+      "icon": "fluent-emoji-flat:fire",
+      "type": "base",
+      "tier": 0,
+      "structure": "Chữ tượng hình ngọn lửa bập bùng có tia lửa bắn ra hai bên; khi nằm ở đáy chữ đôi khi biến thành 灬."
+    },
+    "土": {
+      "char": "土",
+      "pinyin": "tǔ",
+      "hanviet": "Thổ",
+      "meaning": "Đất",
+      "icon": "fluent-emoji-flat:rock",
+      "type": "base",
+      "tier": 0,
+      "structure": "Chữ tượng hình mô đất nhô lên trên mặt đất phẳng (nét ngang đáy dài hơn nét ngang trên)."
+    },
+    "风": {
+      "char": "风",
+      "pinyin": "fēng",
+      "hanviet": "Phong",
+      "meaning": "Gió",
+      "icon": "fluent-emoji-flat:wind-face",
+      "type": "base",
+      "tier": 0,
+      "structure": "Phồn thể 風 mang bộ Trùng 虫 bên trong (người xưa tin gió thổi sinh côn trùng); giản thể gồm khung 几 ôm lấy nét 乂."
+    },
+    "泥": {
+      "char": "泥",
+      "pinyin": "ní",
+      "hanviet": "Nê",
+      "meaning": "Bùn đất",
+      "icon": "fluent-emoji-flat:brown-circle",
+      "type": "forged",
+      "tier": 1,
+      "recipe": [
+        "水",
+        "土"
+      ],
+      "structure": "Bộ Thủy 氵 (nước) + 尼 (gần kề, mượn âm) → đất thấm nước quyện lại thành bùn nhão."
+    },
+    "蒸汽": {
+      "char": "蒸汽",
+      "pinyin": "zhēngqì",
+      "hanviet": "Chưng khí",
+      "meaning": "Hơi nước",
+      "icon": "fluent-emoji-flat:hot-springs",
+      "type": "forged",
+      "tier": 1,
+      "recipe": [
+        "水",
+        "火"
+      ],
+      "structure": "蒸 (hấp nóng, chứa bộ Hỏa 灬 ở đáy) + 汽 (bộ Thủy 氵 + Khí 气) → hơi nước bốc lên khi gặp nhiệt."
+    },
+    "岩浆": {
+      "char": "岩浆",
+      "pinyin": "yánjiāng",
+      "hanviet": "Nham tương",
+      "meaning": "Dung nham",
+      "icon": "fluent-emoji-flat:comet",
+      "type": "forged",
+      "tier": 1,
+      "recipe": [
+        "土",
+        "火"
+      ],
+      "structure": "岩 (núi 山 trên đá 石) + 浆 (chất lỏng sánh, có bộ Thủy 水) → đá nung chảy đỏ rực thành dung nham."
+    },
+    "山": {
+      "char": "山",
+      "pinyin": "shān",
+      "hanviet": "Sơn",
+      "meaning": "Ngọn núi",
+      "icon": "fluent-emoji-flat:mountain",
+      "type": "forged",
+      "tier": 1,
+      "recipe": [
+        "土",
+        "土"
+      ],
+      "structure": "Chữ tượng hình ba đỉnh núi nhấp nhô vươn cao lên bầu trời."
+    },
+    "大海": {
+      "char": "大海",
+      "pinyin": "dàhǎi",
+      "hanviet": "Đại hải",
+      "meaning": "Biển cả",
+      "icon": "fluent-emoji-flat:water-wave",
+      "type": "forged",
+      "tier": 1,
+      "recipe": [
+        "水",
+        "水"
+      ],
+      "structure": "大 (to lớn) + 海 (bộ Thủy 氵 + 每 mỗi/mọi) → nơi muôn dòng nước lớn tụ về thành biển cả."
+    },
+    "烟": {
+      "char": "烟",
+      "pinyin": "yān",
+      "hanviet": "Yên",
+      "meaning": "Khói",
+      "icon": "fluent-emoji-flat:fog",
+      "type": "forged",
+      "tier": 1,
+      "recipe": [
+        "火",
+        "风"
+      ],
+      "structure": "Bộ Hỏa 火 (lửa) + chữ 因 (mượn âm) → làn khói bay lên từ ngọn lửa."
+    },
+    "尘": {
+      "char": "尘",
+      "pinyin": "chén",
+      "hanviet": "Trần",
+      "meaning": "Bụi",
+      "icon": "fluent-emoji-flat:dashing-away",
+      "type": "forged",
+      "tier": 1,
+      "recipe": [
+        "土",
+        "风"
+      ],
+      "structure": "Chữ 小 (nhỏ bé) nằm trên bộ Thổ 土 (đất) → những hạt đất nhỏ li ti bay trong gió là bụi."
+    },
+    "云": {
+      "char": "云",
+      "pinyin": "yún",
+      "hanviet": "Vân",
+      "meaning": "Đám mây",
+      "icon": "fluent-emoji-flat:cloud",
+      "type": "forged",
+      "tier": 1,
+      "recipe": [
+        "水",
+        "风"
+      ],
+      "structure": "Nét ngang trên chỉ bầu trời, phần 厶 bên dưới mô phỏng làn mây cuộn tròn trôi lơ lửng."
+    },
+    "雨": {
+      "char": "雨",
+      "pinyin": "yǔ",
+      "hanviet": "Vũ",
+      "meaning": "Mưa",
+      "icon": "fluent-emoji-flat:cloud-with-rain",
+      "type": "forged",
+      "tier": 2,
+      "recipe": [
+        "云",
+        "水"
+      ],
+      "structure": "Khung trên là bầu trời và đám mây, 4 chấm bên trong tượng trưng những giọt mưa rơi xuống."
+    },
+    "冷": {
+      "char": "冷",
+      "pinyin": "lěng",
+      "hanviet": "Lãnh",
+      "meaning": "Lạnh giá",
+      "icon": "fluent-emoji-flat:cold-face",
+      "type": "forged",
+      "tier": 2,
+      "recipe": [
+        "云",
+        "风"
+      ],
+      "structure": "Bộ Băng 冫 (hai chấm băng giá) + 令 (mượn âm) → cảm giác lạnh buốt."
+    },
+    "冰": {
+      "char": "冰",
+      "pinyin": "bīng",
+      "hanviet": "Băng",
+      "meaning": "Nước đá",
+      "icon": "fluent-emoji-flat:ice",
+      "type": "forged",
+      "tier": 2,
+      "recipe": [
+        "水",
+        "冷"
+      ],
+      "structure": "Bộ Băng 冫 (đông giá) ghép cùng bộ Thủy 水 (nước) → nước đóng cứng lại thành đá."
+    },
+    "雪": {
+      "char": "雪",
+      "pinyin": "xuě",
+      "hanviet": "Tuyết",
+      "meaning": "Tuyết rơi",
+      "icon": "fluent-emoji-flat:snowflake",
+      "type": "forged",
+      "tier": 2,
+      "recipe": [
+        "雨",
+        "冷"
+      ],
+      "structure": "Bộ Vũ 雨 (mưa) nằm trên nét 彐 tượng trưng bàn tay quét → thứ mưa trắng rơi xuống có thể dùng tay quét đi."
+    },
+    "火山": {
+      "char": "火山",
+      "pinyin": "huǒshān",
+      "hanviet": "Hỏa sơn",
+      "meaning": "Núi lửa",
+      "icon": "fluent-emoji-flat:volcano",
+      "type": "forged",
+      "tier": 2,
+      "recipe": [
+        "山",
+        "火"
+      ],
+      "structure": "Ghép trực tiếp từ 火 (Lửa) và 山 (Núi) → ngọn núi phun trào lửa đỏ."
+    },
+    "草": {
+      "char": "草",
+      "pinyin": "cǎo",
+      "hanviet": "Thảo",
+      "meaning": "Cỏ",
+      "icon": "fluent-emoji-flat:herb",
+      "type": "forged",
+      "tier": 2,
+      "recipe": [
+        "雨",
+        "土"
+      ],
+      "structure": "Bộ Thảo đầu 艹 (cây cỏ) nằm trên chữ 早 (sớm, mượn âm) → ngọn cỏ xanh mọc từ đất ẩm."
+    },
+    "木": {
+      "char": "木",
+      "pinyin": "mù",
+      "hanviet": "Mộc",
+      "meaning": "Cây cối",
+      "icon": "fluent-emoji-flat:deciduous-tree",
+      "type": "forged",
+      "tier": 2,
+      "recipe": [
+        "草",
+        "土"
+      ],
+      "structure": "Chữ tượng hình cái cây có thân thẳng, cành lá xòe rộng và bộ rễ cắm sâu vào đất."
+    },
+    "森林": {
+      "char": "森林",
+      "pinyin": "sēnlín",
+      "hanviet": "Sâm lâm",
+      "meaning": "Rừng rậm",
+      "icon": "fluent-emoji-flat:evergreen-tree",
+      "type": "forged",
+      "tier": 2,
+      "recipe": [
+        "木",
+        "木"
+      ],
+      "structure": "森 (3 chữ Mộc 木 chồng lên) + 林 (2 chữ Mộc 木 đứng cạnh) → năm cái cây tạo nên rừng rậm bạt ngàn."
+    },
+    "砖": {
+      "char": "砖",
+      "pinyin": "zhuān",
+      "hanviet": "Chuyên",
+      "meaning": "Viên gạch",
+      "icon": "fluent-emoji-flat:brick",
+      "type": "forged",
+      "tier": 3,
+      "recipe": [
+        "泥",
+        "火"
+      ],
+      "structure": "Bộ Thạch 石 (đá cứng) + 专 (mượn âm) → bùn đất nung qua lửa cứng như đá thành viên gạch."
+    },
+    "房子": {
+      "char": "房子",
+      "pinyin": "fángzi",
+      "hanviet": "Phòng tử",
+      "meaning": "Ngôi nhà",
+      "icon": "fluent-emoji-flat:house",
+      "type": "forged",
+      "tier": 3,
+      "recipe": [
+        "砖",
+        "砖"
+      ],
+      "structure": "房 gồm bộ Hộ 户 (cánh cửa nhà) + 方 (vuông vức) kèm hậu tố danh từ 子 → ngôi nhà vững chãi."
+    },
+    "生命": {
+      "char": "生命",
+      "pinyin": "shēngmìng",
+      "hanviet": "Sinh mệnh",
+      "meaning": "Sự sống",
+      "icon": "fluent-emoji-flat:dna",
+      "type": "forged",
+      "tier": 3,
+      "recipe": [
+        "泥",
+        "水"
+      ],
+      "structure": "生 (mầm non nhô lên từ đất, sinh sôi) + 命 (mạng sống) → khởi nguồn của sự sống."
+    },
+    "人": {
+      "char": "人",
+      "pinyin": "rén",
+      "hanviet": "Nhân",
+      "meaning": "Con người",
+      "icon": "fluent-emoji-flat:person-standing",
+      "type": "forged",
+      "tier": 3,
+      "recipe": [
+        "生命",
+        "土"
+      ],
+      "structure": "Chữ tượng hình dáng con người bước đi vững vàng trên hai chân."
+    },
+    "休息": {
+      "char": "休息",
+      "pinyin": "xiūxi",
+      "hanviet": "Hưu tức",
+      "meaning": "Nghỉ ngơi",
+      "icon": "fluent-emoji-flat:sleeping-face",
+      "type": "forged",
+      "tier": 3,
+      "recipe": [
+        "人",
+        "木"
+      ],
+      "structure": "休 gồm bộ Nhân đứng 亻 tựa vào gốc cây 木 + 息 (tự 自 + tâm 心, điều hòa hơi thở) → nghỉ ngơi."
+    },
+    "家": {
+      "char": "家",
+      "pinyin": "jiā",
+      "hanviet": "Gia",
+      "meaning": "Gia đình",
+      "icon": "fluent-emoji-flat:house-with-garden",
+      "type": "forged",
+      "tier": 3,
+      "recipe": [
+        "人",
+        "房子"
+      ],
+      "structure": "Bộ Miên 宀 (mái nhà) che chở cho bộ Thỉ 豕 (con lợn — tài sản gia đình thời xưa) → tổ ấm gia đình."
+    },
+    "朋友": {
+      "char": "朋友",
+      "pinyin": "péngyou",
+      "hanviet": "Bằng hữu",
+      "meaning": "Bạn bè",
+      "icon": "fluent-emoji-flat:handshake",
+      "type": "forged",
+      "tier": 3,
+      "recipe": [
+        "人",
+        "人"
+      ],
+      "structure": "朋 (hai chuỗi ngọc/vầng trăng 月 sóng đôi) + 友 (hai bàn tay nắm lấy nhau) → bạn bè thân thiết."
+    },
+    "水果": {
+      "char": "水果",
+      "pinyin": "shuǐguǒ",
+      "hanviet": "Thủy quả",
+      "meaning": "Trái cây",
+      "icon": "fluent-emoji-flat:red-apple",
+      "type": "forged",
+      "tier": 3,
+      "recipe": [
+        "木",
+        "雨"
+      ],
+      "structure": "水 (nước) + 果 (trái tròn mọc trên ngọn cây 木) → trái cây tươi mọng nước."
+    },
+    "米": {
+      "char": "米",
+      "pinyin": "mǐ",
+      "hanviet": "Mễ",
+      "meaning": "Gạo",
+      "icon": "fluent-emoji-flat:sheaf-of-rice",
+      "type": "forged",
+      "tier": 3,
+      "recipe": [
+        "草",
+        "草"
+      ],
+      "structure": "Chữ tượng hình những hạt gạo trắng tách ra từ bông lúa."
+    },
+    "米饭": {
+      "char": "米饭",
+      "pinyin": "mǐfàn",
+      "hanviet": "Mễ phạn",
+      "meaning": "Cơm",
+      "icon": "fluent-emoji-flat:cooked-rice",
+      "type": "forged",
+      "tier": 3,
+      "recipe": [
+        "米",
+        "火"
+      ],
+      "structure": "米 (gạo) + 饭 (bộ Thực 饣 chỉ đồ ăn + 反 mượn âm) → gạo nấu chín thành cơm."
+    },
+    "粥": {
+      "char": "粥",
+      "pinyin": "zhōu",
+      "hanviet": "Chúc",
+      "meaning": "Cháo",
+      "icon": "fluent-emoji-flat:bowl-with-spoon",
+      "type": "forged",
+      "tier": 3,
+      "recipe": [
+        "米",
+        "水"
+      ],
+      "structure": "Chữ 米 (gạo) nằm giữa hai bộ Cung 弓 tượng trưng hơi nước cuộn quanh nồi cháo."
+    },
+    "吃": {
+      "char": "吃",
+      "pinyin": "chī",
+      "hanviet": "Cật",
+      "meaning": "Ăn",
+      "icon": "fluent-emoji-flat:face-savoring-food",
+      "type": "forged",
+      "tier": 3,
+      "recipe": [
+        "人",
+        "米饭"
+      ],
+      "structure": "Bộ Khẩu 口 (cái miệng) + 乞 (mượn âm) → hành động đưa thức ăn vào miệng để ăn."
+    },
+    "喝": {
+      "char": "喝",
+      "pinyin": "hē",
+      "hanviet": "Hát",
+      "meaning": "Uống",
+      "icon": "fluent-emoji-flat:cup-with-straw",
+      "type": "forged",
+      "tier": 3,
+      "recipe": [
+        "人",
+        "水"
+      ],
+      "structure": "Bộ Khẩu 口 (cái miệng) + 曷 (mượn âm) → hành động dùng miệng uống nước."
+    },
+    "做饭": {
+      "char": "做饭",
+      "pinyin": "zuòfàn",
+      "hanviet": "Tác phạn",
+      "meaning": "Nấu ăn",
+      "icon": "fluent-emoji-flat:cooking",
+      "type": "forged",
+      "tier": 3,
+      "recipe": [
+        "火",
+        "木"
+      ],
+      "structure": "做 (làm, có bộ Nhân đứng 亻) + 饭 (cơm, có bộ Thực 饣) → nhóm lửa nấu cơm, làm bếp."
+    }
+  }
+}

@@ -1,0 +1,510 @@
+{
+  "packId": "human",
+  "title": "Con Người & Gia Đình",
+  "description": "5 nguyên tố gốc về con người ghép thành gia đình, trường học, nghề nghiệp và xã hội HSK 1-4.",
+  "baseElements": [
+    "人",
+    "女",
+    "子",
+    "手",
+    "心"
+  ],
+  "tierLabels": {
+    "1": "Tầng 1 (Cảm xúc & Giao tiếp)",
+    "2": "Tầng 2 (Gia đình & Nghề nghiệp)",
+    "3": "Tầng 3 (Tổ ấm & Cuộc sống)",
+    "4": "Tầng 4 (Trường học & Xã hội)"
+  },
+  "elements": {
+    "人": {
+      "char": "人",
+      "pinyin": "rén",
+      "hanviet": "Nhân",
+      "meaning": "Người",
+      "icon": "fluent-emoji-flat:person",
+      "type": "base",
+      "tier": 0,
+      "hsk": 1,
+      "structure": "Chữ tượng hình dáng người bước đi hai chân; đứng bên trái chữ khác thường viết thành bộ Nhân đứng 亻."
+    },
+    "女": {
+      "char": "女",
+      "pinyin": "nǚ",
+      "hanviet": "Nữ",
+      "meaning": "Phụ nữ",
+      "icon": "fluent-emoji-flat:woman",
+      "type": "base",
+      "tier": 0,
+      "hsk": 1,
+      "structure": "Chữ tượng hình người phụ nữ ngồi khoanh tay; là bộ Nữ 女 trong các chữ chỉ giới nữ và người thân."
+    },
+    "子": {
+      "char": "子",
+      "pinyin": "zǐ",
+      "hanviet": "Tử",
+      "meaning": "Trẻ nhỏ",
+      "icon": "fluent-emoji-flat:baby",
+      "type": "base",
+      "tier": 0,
+      "hsk": 1,
+      "structure": "Chữ tượng hình em bé quấn tã giang hai tay; làm bộ Tử 子 biểu thị trẻ nhỏ hoặc con cái."
+    },
+    "手": {
+      "char": "手",
+      "pinyin": "shǒu",
+      "hanviet": "Thủ",
+      "meaning": "Bàn tay",
+      "icon": "fluent-emoji-flat:raised-hand",
+      "type": "base",
+      "tier": 0,
+      "hsk": 1,
+      "structure": "Chữ tượng hình bàn tay xòe năm ngón; ghép bên trái chữ khác viết gọn thành bộ Tài gẩy 扌."
+    },
+    "心": {
+      "char": "心",
+      "pinyin": "xīn",
+      "hanviet": "Tâm",
+      "meaning": "Trái tim",
+      "icon": "fluent-emoji-flat:red-heart",
+      "type": "base",
+      "tier": 0,
+      "hsk": 1,
+      "structure": "Chữ tượng hình quả tim; đứng bên trái biến thành bộ Tâm đứng 忄 chỉ tình cảm, tâm trí."
+    },
+    "从": {
+      "char": "从",
+      "pinyin": "cóng",
+      "hanviet": "Tòng",
+      "meaning": "Đi theo",
+      "icon": "fluent-emoji-flat:footprints",
+      "type": "forged",
+      "tier": 1,
+      "hsk": 2,
+      "recipe": [
+        "人",
+        "人"
+      ],
+      "structure": "Chữ hội ý gồm hai chữ 人 nối bước sát nhau → người sau đi theo người trước, vâng theo."
+    },
+    "好": {
+      "char": "好",
+      "pinyin": "hǎo",
+      "hanviet": "Hảo",
+      "meaning": "Tốt đẹp",
+      "icon": "fluent-emoji-flat:thumbs-up",
+      "type": "forged",
+      "tier": 1,
+      "hsk": 1,
+      "recipe": [
+        "女",
+        "子"
+      ],
+      "structure": "Chữ hội ý ghép bộ Nữ 女 (mẹ) và bộ Tử 子 (con) bên nhau → cảnh sum vầy tốt đẹp, yên vui."
+    },
+    "友": {
+      "char": "友",
+      "pinyin": "yǒu",
+      "hanviet": "Hữu",
+      "meaning": "Tình bạn",
+      "icon": "fluent-emoji-flat:handshake",
+      "type": "forged",
+      "tier": 1,
+      "hsk": 2,
+      "recipe": [
+        "手",
+        "手"
+      ],
+      "structure": "Chữ hội ý mô phỏng hai bàn tay 又 cùng vươn ra nắm lấy nhau → gắn kết, tình bạn."
+    },
+    "爱": {
+      "char": "爱",
+      "pinyin": "ài",
+      "hanviet": "Ái",
+      "meaning": "Yêu thương",
+      "icon": "fluent-emoji-flat:smiling-face-with-hearts",
+      "type": "forged",
+      "tier": 1,
+      "hsk": 1,
+      "recipe": [
+        "人",
+        "心"
+      ],
+      "structure": "Trên có bộ Trảo 爫 và nét mái 冖 che chở cho chữ 友 (bạn bè) bên dưới → thương yêu, che chở."
+    },
+    "想": {
+      "char": "想",
+      "pinyin": "xiǎng",
+      "hanviet": "Tưởng",
+      "meaning": "Nhớ nghĩ",
+      "icon": "fluent-emoji-flat:thought-balloon",
+      "type": "forged",
+      "tier": 1,
+      "hsk": 1,
+      "recipe": [
+        "心",
+        "心"
+      ],
+      "structure": "Trên là 相 mượn âm, dưới là bộ Tâm 心 (tâm trí) → suy nghĩ, mong nhớ trong lòng."
+    },
+    "孩子": {
+      "char": "孩子",
+      "pinyin": "háizi",
+      "hanviet": "Hài tử",
+      "meaning": "Trẻ em",
+      "icon": "fluent-emoji-flat:child",
+      "type": "forged",
+      "tier": 1,
+      "hsk": 1,
+      "recipe": [
+        "子",
+        "子"
+      ],
+      "structure": "孩 gồm bộ Tử 子 chỉ trẻ nhỏ và 亥 mượn âm, ghép cùng 子 → trẻ em nói chung."
+    },
+    "儿子": {
+      "char": "儿子",
+      "pinyin": "érzi",
+      "hanviet": "Nhi tử",
+      "meaning": "Con trai",
+      "icon": "fluent-emoji-flat:boy",
+      "type": "forged",
+      "tier": 1,
+      "hsk": 1,
+      "recipe": [
+        "人",
+        "子"
+      ],
+      "structure": "儿 là bộ Nhi 儿 (trẻ nhỏ), ghép với bộ Tử 子 → đứa con trai trong gia đình."
+    },
+    "帮助": {
+      "char": "帮助",
+      "pinyin": "bāngzhù",
+      "hanviet": "Bang trợ",
+      "meaning": "Giúp đỡ",
+      "icon": "fluent-emoji-flat:palms-up-together",
+      "type": "forged",
+      "tier": 1,
+      "hsk": 2,
+      "recipe": [
+        "人",
+        "手"
+      ],
+      "structure": "帮 có bộ Cân 巾 + 邦; 助 mang bộ Lực 力 (sức lực) và 且 → góp sức nâng đỡ, giúp ích."
+    },
+    "玩": {
+      "char": "玩",
+      "pinyin": "wán",
+      "hanviet": "Ngoạn",
+      "meaning": "Vui chơi",
+      "icon": "fluent-emoji-flat:teddy-bear",
+      "type": "forged",
+      "tier": 1,
+      "hsk": 2,
+      "recipe": [
+        "子",
+        "手"
+      ],
+      "structure": "Bộ Ngọc 王 (ngọc quý) bên trái kết hợp 元 mượn âm → thưởng ngoạn, nô đùa vui chơi."
+    },
+    "拥抱": {
+      "char": "拥抱",
+      "pinyin": "yōngbào",
+      "hanviet": "Ủng bão",
+      "meaning": "Ôm ấp",
+      "icon": "fluent-emoji-flat:people-hugging",
+      "type": "forged",
+      "tier": 1,
+      "hsk": 3,
+      "recipe": [
+        "手",
+        "心"
+      ],
+      "structure": "Cả 拥 (扌+ 用) và 抱 (扌+ 包) đều dùng bộ Tài gẩy 扌 chỉ động tác vòng tay ôm ấp."
+    },
+    "姐妹": {
+      "char": "姐妹",
+      "pinyin": "jiěmèi",
+      "hanviet": "Tỷ muội",
+      "meaning": "Chị em gái",
+      "icon": "fluent-emoji-flat:woman-with-bunny-ears",
+      "type": "forged",
+      "tier": 1,
+      "hsk": 2,
+      "recipe": [
+        "女",
+        "女"
+      ],
+      "structure": "Cả 姐 (女+ 且) và 妹 (女+ 未) đều mang bộ Nữ 女 ở bên trái → chị gái và em gái."
+    },
+    "众": {
+      "char": "众",
+      "pinyin": "zhòng",
+      "hanviet": "Chúng",
+      "meaning": "Đám đông",
+      "icon": "fluent-emoji-flat:busts-in-silhouette",
+      "type": "forged",
+      "tier": 2,
+      "hsk": 3,
+      "recipe": [
+        "从",
+        "人"
+      ],
+      "structure": "Chữ hội ý gồm ba chữ 人 tụ họp thành hình tháp → số đông người, đám đông."
+    },
+    "爸爸": {
+      "char": "爸爸",
+      "pinyin": "bàba",
+      "hanviet": "Ba ba",
+      "meaning": "Bố",
+      "icon": "fluent-emoji-flat:man",
+      "type": "forged",
+      "tier": 2,
+      "hsk": 1,
+      "recipe": [
+        "人",
+        "儿子"
+      ],
+      "structure": "Chữ 爸 gồm bộ Phụ 父 (người cha) ở trên và chữ 巴 mượn âm ở dưới → tiếng gọi bố."
+    },
+    "妈妈": {
+      "char": "妈妈",
+      "pinyin": "māma",
+      "hanviet": "Ma ma",
+      "meaning": "Mẹ",
+      "icon": "fluent-emoji-flat:woman-feeding-baby",
+      "type": "forged",
+      "tier": 2,
+      "hsk": 1,
+      "recipe": [
+        "女",
+        "孩子"
+      ],
+      "structure": "Chữ 妈 có bộ Nữ 女 (phụ nữ) ở bên trái và 马 mượn âm ở bên phải → tiếng gọi mẹ."
+    },
+    "女儿": {
+      "char": "女儿",
+      "pinyin": "nǚ'ér",
+      "hanviet": "Nữ nhi",
+      "meaning": "Con gái",
+      "icon": "fluent-emoji-flat:girl",
+      "type": "forged",
+      "tier": 2,
+      "hsk": 1,
+      "recipe": [
+        "女",
+        "儿子"
+      ],
+      "structure": "女 (giới nữ) ghép với 儿 (bộ Nhi, con cái) → người con gái trong gia đình."
+    },
+    "朋友": {
+      "char": "朋友",
+      "pinyin": "péngyou",
+      "hanviet": "Bằng hữu",
+      "meaning": "Bạn bè",
+      "icon": "fluent-emoji-flat:clinking-glasses",
+      "type": "forged",
+      "tier": 2,
+      "hsk": 1,
+      "recipe": [
+        "人",
+        "友"
+      ],
+      "structure": "朋 gồm hai phần 月 kề vai sát cánh; 友 là hai tay 又 nắm nhau → bạn bè thân thiết."
+    },
+    "高兴": {
+      "char": "高兴",
+      "pinyin": "gāoxìng",
+      "hanviet": "Cao hứng",
+      "meaning": "Vui vẻ",
+      "icon": "fluent-emoji-flat:grinning-face-with-big-eyes",
+      "type": "forged",
+      "tier": 2,
+      "hsk": 1,
+      "recipe": [
+        "好",
+        "心"
+      ],
+      "structure": "高 tượng hình lầu cao (bộ Cao 高); 兴 mang bộ Bát 八 chỉ tinh thần phấn chấn, vui vẻ."
+    },
+    "工作": {
+      "char": "工作",
+      "pinyin": "gōngzuò",
+      "hanviet": "Công tác",
+      "meaning": "Công việc",
+      "icon": "fluent-emoji-flat:briefcase",
+      "type": "forged",
+      "tier": 2,
+      "hsk": 1,
+      "recipe": [
+        "手",
+        "帮助"
+      ],
+      "structure": "工 tượng hình dụng cụ thợ (bộ Công 工); 作 có bộ Nhân đứng 亻 + 乍 → người làm việc."
+    },
+    "学生": {
+      "char": "学生",
+      "pinyin": "xuéshēng",
+      "hanviet": "Học sinh",
+      "meaning": "Học sinh",
+      "icon": "fluent-emoji-flat:student",
+      "type": "forged",
+      "tier": 2,
+      "hsk": 1,
+      "recipe": [
+        "好",
+        "孩子"
+      ],
+      "structure": "学 có mái 冖 che cho trẻ nhỏ 子 học; 生 (bộ Sinh 生) chỉ mầm non → học sinh."
+    },
+    "医生": {
+      "char": "医生",
+      "pinyin": "yīshēng",
+      "hanviet": "Y sinh",
+      "meaning": "Bác sĩ",
+      "icon": "fluent-emoji-flat:health-worker",
+      "type": "forged",
+      "tier": 2,
+      "hsk": 1,
+      "recipe": [
+        "帮助",
+        "心"
+      ],
+      "structure": "医 gồm bộ Phương 匸 đựng mũi tên 矢 (dụng cụ y học cổ) ghép với 生 → thầy thuốc."
+    },
+    "礼物": {
+      "char": "礼物",
+      "pinyin": "lǐwù",
+      "hanviet": "Lễ vật",
+      "meaning": "Quà tặng",
+      "icon": "fluent-emoji-flat:wrapped-gift",
+      "type": "forged",
+      "tier": 2,
+      "hsk": 2,
+      "recipe": [
+        "爱",
+        "手"
+      ],
+      "structure": "礼 có bộ Thị 礻 (lễ nghi) + 乚; 物 mang bộ Ngưu 牛 chỉ đồ vật → món quà trao tặng."
+    },
+    "笑": {
+      "char": "笑",
+      "pinyin": "xiào",
+      "hanviet": "Tiếu",
+      "meaning": "Cười",
+      "icon": "fluent-emoji-flat:beaming-face-with-smiling-eyes",
+      "type": "forged",
+      "tier": 3,
+      "hsk": 2,
+      "recipe": [
+        "朋友",
+        "玩"
+      ],
+      "structure": "Bộ Trúc ⺮ cong như đôi mắt nheo vui phía trên chữ 夭 → nét mặt bật cười rạng rỡ."
+    },
+    "家": {
+      "char": "家",
+      "pinyin": "jiā",
+      "hanviet": "Gia",
+      "meaning": "Gia đình",
+      "icon": "fluent-emoji-flat:house-with-garden",
+      "type": "forged",
+      "tier": 3,
+      "hsk": 1,
+      "recipe": [
+        "爸爸",
+        "妈妈"
+      ],
+      "structure": "Bộ Miên 宀 (mái nhà) ở trên che cho chữ 豕 ở dưới → nếp nhà quây quần, gia đình."
+    },
+    "老师": {
+      "char": "老师",
+      "pinyin": "lǎoshī",
+      "hanviet": "Lão sư",
+      "meaning": "Giáo viên",
+      "icon": "fluent-emoji-flat:teacher",
+      "type": "forged",
+      "tier": 3,
+      "hsk": 1,
+      "recipe": [
+        "帮助",
+        "学生"
+      ],
+      "structure": "老 là bộ Lão 老 chỉ bậc trưởng bối kinh nghiệm; 师 có bộ Cân 巾 → người thầy dạy dỗ."
+    },
+    "医院": {
+      "char": "医院",
+      "pinyin": "yīyuàn",
+      "hanviet": "Y viện",
+      "meaning": "Bệnh viện",
+      "icon": "fluent-emoji-flat:hospital",
+      "type": "forged",
+      "tier": 3,
+      "hsk": 1,
+      "recipe": [
+        "医生",
+        "帮助"
+      ],
+      "structure": "医 chỉ y học cứu người; 院 gồm bộ Phụ 阝 (khuôn viên) và 完 → bệnh viện khám chữa."
+    },
+    "工人": {
+      "char": "工人",
+      "pinyin": "gōngrén",
+      "hanviet": "Công nhân",
+      "meaning": "Công nhân",
+      "icon": "fluent-emoji-flat:construction-worker",
+      "type": "forged",
+      "tier": 3,
+      "hsk": 2,
+      "recipe": [
+        "工作",
+        "人"
+      ],
+      "structure": "工 (bộ Công 工, nghề thợ) kết hợp 人 (người lao động) → người làm công, công nhân."
+    },
+    "学校": {
+      "char": "学校",
+      "pinyin": "xuéxiào",
+      "hanviet": "Học hiệu",
+      "meaning": "Trường học",
+      "icon": "fluent-emoji-flat:school",
+      "type": "forged",
+      "tier": 4,
+      "hsk": 1,
+      "recipe": [
+        "老师",
+        "学生"
+      ],
+      "structure": "学 chỉ việc học của trẻ 子; 校 có bộ Mộc 木 (ngôi nhà gỗ) + 交 → trường học."
+    },
+    "幸福": {
+      "char": "幸福",
+      "pinyin": "xìngfú",
+      "hanviet": "Hạnh phúc",
+      "meaning": "Hạnh phúc",
+      "icon": "fluent-emoji-flat:smiling-face-with-heart-eyes",
+      "type": "forged",
+      "tier": 4,
+      "hsk": 3,
+      "recipe": [
+        "爱",
+        "家"
+      ],
+      "structure": "幸 (bộ Can 干) chỉ may mắn bình an; 福 mang bộ Thị 礻 + 畐 → phước lành, hạnh phúc."
+    },
+    "社会": {
+      "char": "社会",
+      "pinyin": "shèhuì",
+      "hanviet": "Xã hội",
+      "meaning": "Xã hội",
+      "icon": "fluent-emoji-flat:cityscape",
+      "type": "forged",
+      "tier": 4,
+      "hsk": 4,
+      "recipe": [
+        "众",
+        "家"
+      ],
+      "structure": "社 gồm bộ Thị 礻 và 土 (cộng đồng hương ấp); 会 gồm 人 và 云 (tụ họp) → xã hội."
+    }
+  }
+}

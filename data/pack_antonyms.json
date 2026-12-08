@@ -1,0 +1,417 @@
+{
+  "packId": "antonyms",
+  "title": "Thế Giới Đối Nghĩa",
+  "description": "Khám phá các cặp tính từ và động từ trái nghĩa HSK 1-2 thông qua nguyên tố xúc tác 反 (Phản).",
+  "baseElements": ["大", "热", "多", "反"],
+  "tierLabels": {
+    "1": "Tầng 1 (Cơ bản)",
+    "2": "Tầng 2 (Trạng thái)",
+    "3": "Tầng 3 (Chuyển động)"
+  },
+  "elements": {
+    "大": {
+      "char": "大",
+      "pinyin": "dà",
+      "hanviet": "Đại",
+      "meaning": "To lớn",
+      "icon": "./assets/icons/size-big.svg",
+      "type": "base",
+      "tier": 0,
+      "structure": "Chữ tượng hình người dang rộng hai tay hai chân để diễn tả kích thước to lớn."
+    },
+    "热": {
+      "char": "热",
+      "pinyin": "rè",
+      "hanviet": "Nhiệt",
+      "meaning": "Nóng bức",
+      "icon": "fluent-emoji-flat:hot-face",
+      "type": "base",
+      "tier": 0,
+      "structure": "Bên dưới có bộ Hỏa 灬 (bốn chấm lửa) nung nóng phía trên."
+    },
+    "多": {
+      "char": "多",
+      "pinyin": "duō",
+      "hanviet": "Đa",
+      "meaning": "Nhiều",
+      "icon": "fluent-emoji-flat:sparkles",
+      "type": "base",
+      "tier": 0,
+      "structure": "Hai chữ Tịch 夕 (buổi tối) chồng lên nhau — hết đêm này sang đêm khác, rất nhiều."
+    },
+    "反": {
+      "char": "反",
+      "pinyin": "fǎn",
+      "hanviet": "Phản",
+      "meaning": "Đối ngược",
+      "icon": "fluent-emoji-flat:counterclockwise-arrows-button",
+      "type": "base",
+      "tier": 0,
+      "structure": "Bàn tay 又 lật ngược lại dưới vách đá 厂 — xúc tác đảo chiều ý nghĩa."
+    },
+    "小": {
+      "char": "小",
+      "pinyin": "xiǎo",
+      "hanviet": "Tiểu",
+      "meaning": "Nhỏ bé",
+      "icon": "./assets/icons/size-small.svg",
+      "type": "forged",
+      "tier": 1,
+      "recipe": ["大", "反"],
+      "structure": "Ba hạt cát nhỏ li ti tách rời nhau, đối lập hoàn toàn với 大 (to)."
+    },
+    "冷": {
+      "char": "冷",
+      "pinyin": "lěng",
+      "hanviet": "Lãnh",
+      "meaning": "Lạnh giá",
+      "icon": "fluent-emoji-flat:cold-face",
+      "type": "forged",
+      "tier": 1,
+      "recipe": ["热", "反"],
+      "structure": "Bộ Băng 冫 (hai chấm băng) + 令 (mượn âm) → lạnh lẽo, ngược với 热."
+    },
+    "少": {
+      "char": "少",
+      "pinyin": "shǎo",
+      "hanviet": "Thiểu",
+      "meaning": "Ít ỏi",
+      "icon": "fluent-emoji-flat:droplet",
+      "type": "forged",
+      "tier": 1,
+      "recipe": ["多", "反"],
+      "structure": "Chữ 小 (nhỏ) thêm nét phẩy cắt bớt đi → số lượng ít ỏi, ngược với 多."
+    },
+    "高": {
+      "char": "高",
+      "pinyin": "gāo",
+      "hanviet": "Cao",
+      "meaning": "Cao",
+      "icon": "./assets/icons/height-tall.svg",
+      "type": "forged",
+      "tier": 1,
+      "recipe": ["大", "大"],
+      "structure": "Chữ tượng hình tòa lầu gác nhiều tầng vươn cao lên trời."
+    },
+    "长": {
+      "char": "长",
+      "pinyin": "cháng",
+      "hanviet": "Trường",
+      "meaning": "Dài",
+      "icon": "./assets/icons/length-long.svg",
+      "type": "forged",
+      "tier": 1,
+      "recipe": ["大", "多"],
+      "structure": "Phồn thể 長 vẽ mái tóc dài thướt tha; giản thể rút gọn thành 长."
+    },
+    "亮": {
+      "char": "亮",
+      "pinyin": "liàng",
+      "hanviet": "Lượng",
+      "meaning": "Sáng sủa",
+      "icon": "fluent-emoji-flat:light-bulb",
+      "type": "forged",
+      "tier": 1,
+      "recipe": ["大", "热"],
+      "structure": "Phần trên giống chữ 高 (cao), dưới là 儿 → ánh sáng tỏa rạng từ trên cao."
+    },
+    "开心": {
+      "char": "开心",
+      "pinyin": "kāixīn",
+      "hanviet": "Khai tâm",
+      "meaning": "Vui vẻ",
+      "icon": "fluent-emoji-flat:grinning-face-with-smiling-eyes",
+      "type": "forged",
+      "tier": 1,
+      "recipe": ["热", "多"],
+      "structure": "开 (mở rộng) + 心 (trái tim) → mở lòng đón niềm vui, tâm trạng phấn khởi."
+    },
+    "快": {
+      "char": "快",
+      "pinyin": "kuài",
+      "hanviet": "Khoái",
+      "meaning": "Nhanh",
+      "icon": "fluent-emoji-flat:high-voltage",
+      "type": "forged",
+      "tier": 1,
+      "recipe": ["热", "热"],
+      "structure": "Bộ Tâm đứng 忄 + 夬 (dứt khoát) → nhanh nhẹn, sảng khoái."
+    },
+    "重": {
+      "char": "重",
+      "pinyin": "zhòng",
+      "hanviet": "Trọng",
+      "meaning": "Nặng",
+      "icon": "./assets/icons/weight-heavy.svg",
+      "type": "forged",
+      "tier": 1,
+      "recipe": ["多", "多"],
+      "structure": "Gồm 千 (nghìn) chồng lên 里 (dặm/làng) → sức nặng nghìn cân."
+    },
+    "假": {
+      "char": "假",
+      "pinyin": "jiǎ",
+      "hanviet": "Giả",
+      "meaning": "Giả dối",
+      "icon": "fluent-emoji-flat:performing-arts",
+      "type": "forged",
+      "tier": 1,
+      "recipe": ["反", "反"],
+      "structure": "Bộ Nhân đứng 亻 + 叚 (mượn tạm) → đồ mượn, không phải thật."
+    },
+    "矮": {
+      "char": "矮",
+      "pinyin": "ǎi",
+      "hanviet": "Ải",
+      "meaning": "Thấp lùn",
+      "icon": "./assets/icons/height-short.svg",
+      "type": "forged",
+      "tier": 2,
+      "recipe": ["高", "反"],
+      "structure": "Bộ Thỉ 矢 (mũi tên — thước đo) + 委 (cúi xuống) → dáng người thấp, ngược với 高."
+    },
+    "短": {
+      "char": "短",
+      "pinyin": "duǎn",
+      "hanviet": "Đoản",
+      "meaning": "Ngắn",
+      "icon": "./assets/icons/length-short.svg",
+      "type": "forged",
+      "tier": 2,
+      "recipe": ["长", "反"],
+      "structure": "Bộ Thỉ 矢 (mũi tên ngắn) + 豆 (hạt đậu) → kích thước ngắn, ngược với 长."
+    },
+    "黑": {
+      "char": "黑",
+      "pinyin": "hēi",
+      "hanviet": "Hắc",
+      "meaning": "Tối đen",
+      "icon": "fluent-emoji-flat:new-moon",
+      "type": "forged",
+      "tier": 2,
+      "recipe": ["亮", "反"],
+      "structure": "Ống khói bị muội than từ ngọn lửa 灬 bám đen kịt, ngược với 亮."
+    },
+    "难过": {
+      "char": "难过",
+      "pinyin": "nánguò",
+      "hanviet": "Nan quá",
+      "meaning": "Buồn bã",
+      "icon": "fluent-emoji-flat:crying-face",
+      "type": "forged",
+      "tier": 2,
+      "recipe": ["开心", "反"],
+      "structure": "难 (khó khăn) + 过 (vượt qua) → lòng nặng trĩu khó nguôi, ngược với 开心."
+    },
+    "慢": {
+      "char": "慢",
+      "pinyin": "màn",
+      "hanviet": "Mạn",
+      "meaning": "Chậm chạp",
+      "icon": "fluent-emoji-flat:snail",
+      "type": "forged",
+      "tier": 2,
+      "recipe": ["快", "反"],
+      "structure": "Bộ Tâm đứng 忄 + 曼 (kéo dài) → thong thả, chậm rãi, ngược với 快."
+    },
+    "轻": {
+      "char": "轻",
+      "pinyin": "qīng",
+      "hanviet": "Khinh",
+      "meaning": "Nhẹ nhàng",
+      "icon": "./assets/icons/weight-light.svg",
+      "type": "forged",
+      "tier": 2,
+      "recipe": ["重", "反"],
+      "structure": "Chữ giản thể gồm bộ Xa 车 (xe) + phần phải rút gọn 圣 (phồn thể 輕 dùng 巠) → xe nhẹ dễ đi, ngược với 重."
+    },
+    "真": {
+      "char": "真",
+      "pinyin": "zhēn",
+      "hanviet": "Chân",
+      "meaning": "Chân thật",
+      "icon": "fluent-emoji-flat:check-mark-button",
+      "type": "forged",
+      "tier": 2,
+      "recipe": ["假", "反"],
+      "structure": "Đặt thẳng ngay ngắn trên giá đỡ 八 → sự thật không giả dối, ngược với 假."
+    },
+    "上": {
+      "char": "上",
+      "pinyin": "shàng",
+      "hanviet": "Thượng",
+      "meaning": "Bên trên",
+      "icon": "fluent-emoji-flat:up-arrow",
+      "type": "forged",
+      "tier": 2,
+      "recipe": ["高", "亮"],
+      "structure": "Chữ chỉ sự: một nét dọc nhô lên phía trên đường chuẩn nằm ngang."
+    },
+    "下": {
+      "char": "下",
+      "pinyin": "xià",
+      "hanviet": "Hạ",
+      "meaning": "Bên dưới",
+      "icon": "fluent-emoji-flat:down-arrow",
+      "type": "forged",
+      "tier": 2,
+      "recipe": ["上", "反"],
+      "structure": "Chữ chỉ sự: nét dọc hướng xuống dưới đường chuẩn ngang, ngược với 上."
+    },
+    "好": {
+      "char": "好",
+      "pinyin": "hǎo",
+      "hanviet": "Hảo",
+      "meaning": "Tốt đẹp",
+      "icon": "fluent-emoji-flat:thumbs-up",
+      "type": "forged",
+      "tier": 2,
+      "recipe": ["开心", "真"],
+      "structure": "Bộ Nữ 女 (người mẹ) bên chữ Tử 子 (con) → mẹ ôm con là điều tốt đẹp nhất."
+    },
+    "坏": {
+      "char": "坏",
+      "pinyin": "huài",
+      "hanviet": "Hoại",
+      "meaning": "Xấu / Hỏng",
+      "icon": "fluent-emoji-flat:thumbs-down",
+      "type": "forged",
+      "tier": 2,
+      "recipe": ["好", "反"],
+      "structure": "Bộ Thổ 土 (đất) + 不 (không) → đất không thành hình, hư hỏng, ngược với 好."
+    },
+    "新": {
+      "char": "新",
+      "pinyin": "xīn",
+      "hanviet": "Tân",
+      "meaning": "Mới mẻ",
+      "icon": "fluent-emoji-flat:new-button",
+      "type": "forged",
+      "tier": 2,
+      "recipe": ["亮", "好"],
+      "structure": "Bên trái gồm 辛 (cái đục, rút gọn thành 立) + 木 (cây gỗ), bên phải là 斤 (cái rìu) → dùng rìu đẽo gỗ mới."
+    },
+    "旧": {
+      "char": "旧",
+      "pinyin": "jiù",
+      "hanviet": "Cựu",
+      "meaning": "Cũ kỹ",
+      "icon": "fluent-emoji-flat:hourglass-done",
+      "type": "forged",
+      "tier": 2,
+      "recipe": ["新", "反"],
+      "structure": "Nét sổ đứng 丨 bên cạnh chữ Nhật 日 (mặt trời qua nhiều ngày) → cũ kỹ, ngược với 新."
+    },
+    "开": {
+      "char": "开",
+      "pinyin": "kāi",
+      "hanviet": "Khai",
+      "meaning": "Mở ra",
+      "icon": "fluent-emoji-flat:unlocked",
+      "type": "forged",
+      "tier": 3,
+      "recipe": ["开心", "大"],
+      "structure": "Hai tay tháo thanh chốt ngang để mở rộng cánh cửa."
+    },
+    "关": {
+      "char": "关",
+      "pinyin": "guān",
+      "hanviet": "Quan",
+      "meaning": "Đóng lại",
+      "icon": "fluent-emoji-flat:locked",
+      "type": "forged",
+      "tier": 3,
+      "recipe": ["开", "反"],
+      "structure": "Cài then ngang giữ chặt hai cánh cửa, ngược với 开."
+    },
+    "来": {
+      "char": "来",
+      "pinyin": "lái",
+      "hanviet": "Lai",
+      "meaning": "Đến đây",
+      "icon": "fluent-emoji-flat:inbox-tray",
+      "type": "forged",
+      "tier": 3,
+      "recipe": ["近", "快"],
+      "structure": "Vốn vẽ cây lúa mì (món quà trời ban đến); mượn nghĩa là đi tới, đến."
+    },
+    "去": {
+      "char": "去",
+      "pinyin": "qù",
+      "hanviet": "Khứ",
+      "meaning": "Đi khỏi",
+      "icon": "fluent-emoji-flat:outbox-tray",
+      "type": "forged",
+      "tier": 3,
+      "recipe": ["来", "反"],
+      "structure": "Người rời khỏi chỗ ở ban đầu để đi nơi khác, ngược với 来."
+    },
+    "近": {
+      "char": "近",
+      "pinyin": "jìn",
+      "hanviet": "Cận",
+      "meaning": "Gần gũi",
+      "icon": "fluent-emoji-flat:round-pushpin",
+      "type": "forged",
+      "tier": 3,
+      "recipe": ["小", "快"],
+      "structure": "Bộ Quai xước 辶 (bước chân) + 斤 (mượn âm) → khoảng cách bước chân ngắn, gần."
+    },
+    "远": {
+      "char": "远",
+      "pinyin": "yuǎn",
+      "hanviet": "Viễn",
+      "meaning": "Xa xôi",
+      "icon": "fluent-emoji-flat:telescope",
+      "type": "forged",
+      "tier": 3,
+      "recipe": ["近", "反"],
+      "structure": "Bộ Quai xước 辶 (đi đường) + 元 (mượn âm) → đường đi xa xôi, ngược với 近."
+    },
+    "贵": {
+      "char": "贵",
+      "pinyin": "guì",
+      "hanviet": "Quý",
+      "meaning": "Đắt đỏ",
+      "icon": "fluent-emoji-flat:gem-stone",
+      "type": "forged",
+      "tier": 3,
+      "recipe": ["重", "好"],
+      "structure": "Dưới có bộ Bối 贝 (vỏ sò — tiền tệ cổ) → vật có giá trị cao, đắt đỏ."
+    },
+    "便宜": {
+      "char": "便宜",
+      "pinyin": "piányi",
+      "hanviet": "Tiện nghi",
+      "meaning": "Rẻ tiền",
+      "icon": "fluent-emoji-flat:coin",
+      "type": "forged",
+      "tier": 3,
+      "recipe": ["贵", "反"],
+      "structure": "便 (thuận tiện) + 宜 (thích hợp) → giá cả phải chăng, rẻ, ngược với 贵."
+    },
+    "早": {
+      "char": "早",
+      "pinyin": "zǎo",
+      "hanviet": "Tảo",
+      "meaning": "Sáng sớm",
+      "icon": "fluent-emoji-flat:sunrise",
+      "type": "forged",
+      "tier": 3,
+      "recipe": ["新", "亮"],
+      "structure": "Chữ Nhật 日 (mặt trời) vừa nhô lên khỏi nét 十 (dấu mốc buổi sáng)."
+    },
+    "晚": {
+      "char": "晚",
+      "pinyin": "wǎn",
+      "hanviet": "Vãn",
+      "meaning": "Buổi tối / Muộn",
+      "icon": "fluent-emoji-flat:night-with-stars",
+      "type": "forged",
+      "tier": 3,
+      "recipe": ["早", "反"],
+      "structure": "Bộ Nhật 日 (mặt trời) + 免 (mượn âm) → mặt trời lặn xuống, trời tối muộn, ngược với 早."
+    }
+  }
+}
+

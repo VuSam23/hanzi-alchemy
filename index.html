@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="vi" data-app-version="1.0.0">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Hanzi Alchemy — Luyện Kim Chữ Hán</title>
+    <meta name="description" content="Học chữ Hán HSK 1–4 qua cơ chế Ghép Ý Niệm trực quan, chiết tự 214 bộ thủ và giọng đọc AI bản ngữ.">
+    <meta name="theme-color" content="#16071B">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Hanzi Alchemy">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="vi_VN">
+    <meta property="og:title" content="Hanzi Alchemy — Luyện Kim Chữ Hán">
+    <meta property="og:description" content="Học chữ Hán HSK 1–4 qua cơ chế Ghép Ý Niệm trực quan, chiết tự 214 bộ thủ và giọng đọc AI bản ngữ.">
+    <meta property="og:image" content="./assets/branding/og-preview.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Hanzi Alchemy — Luyện Kim Chữ Hán">
+    <meta name="twitter:description" content="Học chữ Hán HSK 1–4 qua cơ chế Ghép Ý Niệm trực quan và giọng đọc AI bản ngữ.">
+    <meta name="twitter:image" content="./assets/branding/og-preview.png">
+    <link rel="manifest" href="./manifest.json">
+    <link rel="icon" type="image/svg+xml" href="./assets/branding/icon.svg">
+    <link rel="apple-touch-icon" sizes="180x180" href="./assets/branding/apple-touch-icon.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        hanzi: ['"Noto Serif SC"', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="./css/styles.css?v=1.0.0">
+</head>
+<body class="h-[100dvh] w-screen overflow-hidden flex font-sans">
+
+    <!-- ================= 1. LEFT VERTICAL TOOLBAR ================= -->
+    <aside class="w-14 h-full bg-[#140618]/95 border-r border-amber-400/15 flex flex-col items-center py-3 gap-2.5 z-30 shrink-0 shadow-xl">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-500 to-amber-700 text-[#1E0B24] font-hanzi font-black text-xl flex items-center justify-center shadow-lg border border-amber-300/60 mb-1" title="Hanzi Alchemy — Luyện Kim Chữ Hán" aria-hidden="true">
+            炼
+        </div>
+        <button id="btnClear" type="button" aria-label="Dọn sạch bàn chơi" class="w-11 h-11 rounded-xl bg-white/5 hover:bg-amber-400/20 border border-white/10 hover:border-amber-400/40 flex items-center justify-center text-lg transition active:scale-90" title="Dọn bàn">
+            🧹
+        </button>
+        <button id="btnEncyclopedia" type="button" aria-label="Mở Bách Khoa Chữ Hán và đổi chủ đề" class="w-11 h-11 rounded-xl bg-white/5 hover:bg-emerald-400/20 border border-white/10 hover:border-emerald-400/40 flex items-center justify-center text-lg transition active:scale-90 relative" title="Bách khoa chữ Hán & Đổi chủ đề">
+            📖
+        </button>
+        <button id="btnHint" type="button" aria-label="Gợi ý ghép chữ" class="w-11 h-11 rounded-xl bg-white/5 hover:bg-yellow-400/20 border border-white/10 hover:border-yellow-400/40 flex items-center justify-center text-lg transition active:scale-90" title="Gợi ý ghép chữ">
+            💡
+        </button>
+        <button id="btnSound" type="button" aria-label="Bật hoặc tắt âm thanh và giọng đọc" class="w-11 h-11 rounded-xl bg-white/5 hover:bg-purple-400/20 border border-white/10 hover:border-purple-400/40 flex items-center justify-center text-lg transition active:scale-90" title="Bật/Tắt âm thanh & giọng đọc">
+            <span id="soundIcon" aria-hidden="true">🔊</span>
+        </button>
+        <button id="btnStudyMode" type="button" aria-pressed="false" aria-label="Bật hoặc tắt Chế độ Luyện Chữ" class="w-11 h-11 rounded-xl bg-white/5 hover:bg-amber-400/20 border border-white/10 hover:border-amber-400/40 flex items-center justify-center font-hanzi font-black text-lg text-purple-100 transition active:scale-90" title="Chế độ Luyện Chữ: Ẩn nghĩa Việt & Pinyin trên bàn">
+            漢
+        </button>
+        <div class="mt-auto flex flex-col items-center gap-1 pb-1">
+            <span id="tierBadge" class="text-[10px] font-extrabold text-amber-300/90 bg-amber-500/15 border border-amber-400/25 px-1.5 py-0.5 rounded-md" title="Tổng số nguyên tố đã khám phá">0/0</span>
+        </div>
+    </aside>
+
+    <!-- ================= 2. CENTER FREEFORM WORKSPACE ================= -->
+    <main id="workspaceContainer" class="flex-1 h-full relative isolate z-0 alchemy-board-bg overflow-hidden flex flex-col min-w-0">
+
+        <!-- TOP BAR: ACTIVE PACK CORNER LABEL -->
+        <div class="relative z-20 px-2.5 sm:px-4 pt-2.5 pb-1.5 flex items-center justify-end gap-2 pointer-events-none">
+            <button id="activePackPill" type="button" aria-label="Chuyển Gói Chủ Đề" class="pointer-events-auto shrink-0 min-h-[38px] flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-[#291032]/85 hover:bg-[#381644] border border-amber-400/30 text-[11px] font-bold text-amber-200 shadow-md backdrop-blur-md transition active:scale-95" title="Bấm để chuyển Gói Chủ Đề">
+                <span id="activePackIcon" aria-hidden="true">🌿</span>
+                <span id="activePackLabel" class="hidden sm:inline">Thiên Nhiên</span>
+                <span class="text-amber-300/80 text-[10px]" aria-hidden="true">▾</span>
+            </button>
+        </div>
+
+        <!-- Hint Banner -->
+        <div id="hintBanner" class="hidden relative z-20 mx-2.5 sm:mx-4 mb-1 px-3 py-1.5 rounded-xl bg-amber-500/20 border border-amber-400/45 text-amber-100 text-xs flex items-center justify-between gap-2 backdrop-blur-md">
+            <span id="hintBannerText" class="font-medium truncate"></span>
+            <button id="btnClearHint" type="button" aria-label="Đóng gợi ý" class="w-8 h-8 flex items-center justify-center text-amber-200 hover:text-white font-bold shrink-0">✕</button>
+        </div>
+
+        <!-- FREEFORM TABLETOP CANVAS -->
+        <div id="workspace" class="flex-1 relative w-full h-full overflow-hidden">
+            <div id="emptyWatermark" class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none px-6 text-center transition-opacity duration-300">
+                <div class="font-hanzi text-5xl sm:text-6xl text-amber-200/15 font-black tracking-widest mb-2" aria-hidden="true">炼字</div>
+                <p class="text-xs sm:text-sm text-purple-200/65 max-w-xs leading-relaxed font-medium">
+                    Chạm 1 lần hoặc kéo nguyên tố từ kho bên phải ra bàn.<br>
+                    Kéo đè 2 icon vào nhau để ghép • Chạm đúp để nhân đôi.
+                </p>
+            </div>
+            <div id="memoryRiftLayer" class="hidden absolute inset-0 z-40 pointer-events-none"></div>
+        </div>
+
+        <!-- Loading / Error Overlay -->
+        <div id="packLoadingOverlay" class="hidden absolute inset-0 z-[75] bg-[#14051A]/85 backdrop-blur-sm flex flex-col items-center justify-center p-6 text-center">
+            <div id="packLoadingSpinner" class="text-3xl mb-2 animate-pulse">⚗️</div>
+            <p id="packLoadingText" class="text-sm font-bold text-amber-200">Đang nạp gói dữ liệu...</p>
+            <button id="btnRetryPack" type="button" class="hidden mt-3 px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-[#1E0B24] text-xs font-extrabold transition shadow-lg">
+                Thử lại
+            </button>
+        </div>
+
+        <!-- BOTTOM SLIDE-UP DISCOVERY TOAST CARD -->
+        <div id="discoveryToast" class="hidden fixed bottom-3 left-1/2 -translate-x-1/2 z-[65] w-[92%] max-w-md bg-[#16081B]/95 backdrop-blur-md border border-amber-400/50 rounded-2xl px-3.5 py-2.5 shadow-2xl shadow-black/70"></div>
+    </main>
+
+    <!-- ================= 3. RIGHT INVENTORY SIDEBAR ================= -->
+    <aside id="sidebar" class="w-[144px] sm:w-[224px] md:w-[258px] lg:w-[282px] h-full bg-[#16071B]/95 border-l border-amber-400/20 flex flex-col z-20 shrink-0 transition-shadow duration-200 relative">
+        <div id="sidebarDeleteOverlay" class="hidden absolute inset-0 z-30 bg-red-950/75 backdrop-blur-[2px] flex flex-col items-center justify-center text-center p-3 pointer-events-none border-l-2 border-red-400">
+            <span class="text-3xl mb-1.5">🗑️</span>
+            <span class="text-xs sm:text-sm font-extrabold text-red-200">Thả để cất thẻ</span>
+        </div>
+
+        <div class="p-2 sm:p-3 border-b border-amber-400/15 bg-[#120516] shrink-0 space-y-2">
+            <div class="flex items-center justify-between gap-1">
+                <span id="progressText" class="text-[11px] sm:text-xs font-extrabold text-amber-200">Mở: 0 / 0</span>
+                <span id="xpText" class="text-[10px] sm:text-xs font-extrabold text-emerald-300 bg-emerald-500/15 border border-emerald-400/30 px-1.5 py-0.5 rounded-md">0 XP</span>
+            </div>
+            <div class="w-full h-1.5 bg-purple-950 rounded-full overflow-hidden border border-amber-400/20">
+                <div id="progressBar" class="h-full bg-gradient-to-r from-emerald-400 via-amber-400 to-yellow-300 rounded-full transition-all duration-500" style="width: 0%;"></div>
+            </div>
+            <div id="nextTierInfo" class="text-[10px] text-purple-300/75 font-medium truncate">Đang tải...</div>
+            <div class="relative">
+                <input id="searchInput" type="text" aria-label="Tìm kiếm chữ Hán, Pinyin hoặc nghĩa" placeholder="Tìm chữ, nghĩa..." class="w-full pl-2.5 pr-8 py-2 text-xs bg-[#220D2A] text-amber-50 placeholder-purple-300/55 border border-purple-400/25 rounded-xl focus:outline-none focus:border-amber-400/60 transition">
+                <button id="btnClearSearch" type="button" aria-label="Xóa từ khóa tìm kiếm" class="hidden absolute right-1 top-1/2 -translate-y-1/2 w-7 h-7 flex items-center justify-center text-purple-200/70 hover:text-white text-xs">✕</button>
+            </div>
+            <button id="btnHideDepleted" type="button" role="switch" aria-checked="false" class="w-full flex items-center justify-between gap-1.5 py-2 cursor-pointer select-none text-left">
+                <span class="text-[11px] font-semibold text-purple-200/90 truncate">Ẩn thẻ đã xong</span>
+                <span id="hideDepletedTrack" class="relative inline-flex h-4 w-8 shrink-0 items-center rounded-full bg-purple-950 border border-purple-400/35 transition-colors">
+                    <span id="hideDepletedKnob" class="inline-block h-3 w-3 translate-x-0.5 rounded-full bg-purple-300/80 transition-transform"></span>
+                </span>
+            </button>
+        </div>
+
+        <div id="sidebarList" class="flex-1 overflow-y-auto custom-scroll p-1.5 sm:p-2 space-y-1"></div>
+    </aside>
+
+    <!-- ================= ENCYCLOPEDIA MODAL ================= -->
+    <div id="encyclopediaModal" role="dialog" aria-modal="true" aria-labelledby="encyclopediaTitle" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-3 sm:p-5">
+        <div class="bg-[#1B0922] border border-amber-400/35 w-full max-w-4xl max-h-[88dvh] rounded-3xl shadow-2xl flex flex-col overflow-hidden animate-modal-pop">
+            <div class="px-4 sm:px-6 py-3.5 border-b border-amber-400/20 bg-[#140619] flex flex-col gap-2.5 shrink-0">
+                <div class="flex items-center justify-between gap-3">
+                    <div class="min-w-0">
+                        <h2 id="encyclopediaTitle" class="text-base sm:text-lg font-extrabold text-amber-200 flex items-center gap-2">
+                            <span aria-hidden="true">📖</span>
+                            <span>Bách Khoa Chữ Hán</span>
+                        </h2>
+                        <p id="encyclopediaSub" class="text-[11px] sm:text-xs text-purple-200/80 mt-0.5 truncate"></p>
+                    </div>
+                    <div class="flex items-center gap-1.5 sm:gap-2 shrink-0 flex-wrap justify-end">
+                        <button id="btnQuickQuiz" type="button" class="min-h-[38px] px-2.5 py-1.5 rounded-xl bg-purple-500/20 hover:bg-purple-500/35 border border-purple-400/40 text-purple-100 text-xs font-bold transition active:scale-95 disabled:opacity-45 disabled:cursor-not-allowed" title="Ôn tập nhanh các từ đã mở khóa">
+                            🎯 Ôn nhanh
+                        </button>
+                        <button id="btnExportJson" type="button" class="min-h-[38px] px-2.5 py-1.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/30 border border-amber-400/35 text-amber-200 text-xs font-bold transition active:scale-95" title="Xuất file sao lưu tiến độ toàn bộ các gói (.json)">
+                            📤 Xuất
+                        </button>
+                        <button id="btnImportJson" type="button" class="min-h-[38px] px-2.5 py-1.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/30 border border-emerald-400/35 text-emerald-200 text-xs font-bold transition active:scale-95" title="Khôi phục tiến độ từ file sao lưu (.json)">
+                            📥 Nhập
+                        </button>
+                        <input id="importJsonInput" type="file" accept=".json,application/json" class="hidden">
+                        <button id="btnOpenReset" type="button" class="min-h-[38px] px-2.5 sm:px-3 py-1.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/30 border border-rose-400/35 text-rose-200 text-xs font-bold transition active:scale-95">
+                            🔄 Chơi lại
+                        </button>
+                        <button id="btnCloseEncyclopedia" type="button" aria-label="Đóng Bách Khoa Chữ Hán" class="w-11 h-11 shrink-0 rounded-xl bg-white/10 hover:bg-white/20 text-amber-100 font-bold flex items-center justify-center transition">
+                            ✕
+                        </button>
+                    </div>
+                </div>
+                <!-- Pack Switcher Tabs -->
+                <div id="packSwitcher" class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar pt-0.5"></div>
+            </div>
+
+            <div id="encyclopediaGrid" class="p-3.5 sm:p-5 overflow-y-auto custom-scroll grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3"></div>
+        </div>
+    </div>
+
+    <!-- ================= RESET CONFIRMATION MODAL ================= -->
+    <div id="resetModal" role="dialog" aria-modal="true" aria-labelledby="resetModalTitle" class="fixed inset-0 z-[70] hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+        <div class="bg-[#1D0B24] border border-rose-400/40 max-w-xs w-full rounded-3xl p-5 shadow-2xl text-center animate-modal-pop">
+            <div class="text-3xl mb-2" aria-hidden="true">🔄</div>
+            <h3 id="resetModalTitle" class="text-base font-extrabold text-amber-100">Luyện lại gói này từ đầu?</h3>
+            <p id="resetModalDesc" class="text-xs text-purple-200/75 mt-1.5 leading-relaxed">
+                Toàn bộ từ vựng đã mở khóa, điểm XP và nguyên tố trên bàn của gói hiện tại sẽ được đặt lại về nguyên tố khởi đầu.
+            </p>
+            <div class="mt-5 flex gap-2.5">
+                <button id="btnCancelReset" type="button" class="flex-1 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-purple-100 text-xs font-bold transition">
+                    Hủy
+                </button>
+                <button id="btnConfirmReset" type="button" class="flex-1 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-extrabold transition shadow-lg">
+                    Chơi lại ngay
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= QUICK QUIZ MODAL ================= -->
+    <div id="quickQuizModal" role="dialog" aria-modal="true" aria-labelledby="quickQuizTitle" class="fixed inset-0 z-[72] hidden items-center justify-center bg-black/80 backdrop-blur-sm p-3 sm:p-4">
+        <div class="bg-[#1B0922] border border-amber-400/40 max-w-md w-full rounded-3xl p-4 sm:p-5 shadow-2xl animate-modal-pop">
+            <div class="flex items-center justify-between gap-2 pb-3 border-b border-amber-400/20">
+                <div>
+                    <h3 id="quickQuizTitle" class="text-sm sm:text-base font-extrabold text-amber-200">🎯 Ôn tập nhanh</h3>
+                    <p id="quickQuizSub" class="text-[11px] text-purple-200/75 mt-0.5"></p>
+                </div>
+                <button id="btnCloseQuickQuiz" type="button" aria-label="Đóng ôn tập nhanh" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 text-amber-100 font-bold flex items-center justify-center transition">✕</button>
+            </div>
+            <div id="quickQuizBody" class="pt-3.5"></div>
+        </div>
+    </div>
+
+    <!-- ================= PACK COMPLETE MODAL ================= -->
+    <div id="packCompleteModal" role="dialog" aria-modal="true" aria-labelledby="packCompleteTitle" class="fixed inset-0 z-[68] hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+        <div class="bg-[#1D0B24] border border-amber-400/50 max-w-sm w-full rounded-3xl p-5 shadow-2xl text-center animate-modal-pop">
+            <div class="text-4xl mb-2" aria-hidden="true">🏆</div>
+            <h3 id="packCompleteTitle" class="text-lg font-extrabold text-amber-200">Hoàn thành 100% gói!</h3>
+            <p id="packCompleteSub" class="text-xs sm:text-sm text-purple-100/90 mt-1.5 leading-relaxed"></p>
+            <div id="packCompleteStats" class="mt-3 grid grid-cols-2 gap-2 text-xs"></div>
+            <p id="packCompleteHint" class="hidden mt-3 text-xs font-bold text-emerald-300"></p>
+            <div class="mt-5 flex flex-col sm:flex-row gap-2.5">
+                <button id="btnStayWorkspace" type="button" class="flex-1 min-h-[42px] px-3 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-purple-100 text-xs font-bold transition">Ở lại bàn chơi</button>
+                <button id="btnNextIncompletePack" type="button" class="flex-1 min-h-[42px] px-3 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-[#1E0B24] text-xs font-extrabold transition shadow-lg">Chuyển sang gói tiếp theo</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="./js/app.js?v=1.0.0"></script>
+</body>
+</html>
+

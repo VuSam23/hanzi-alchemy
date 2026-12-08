@@ -1,0 +1,295 @@
+/* Lock viewport strictly to 100dvh, zero page scrolling */
+html, body {
+    height: 100dvh;
+    width: 100vw;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    overscroll-behavior: none;
+    background-color: #1E0B24;
+    color: #F6EFE6;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-touch-callout: none;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+/* Mystical deep plum parchment background with subtle vintage paper grain (pure CSS) */
+.alchemy-board-bg {
+    background-color: #1E0B24;
+    background-image:
+        radial-gradient(circle at 30% 25%, rgba(126, 48, 146, 0.24) 0%, transparent 50%),
+        radial-gradient(circle at 75% 80%, rgba(202, 138, 4, 0.12) 0%, transparent 48%),
+        radial-gradient(circle at 15% 85%, rgba(20, 122, 107, 0.14) 0%, transparent 45%),
+        repeating-linear-gradient(0deg, rgba(255, 240, 220, 0.018) 0px, rgba(255, 240, 220, 0.018) 1px, transparent 1px, transparent 4px),
+        repeating-linear-gradient(90deg, rgba(255, 240, 220, 0.015) 0px, rgba(255, 240, 220, 0.015) 1px, transparent 1px, transparent 4px);
+}
+
+/* Little Alchemy 2 Frameless Floating Element Styles */
+.el-icon {
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.65)) drop-shadow(0 0 1px rgba(255, 255, 255, 0.35));
+}
+
+.alchemy-element {
+    background: transparent;
+    border: none;
+    transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), filter 0.18s ease;
+}
+
+.alchemy-element .el-icon {
+    transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), filter 0.18s ease;
+}
+
+.alchemy-element:hover .el-icon {
+    transform: scale(1.06);
+    filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.55)) drop-shadow(0 0 1px rgba(255, 255, 255, 0.35));
+}
+
+/* Sidebar Frameless Floating Row */
+.sidebar-element {
+    background: transparent;
+    border: none;
+    transition: background-color 0.16s ease, transform 0.16s ease, opacity 0.18s ease;
+}
+
+.sidebar-element:hover {
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.sidebar-depleted {
+    opacity: 0.48;
+    filter: saturate(0.55);
+}
+
+.sidebar-depleted:hover {
+    opacity: 0.78;
+}
+
+/* Newly Unlocked Floating Aura */
+@keyframes goldAura {
+    0%, 100% {
+        filter: drop-shadow(0 0 8px rgba(250, 204, 21, 0.48)) drop-shadow(0 5px 8px rgba(0, 0, 0, 0.55));
+    }
+    50% {
+        filter: drop-shadow(0 0 15px rgba(253, 224, 71, 0.72)) drop-shadow(0 6px 10px rgba(0, 0, 0, 0.55));
+    }
+}
+
+.tile-new-aura .el-icon {
+    animation: goldAura 2s ease-in-out infinite;
+}
+
+/* Magnetic Discovery Resonance (< 90px for undiscovered pair) */
+@keyframes resonancePulse {
+    0%, 100% {
+        filter: drop-shadow(0 0 12px rgba(250, 204, 21, 0.85)) drop-shadow(0 0 26px rgba(245, 158, 11, 0.55));
+    }
+    50% {
+        filter: drop-shadow(0 0 22px rgba(254, 240, 138, 1)) drop-shadow(0 0 38px rgba(234, 179, 8, 0.8));
+    }
+}
+
+.tile-resonance .el-icon {
+    animation: resonancePulse 0.7s ease-in-out infinite !important;
+    transform: scale(1.12);
+}
+
+/* Hint Highlight Pulse in Sidebar */
+@keyframes hintPulse {
+    0%, 100% {
+        background: rgba(250, 204, 21, 0.16);
+        filter: drop-shadow(0 0 10px rgba(250, 204, 21, 0.7));
+        transform: scale(1);
+    }
+    50% {
+        background: rgba(250, 204, 21, 0.28);
+        filter: drop-shadow(0 0 18px rgba(254, 240, 138, 0.95));
+        transform: scale(1.03);
+    }
+}
+
+.tile-hint-pulse {
+    animation: hintPulse 0.9s ease-in-out infinite !important;
+}
+
+/* Magnetic Overlap Target Ring */
+.tile-drop-target .el-icon {
+    transform: scale(1.16) !important;
+    filter: drop-shadow(0 0 18px rgba(250, 204, 21, 0.95)) drop-shadow(0 8px 16px rgba(0, 0, 0, 0.55)) !important;
+}
+
+.tile-drop-target {
+    z-index: 45 !important;
+}
+
+/* Dragging state: scale-110 + soft drop shadow beneath icon */
+.tile-dragging {
+    transform: scale(1.1);
+    cursor: grabbing !important;
+    z-index: 90 !important;
+    will-change: transform, left, top;
+}
+
+.tile-dragging .el-icon {
+    filter: drop-shadow(0 18px 20px rgba(0, 0, 0, 0.68)) drop-shadow(0 0 12px rgba(250, 204, 21, 0.28)) !important;
+}
+
+/* Valid New-Recipe Hover Glow */
+.tile-match-glow,
+.tile-dragging.tile-match-glow {
+    transform: scale(1.06);
+    border-radius: 16px;
+    box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.9), 0 0 18px rgba(250, 204, 21, 0.52);
+    transition: transform 120ms ease-out, box-shadow 120ms ease-out;
+}
+
+/* Elastic Bounce Pop-in on Merge */
+@keyframes elasticPop {
+    0% { transform: scale(0.35); opacity: 0; }
+    50% { transform: scale(1.22); opacity: 1; }
+    72% { transform: scale(0.92); opacity: 1; }
+    88% { transform: scale(1.06); opacity: 1; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+.animate-tile-pop {
+    animation: elasticPop 0.44s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Golden Expanding Shockwave Ring on Merge */
+.merge-ring {
+    position: fixed;
+    pointer-events: none;
+    z-index: 115;
+    width: 36px;
+    height: 36px;
+    margin-left: -18px;
+    margin-top: -18px;
+    border-radius: 9999px;
+    border: 3px solid #FDE047;
+    box-shadow: 0 0 24px rgba(250, 204, 21, 0.9), inset 0 0 16px rgba(250, 204, 21, 0.5);
+    animation: mergeShockwave 0.62s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes mergeShockwave {
+    0% { transform: scale(0.5); opacity: 1; border-width: 4px; }
+    100% { transform: scale(4.2); opacity: 0; border-width: 1px; }
+}
+
+/* Memory Rift Orb & Floating Bubbles */
+@keyframes orbFloat {
+    0%, 100% { transform: translateY(0px) scale(1); box-shadow: 0 0 30px rgba(192, 132, 252, 0.75), 0 0 60px rgba(250, 204, 21, 0.35); }
+    50% { transform: translateY(-6px) scale(1.04); box-shadow: 0 0 42px rgba(216, 180, 254, 0.95), 0 0 75px rgba(250, 204, 21, 0.55); }
+}
+
+.rift-orb {
+    background: radial-gradient(circle at 35% 30%, #6D28D9 0%, #3B0764 58%, #1E0B24 100%);
+    border: 2px solid #FDE047;
+    animation: orbFloat 2.4s ease-in-out infinite;
+}
+
+.rift-orb-hover {
+    transform: scale(1.16) !important;
+    border-color: #34D399 !important;
+    box-shadow: 0 0 45px rgba(52, 211, 153, 0.95) !important;
+}
+
+.rift-bubble {
+    background: radial-gradient(circle at 30% 25%, rgba(168, 85, 247, 0.42), rgba(30, 11, 36, 0.92));
+    border: 1.5px solid rgba(250, 204, 21, 0.65);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.55), inset 0 1px 4px rgba(255, 255, 255, 0.25);
+    touch-action: none;
+    cursor: grab;
+}
+
+/* Crisp readable text shadow on dark plum parchment */
+.hanzi-text-shadow {
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.85), 0 0 12px rgba(30, 11, 36, 0.9);
+}
+
+/* Fail Combine Shake */
+@keyframes tileShake {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-7px) rotate(-3deg); }
+    45% { transform: translateX(7px) rotate(3deg); }
+    70% { transform: translateX(-4px) rotate(-1.5deg); }
+}
+
+.animate-tile-shake {
+    animation: tileShake 0.36s ease-in-out;
+}
+
+/* Suction Clear Animation */
+.tile-suction {
+    transition: left 0.38s cubic-bezier(0.55, 0.05, 0.68, 0.19),
+                top 0.38s cubic-bezier(0.55, 0.05, 0.68, 0.19),
+                transform 0.38s ease-in,
+                opacity 0.34s ease-in !important;
+    transform: scale(0.08) rotate(180deg) !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+}
+
+/* Particles & Fireworks */
+.particle {
+    position: fixed;
+    pointer-events: none;
+    z-index: 120;
+    border-radius: 50%;
+    animation: particleBurst 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes particleBurst {
+    0% { transform: translate(0, 0) scale(1); opacity: 1; }
+    100% { transform: translate(var(--tx), var(--ty)) scale(0); opacity: 0; }
+}
+
+/* Bottom Toast Slide Up */
+@keyframes slideUpToast {
+    0% { transform: translate(-50%, 24px); opacity: 0; }
+    100% { transform: translate(-50%, 0); opacity: 1; }
+}
+
+.animate-toast-up {
+    animation: slideUpToast 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Modal Pop */
+@keyframes modalPop {
+    0% { transform: scale(0.92); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+.animate-modal-pop {
+    animation: modalPop 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Sidebar Trash Hover Zone */
+.sidebar-delete-zone {
+    box-shadow: inset 0 0 36px rgba(239, 68, 68, 0.45) !important;
+    border-left-color: #EF4444 !important;
+}
+
+/* Hide horizontal scrollbar on quest bar */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* Custom Scrollbar for Sidebar & Modal */
+.custom-scroll::-webkit-scrollbar { width: 5px; }
+.custom-scroll::-webkit-scrollbar-track { background: rgba(0, 0, 0, 0.15); }
+.custom-scroll::-webkit-scrollbar-thumb { background: rgba(229, 177, 67, 0.32); border-radius: 999px; }
+.custom-scroll::-webkit-scrollbar-thumb:hover { background: rgba(229, 177, 67, 0.6); }
+
+/* Workspace touch handling */
+#workspace { touch-action: none; overscroll-behavior: none; }
+.workspace-tile { touch-action: none; position: absolute; cursor: grab; }
+
+/* Reduced-motion & accessible keyboard focus */
+button:focus-visible,
+input:focus-visible { outline: 2px solid #FACC15; outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+    .tile-new-aura .el-icon, .tile-resonance .el-icon, .tile-hint-pulse, .rift-orb { animation: none !important; }
+    .animate-tile-pop, .animate-modal-pop, .animate-toast-up, .merge-ring, .particle { animation-duration: 0.01ms !important; }
+}
+
