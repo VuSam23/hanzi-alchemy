@@ -76,7 +76,7 @@ export function renderRadicalsTab({ gridEl, pack, unlocked, allCachedPacks, pack
         ? grouped.map(([rad, samples]) => {
             const radLabel = RADICAL_NAMES[rad] ? `• ${escapeHtml(RADICAL_NAMES[rad])}` : '';
             const btns = samples.slice(0, 8).map(s => `
-                <button type="button" data-radical-speak="${escapeHtml(s.char)}" class="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-white/5 hover:bg-amber-400/20 border border-white/15 text-xs transition active:scale-95" title="${escapeHtml(s.meaning)} (${escapeHtml(s.pinyin)}) — Bấm để nghe">
+                <button type="button" data-radical-speak="${escapeHtml(s.char)}" class="inline-flex items-center gap-1 min-h-[38px] px-2.5 py-1.5 rounded-lg bg-white/5 hover:bg-amber-400/20 border border-white/15 text-xs transition active:scale-95" title="${escapeHtml(s.meaning)} (${escapeHtml(s.pinyin)}) — Bấm để nghe">
                     <span class="font-hanzi font-black text-amber-100">${escapeHtml(s.char)}</span>
                     <span class="text-[10px] text-emerald-300">${escapeHtml(s.pinyin)}</span>
                 </button>

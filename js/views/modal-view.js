@@ -166,8 +166,8 @@ export class ModalView {
         this.encyMode = mode === 'radicals' ? 'radicals' : 'vocab';
         const btnV = document.getElementById('btnModeVocab');
         const btnR = document.getElementById('btnModeRadicals');
-        const onCls = 'px-2.5 py-1.5 rounded-lg text-xs font-extrabold transition bg-amber-400 text-[#1E0B24]';
-        const offCls = 'px-2.5 py-1.5 rounded-lg text-xs font-extrabold transition text-purple-200/80 hover:text-white';
+        const onCls = 'min-h-[36px] px-2 py-1 rounded-lg text-[11px] sm:text-xs font-extrabold transition bg-amber-400 text-[#1E0B24]';
+        const offCls = 'min-h-[36px] px-2 py-1 rounded-lg text-[11px] sm:text-xs font-extrabold transition text-purple-200/80 hover:text-white';
         if (btnV) { btnV.className = this.encyMode === 'vocab' ? onCls : offCls; btnV.setAttribute('aria-pressed', String(this.encyMode === 'vocab')); }
         if (btnR) { btnR.className = this.encyMode === 'radicals' ? onCls : offCls; btnR.setAttribute('aria-pressed', String(this.encyMode === 'radicals')); }
     }
@@ -193,7 +193,7 @@ export class ModalView {
         const known = Boolean(isKnown && isKnown(item.char));
         const mastered = known || Boolean(isMastered && isMastered(item.char));
         const srsBadge = `<span data-srs-badge="${escapeHtml(item.char)}" class="text-[10px] font-bold px-1.5 py-0.5 rounded border ${mastered ? 'bg-emerald-500/20 text-emerald-200 border-emerald-400/35' : 'bg-amber-500/15 text-amber-200 border-amber-400/30'}">${mastered ? 'Đã thuộc' : 'Cần ôn'}</span>`;
-        const knownBtn = onToggleKnown ? `<button type="button" data-mark-known="${escapeHtml(item.char)}" aria-pressed="${known ? 'true' : 'false'}" class="text-[10px] font-bold px-2 py-0.5 rounded-md border transition ${known ? 'bg-emerald-500/25 text-emerald-200 border-emerald-400/45' : 'bg-white/5 hover:bg-white/10 text-purple-200/80 border-white/15'}">${known ? '✓ Đã biết' : 'Đã biết'}</button>` : '';
+        const knownBtn = onToggleKnown ? `<button type="button" data-mark-known="${escapeHtml(item.char)}" aria-pressed="${known ? 'true' : 'false'}" class="min-h-[32px] text-[10px] font-bold px-2.5 py-1 rounded-md border transition ${known ? 'bg-emerald-500/25 text-emerald-200 border-emerald-400/45' : 'bg-white/5 hover:bg-white/10 text-purple-200/80 border-white/15'}">${known ? '✓ Đã biết' : 'Đã biết'}</button>` : '';
         const phoneticHtml = item.phonetic ? `<p class="text-[11px] font-bold text-amber-200/95 bg-amber-400/10 border border-amber-400/25 rounded-lg px-2 py-1">🔊 Móc âm: ${escapeHtml(item.phonetic)} → ${escapeHtml(item.pinyin)}</p>` : '';
         const altHtml = Array.isArray(item.pinyinAlt) && item.pinyinAlt.length ? `<p class="text-[10px] text-sky-200/85">🔄 Còn đọc là: ${item.pinyinAlt.map(a => `<span class="font-bold">${escapeHtml(a.py)}</span> (${escapeHtml(a.meaning)})`).join('; ')}</p>` : '';
         const exZh = item.example?.zh ? escapeHtml(item.example.zh).split(escapeHtml(item.char)).join(`<strong class="text-amber-300 font-black">${escapeHtml(item.char)}</strong>`) : '';
@@ -264,7 +264,7 @@ export class ModalView {
                     const nowKnown = onToggleKnown(ch);
                     btn.setAttribute('aria-pressed', nowKnown ? 'true' : 'false');
                     btn.textContent = nowKnown ? '✓ Đã biết' : 'Đã biết';
-                    btn.className = `text-[10px] font-bold px-2 py-0.5 rounded-md border transition ${nowKnown ? 'bg-emerald-500/25 text-emerald-200 border-emerald-400/45' : 'bg-white/5 hover:bg-white/10 text-purple-200/80 border-white/15'}`;
+                    btn.className = `min-h-[32px] text-[10px] font-bold px-2.5 py-1 rounded-md border transition ${nowKnown ? 'bg-emerald-500/25 text-emerald-200 border-emerald-400/45' : 'bg-white/5 hover:bg-white/10 text-purple-200/80 border-white/15'}`;
                     const srsEl = grid.querySelector(`[data-srs-badge="${CSS.escape(ch)}"]`);
                     if (srsEl) {
                         const m = nowKnown || (isMastered && isMastered(ch));

@@ -166,7 +166,7 @@ export function openQuickQuizModal({ pack, unlocked, audioService, getVocab, onR
         bodyEl.innerHTML = `
             <div class="rounded-2xl bg-black/25 border border-purple-400/20 px-3 py-2.5 mb-3">${buildPromptHtml(q, canAudio)}</div>
             <div class="grid grid-cols-2 gap-2.5">${q.options.map((opt, idx) => buildOptionHtml(q, opt, idx)).join('')}</div>
-            <button id="btnQuizUnknown" type="button" class="mt-2.5 w-full min-h-[38px] rounded-xl bg-white/[0.04] hover:bg-white/10 border border-white/10 text-purple-200/80 text-xs font-bold transition active:scale-[0.99]">❓ Chưa biết</button>
+            <button id="btnQuizUnknown" type="button" class="mt-2.5 w-full min-h-[44px] rounded-xl bg-white/[0.04] hover:bg-white/10 border border-white/10 text-purple-200/80 text-xs font-bold transition active:scale-[0.99]">❓ Chưa biết</button>
             <div id="quizFeedbackStrip" class="hidden mt-3 rounded-xl px-3 py-2 text-xs text-center font-bold border"></div>
         `;
 

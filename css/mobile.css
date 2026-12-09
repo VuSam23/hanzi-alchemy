@@ -2,6 +2,14 @@ html, body {
     touch-action: manipulation;
 }
 
+body > aside {
+    padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+#discoveryToast {
+    bottom: calc(0.75rem + env(safe-area-inset-bottom));
+}
+
 .sidebar-meaning {
     display: -webkit-box;
     -webkit-line-clamp: 2;
@@ -16,6 +24,7 @@ html, body {
         top: 0;
         right: 0;
         bottom: 0;
+        padding-bottom: env(safe-area-inset-bottom);
         z-index: 45;
         width: 256px;
         max-width: 78vw;

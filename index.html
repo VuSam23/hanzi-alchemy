@@ -123,7 +123,7 @@
                 <div class="flex items-center gap-1">
                     <span id="dailyGoalText" class="text-[10px] font-extrabold text-emerald-300 bg-emerald-500/15 border border-emerald-400/30 px-1.5 py-0.5 rounded-md">Hôm nay: 0/10</span>
                     <span id="streakText" class="text-[10px] font-extrabold text-amber-300 bg-amber-500/15 border border-amber-400/30 px-1.5 py-0.5 rounded-md" title="Chuỗi ngày đạt mục tiêu">🔥 0</span>
-                    <button id="btnCloseDrawer" type="button" aria-label="Đóng kho từ" class="sm:hidden w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 text-amber-100 text-xs font-bold flex items-center justify-center">✕</button>
+                    <button id="btnCloseDrawer" type="button" aria-label="Đóng kho từ" class="sm:hidden w-11 h-11 rounded-xl bg-white/10 hover:bg-white/20 text-amber-100 text-sm font-bold flex items-center justify-center shrink-0">✕</button>
                 </div>
             </div>
             <div class="w-full h-1.5 bg-purple-950 rounded-full overflow-hidden border border-amber-400/20">
@@ -148,29 +148,29 @@
     <!-- ================= ENCYCLOPEDIA MODAL ================= -->
     <div id="encyclopediaModal" role="dialog" aria-modal="true" aria-labelledby="encyclopediaTitle" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-3 sm:p-5">
         <div class="bg-[#1B0922] border border-amber-400/35 w-full max-w-4xl max-h-[88dvh] rounded-3xl shadow-2xl flex flex-col overflow-hidden animate-modal-pop">
-            <div class="px-4 sm:px-6 py-3.5 border-b border-amber-400/20 bg-[#140619] flex flex-col gap-2.5 shrink-0">
-                <div class="flex items-center justify-between gap-3">
+            <div class="px-3 sm:px-6 py-2 sm:py-3.5 border-b border-amber-400/20 bg-[#140619] flex flex-col gap-1.5 sm:gap-2.5 shrink-0">
+                <div class="flex items-center justify-between gap-2">
                     <div class="min-w-0">
-                        <h2 id="encyclopediaTitle" class="text-base sm:text-lg font-extrabold text-amber-200 flex items-center gap-2">
+                        <h2 id="encyclopediaTitle" class="text-sm sm:text-lg font-extrabold text-amber-200 flex items-center gap-1.5 truncate">
                             <span aria-hidden="true">📖</span>
-                            <span>Bách Khoa Chữ Hán</span>
+                            <span class="truncate">Bách Khoa</span>
                         </h2>
-                        <p id="encyclopediaSub" class="text-[11px] sm:text-xs text-purple-200/80 mt-0.5 truncate"></p>
+                        <p id="encyclopediaSub" class="hidden sm:block text-[11px] sm:text-xs text-purple-200/80 mt-0.5 truncate"></p>
                     </div>
-                    <div class="flex items-center gap-1.5 sm:gap-2 shrink-0 flex-wrap justify-end">
+                    <div class="flex items-center gap-1 sm:gap-2 shrink-0 justify-end">
                         <div class="inline-flex rounded-xl bg-white/5 border border-white/15 p-0.5" role="group" aria-label="Chế độ xem Bách khoa">
-                            <button id="btnModeVocab" type="button" aria-pressed="true" class="px-2.5 py-1.5 rounded-lg text-xs font-extrabold transition bg-amber-400 text-[#1E0B24]">Từ vựng</button>
-                            <button id="btnModeRadicals" type="button" aria-pressed="false" class="px-2.5 py-1.5 rounded-lg text-xs font-extrabold transition text-purple-200/80 hover:text-white">Bộ thủ</button>
+                            <button id="btnModeVocab" type="button" aria-pressed="true" class="min-h-[36px] px-2 py-1 rounded-lg text-[11px] sm:text-xs font-extrabold transition bg-amber-400 text-[#1E0B24]">Từ vựng</button>
+                            <button id="btnModeRadicals" type="button" aria-pressed="false" class="min-h-[36px] px-2 py-1 rounded-lg text-[11px] sm:text-xs font-extrabold transition text-purple-200/80 hover:text-white">Bộ thủ</button>
                         </div>
-                        <button id="btnQuickQuiz" type="button" class="min-h-[38px] px-2.5 py-1.5 rounded-xl bg-purple-500/20 hover:bg-purple-500/35 border border-purple-400/40 text-purple-100 text-xs font-bold transition active:scale-95 disabled:opacity-45 disabled:cursor-not-allowed inline-flex items-center gap-1" title="Ôn tập nhanh các từ đã mở khóa">
-                            <span>🎯 Ôn nhanh</span><span id="quizDueBadge" class="hidden px-1.5 py-0.5 rounded-full bg-rose-500 text-white text-[10px] font-black leading-none">0</span>
+                        <button id="btnQuickQuiz" type="button" class="min-h-[38px] px-2 sm:px-2.5 py-1 rounded-xl bg-purple-500/20 hover:bg-purple-500/35 border border-purple-400/40 text-purple-100 text-[11px] sm:text-xs font-bold transition active:scale-95 disabled:opacity-45 disabled:cursor-not-allowed inline-flex items-center gap-1" title="Ôn tập nhanh các từ đã mở khóa">
+                            <span>🎯 Ôn</span><span id="quizDueBadge" class="hidden px-1.5 py-0.5 rounded-full bg-rose-500 text-white text-[10px] font-black leading-none">0</span>
                         </button>
                         <button id="btnCloseEncyclopedia" type="button" aria-label="Đóng Bách Khoa Chữ Hán" class="w-11 h-11 shrink-0 rounded-xl bg-white/10 hover:bg-white/20 text-amber-100 font-bold flex items-center justify-center transition">
                             ✕
                         </button>
                     </div>
                 </div>
-                <div id="hskCoverageBar" class="text-[11px] font-bold text-purple-200/85 bg-white/[0.04] border border-white/10 rounded-xl px-3 py-1.5 flex flex-wrap items-center gap-x-2 gap-y-0.5">
+                <div id="hskCoverageBar" class="text-[11px] font-bold text-purple-200/85 bg-white/[0.04] border border-white/10 rounded-xl px-2.5 py-1 flex flex-wrap items-center gap-x-2 gap-y-0.5">
                     HSK 1: 0/150 • HSK 2: 0/150 • HSK 3+: 0
                 </div>
                 <!-- Pack Switcher Tabs -->
@@ -186,7 +186,7 @@
         <div class="bg-[#1B0922] border border-amber-400/40 max-w-sm w-full max-h-[90dvh] overflow-y-auto custom-scroll rounded-3xl p-4 sm:p-5 shadow-2xl animate-modal-pop space-y-3.5">
             <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-amber-400/20">
                 <h3 id="settingsModalTitle" class="text-base font-extrabold text-amber-200 flex items-center gap-2"><span>⚙</span><span>Cài đặt & Bảo vệ dữ liệu</span></h3>
-                <button id="btnCloseSettings" type="button" aria-label="Đóng Cài đặt" class="w-10 h-10 rounded-xl bg-white/10 hover:bg-white/20 text-amber-100 font-bold flex items-center justify-center transition">✕</button>
+                <button id="btnCloseSettings" type="button" aria-label="Đóng Cài đặt" class="w-11 h-11 rounded-xl bg-white/10 hover:bg-white/20 text-amber-100 font-bold flex items-center justify-center transition">✕</button>
             </div>
             <div id="settingsInAppWarn" class="hidden rounded-2xl bg-amber-500/15 border border-amber-400/40 px-3 py-2 text-[11px] text-amber-100 leading-relaxed">
                 ⚠️ Bạn đang mở trong trình duyệt tích hợp (Zalo/Facebook). Để không mất tiến độ khi đóng app, hãy mở bằng <strong>Safari/Chrome</strong> và xuất file sao lưu JSON!
@@ -203,14 +203,14 @@
             <div class="pt-2.5 border-t border-white/10 space-y-2">
                 <div class="text-xs font-extrabold text-amber-200">💬 Góp ý & Báo lỗi</div>
                 <div id="feedbackCatGroup" class="flex flex-wrap gap-1.5" role="group" aria-label="Loại góp ý">
-                    <button type="button" data-fb-cat="💡 Đề xuất từ/tính năng" aria-pressed="true" class="px-2 py-1 rounded-lg border text-[11px] font-bold transition bg-amber-400 text-[#1E0B24] border-amber-300">💡 Đề xuất</button>
-                    <button type="button" data-fb-cat="🐛 Báo lỗi" aria-pressed="false" class="px-2 py-1 rounded-lg border text-[11px] font-bold transition bg-white/5 text-purple-200/85 border-white/15 hover:bg-white/10">🐛 Báo lỗi</button>
-                    <button type="button" data-fb-cat="📖 Góp ý nghĩa/ví dụ" aria-pressed="false" class="px-2 py-1 rounded-lg border text-[11px] font-bold transition bg-white/5 text-purple-200/85 border-white/15 hover:bg-white/10">📖 Nghĩa/ví dụ</button>
+                    <button type="button" data-fb-cat="💡 Đề xuất từ/tính năng" aria-pressed="true" class="min-h-[36px] px-2.5 py-1 rounded-lg border text-[11px] font-bold transition bg-amber-400 text-[#1E0B24] border-amber-300">💡 Đề xuất</button>
+                    <button type="button" data-fb-cat="🐛 Báo lỗi" aria-pressed="false" class="min-h-[36px] px-2.5 py-1 rounded-lg border text-[11px] font-bold transition bg-white/5 text-purple-200/85 border-white/15 hover:bg-white/10">🐛 Báo lỗi</button>
+                    <button type="button" data-fb-cat="📖 Góp ý nghĩa/ví dụ" aria-pressed="false" class="min-h-[36px] px-2.5 py-1 rounded-lg border text-[11px] font-bold transition bg-white/5 text-purple-200/85 border-white/15 hover:bg-white/10">📖 Nghĩa/ví dụ</button>
                 </div>
                 <textarea id="feedbackInput" rows="3" maxlength="500" aria-label="Nội dung góp ý" placeholder="Nhập góp ý chữ Hán, câu ví dụ hoặc lỗi bạn gặp..." class="w-full px-3 py-2 rounded-xl bg-[#220D2A] text-amber-50 placeholder-purple-300/55 border border-purple-400/25 focus:outline-none focus:border-amber-400/60 text-[16px] leading-snug resize-none"></textarea>
                 <div class="flex items-center justify-between gap-2">
                     <span id="feedbackCount" class="text-[10px] font-bold text-purple-300/75">0/500</span>
-                    <button id="btnSendFeedback" type="button" class="min-h-[38px] px-3.5 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-[#1E0B24] text-xs font-extrabold transition disabled:opacity-50">Gửi góp ý</button>
+                    <button id="btnSendFeedback" type="button" class="min-h-[42px] px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-[#1E0B24] text-xs font-extrabold transition disabled:opacity-50">Gửi góp ý</button>
                 </div>
                 <p id="feedbackStatus" role="status" class="hidden text-[11px] font-bold rounded-xl px-2.5 py-1.5"></p>
             </div>
@@ -249,7 +249,7 @@
                     <h3 id="quickQuizTitle" class="text-sm sm:text-base font-extrabold text-amber-200">🎯 Ôn tập nhanh</h3>
                     <p id="quickQuizSub" class="text-[11px] text-purple-200/75 mt-0.5"></p>
                 </div>
-                <button id="btnCloseQuickQuiz" type="button" aria-label="Đóng ôn tập nhanh" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 text-amber-100 font-bold flex items-center justify-center transition">✕</button>
+                <button id="btnCloseQuickQuiz" type="button" aria-label="Đóng ôn tập nhanh" class="w-11 h-11 rounded-xl bg-white/10 hover:bg-white/20 text-amber-100 font-bold flex items-center justify-center transition">✕</button>
             </div>
             <div id="quickQuizBody" class="pt-3.5"></div>
         </div>
