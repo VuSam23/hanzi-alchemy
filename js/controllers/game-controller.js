@@ -1,6 +1,8 @@
 import { getPackMeta } from '../config/packs.js';
+import { sessionTracker } from '../models/session-tracker.js';
 import { stateModel } from '../models/state-model.js';
 import { audioService } from '../services/audio-service.js';
+import { canTriggerRift, createRiftTriggerTracker, updateGhostSlotPill } from '../services/board-hints.js';
 import { computeHskCoverage, getAllCachedPacks, loadPack, lookupRecipe, preloadAllPacks } from '../services/pack-service.js';
 import { ModalView } from '../views/modal-view.js';
 import { cancelPackCompleteTimer, closePackCompleteModal, schedulePackCompleteCheck } from '../views/pack-complete-modal.js';
@@ -9,7 +11,7 @@ import { closeSettingsModal, openSettingsModal } from '../views/settings-modal.j
 import { SidebarView } from '../views/sidebar-view.js';
 import { spawnFireworks, spawnShockwaveRing } from '../views/tile-renderer.js';
 import { TILE_H, TILE_W, WorkspaceView } from '../views/workspace-view.js';
-import { bindToolbarControls, setMobileDrawerOpen } from './toolbar-controller.js';
+import { bindToolbarControls } from './toolbar-controller.js';
 
 /**
  * Coordinates game state, pack switching, merging, Memory Rift, and view updates.
@@ -18,11 +20,10 @@ class GameController {
     constructor() {
         this.activePack = null;
         this.hintPair = [];
-        this.discoveryCombo = 0;
-        this.comboResetTimer = null;
         this.packSwitchToken = 0;
         this.lastAttemptedPackId = null;
         this.completedNotifiedPacks = new Set();
+        this.riftTracker = createRiftTriggerTracker();
 
         this.modalView = new ModalView();
         const shared = {
@@ -33,28 +34,22 @@ class GameController {
             onPickup: () => audioService.playSFX('pickup')
         };
         this.workspaceView = new WorkspaceView({
-            ...shared,
-            onDropSound: () => audioService.playSFX('drop'),
-            onTapSpeak: (c) => audioService.speakHanzi(c),
+            ...shared, onDropSound: () => audioService.playSFX('drop'), onTapSpeak: (c) => audioService.speakHanzi(c),
             onReveal: (c) => { audioService.playSFX('reveal'); audioService.speakHanzi(c); },
-            onDuplicate: (t) => this.duplicateTile(t),
-            onAttemptMerge: (a, b) => this.attemptMerge(a, b)
+            onDuplicate: (t) => this.duplicateTile(t), onAttemptMerge: (a, b) => this.attemptMerge(a, b),
+            onBoardChanged: () => this.updateGhostSlot()
         });
         this.sidebarView = new SidebarView({
-            ...shared,
-            findClosestTile: (o, d, fn) => this.workspaceView.findClosestTile(o, d, fn),
+            ...shared, findClosestTile: (o, d, fn) => this.workspaceView.findClosestTile(o, d, fn),
             highlightDropTarget: (id, on) => this.workspaceView.highlightDropTarget(id, on),
             highlightResonance: (id) => this.workspaceView.highlightResonance(id),
             clearResonanceVisuals: () => this.workspaceView.clearResonanceVisuals(),
-            onCloseMobileDrawer: () => setMobileDrawerOpen(false),
-            onSummon: (c) => this.summonToCenter(c),
-            onDropFromSidebar: (c, x, y, p) => this.handleDropFromSidebar(c, x, y, p)
+            onSummon: (c) => this.summonToCenter(c), onDropFromSidebar: (c, x, y, p) => this.handleDropFromSidebar(c, x, y, p)
         });
         this.riftView = new RiftView({
             ...shared,
-            onFail: () => audioService.playSFX('fail'),
-            onDismissed: () => this.workspaceView.setRiftActive(false),
-            onSealed: (item, cx, cy) => this.handleRiftSealed(item, cx, cy)
+            onFail: (ch) => { audioService.playSFX('fail'); if (ch) { stateModel.recordQuizOutcome(ch, false); this.updateProgressUI(); } },
+            onDismissed: () => this.workspaceView.setRiftActive(false), onSealed: (item, cx, cy) => this.handleRiftSealed(item, cx, cy)
         });
     }
 
@@ -63,6 +58,11 @@ class GameController {
         stateModel.loadFromStorage();
         audioService.setEnabled(stateModel.soundEnabled);
         await this.switchPack(stateModel.activePackId, true);
+        if (stateModel.pendingFreezeNotice) {
+            const kept = stateModel.pendingFreezeNotice;
+            stateModel.pendingFreezeNotice = null;
+            this.modalView.showStatusToast('🧊 Đóng Băng giữ chuỗi', `Đã dùng Đóng Băng giữ chuỗi ${kept} ngày!`);
+        }
     }
 
     async switchPack(packId, isInitial = false) {
@@ -76,11 +76,10 @@ class GameController {
             if (token !== this.packSwitchToken) return;
 
             this.activePack = pack;
-            this.discoveryCombo = 0;
+            sessionTracker.resetCombo();
             this.hintPair = [];
             this.modalView.hideHintBanner();
             this.modalView.hideToast();
-            setMobileDrawerOpen(false);
             cancelPackCompleteTimer();
             closePackCompleteModal();
             this.workspaceView.clearImmediately();
@@ -105,8 +104,12 @@ class GameController {
         if (!this.activePack) return;
         this.sidebarView.render({
             pack: this.activePack, unlocked: stateModel.current.discovered, lastDiscovered: stateModel.current.lastDiscovered,
-            hideDepleted: stateModel.hideDepleted, hintPair: this.hintPair, getRemainingCount: (c) => stateModel.getRemainingRecipeCount(c)
+            hideDepleted: stateModel.hideDepleted, studyMode: stateModel.studyMode, hintPair: this.hintPair, getRemainingCount: (c) => stateModel.getRemainingRecipeCount(c)
         });
+    }
+
+    updateGhostSlot() {
+        if (this.activePack) updateGhostSlotPill(this.workspaceView.tiles, this.activePack, stateModel.current.discovered);
     }
 
     updateProgressUI() {
@@ -114,11 +117,13 @@ class GameController {
         const cur = stateModel.current;
         this.sidebarView.updateHeader({
             unlockedCount: cur.discovered.length, totalChars: this.activePack.totalChars,
-            daily: stateModel.daily, baseCount: this.activePack.baseElements.length,
+            daily: stateModel.daily, streak: stateModel.streak, freeHints: stateModel.freeHints,
+            baseCount: this.activePack.baseElements.length,
             activeIngredientCount: cur.discovered.filter(c => !stateModel.isElementDepleted(c)).length,
             hideDepleted: stateModel.hideDepleted, studyMode: stateModel.studyMode,
             soundEnabled: stateModel.soundEnabled, packMeta: getPackMeta(this.activePack.packId)
         });
+        this.updateGhostSlot();
     }
 
     isUndiscoveredPair(charA, charB) {
@@ -155,11 +160,15 @@ class GameController {
     attemptMerge(tileA, tileB) {
         const resultChar = lookupRecipe(this.activePack, tileA.char, tileB.char);
         if (!resultChar) {
-            this.discoveryCombo = 0;
+            sessionTracker.resetCombo();
+            this.riftTracker.consecutiveFails += 1;
             audioService.playSFX('fail');
             this.workspaceView.shakeAndSeparate(tileA, tileB);
+            if (this.riftTracker.consecutiveFails >= 2) this.triggerRiftIfReady();
             return;
         }
+        this.riftTracker.consecutiveFails = 0;
+        this.riftTracker.mergesSinceRift += 1;
 
         const midX = (tileA.x + tileB.x) / 2;
         const midY = (tileA.y + tileB.y) / 2;
@@ -173,17 +182,13 @@ class GameController {
         this.workspaceView.removeTile(tileB.id);
 
         const { isNew } = stateModel.recordMerge(resultChar);
-        let shouldSpawnRift = false;
+        const combo = sessionTracker.registerMerge(isNew);
         if (isNew) {
-            this.discoveryCombo += 1;
-            if (this.comboResetTimer) clearTimeout(this.comboResetTimer);
-            this.comboResetTimer = setTimeout(() => { this.discoveryCombo = 0; }, 25000);
-            audioService.playSFX('new', this.discoveryCombo);
+            audioService.playSFX('new', combo);
             spawnShockwaveRing(screenX, screenY);
             spawnFireworks(screenX, screenY, 28);
             this.clearHint();
             const count = stateModel.current.newUnlockCount;
-            if (count > 0 && count % 6 === 0 && !this.riftView.isActive()) shouldSpawnRift = true;
             if (count > 0 && count % 15 === 0) {
                 setTimeout(() => {
                     if (!this.modalView.isEncyclopediaOpen()) {
@@ -192,7 +197,7 @@ class GameController {
                 }, 9300);
             }
         } else {
-            audioService.playSFX('known');
+            audioService.playSFX('known', combo);
             spawnShockwaveRing(screenX, screenY);
             spawnFireworks(screenX, screenY, 12);
         }
@@ -204,7 +209,7 @@ class GameController {
 
         this.modalView.showDiscoveryToast({
             item: resultItem, itemA: this.activePack.db[charA], itemB: this.activePack.db[charB],
-            isNew, combo: this.discoveryCombo, onSpeak: (c) => audioService.speakHanzi(c)
+            isNew, combo, onSpeak: (c) => audioService.speakHanzi(c)
         });
         setTimeout(() => audioService.speakHanzi(resultChar), 140);
         if (isNew) {
@@ -215,16 +220,25 @@ class GameController {
                 onOpenFeedback: () => openSettingsModal({ packTitle: this.activePack?.title || '', focusFeedback: true })
             });
         }
-        if (shouldSpawnRift) {
-            setTimeout(() => {
-                if (this.riftView.spawn(this.activePack, stateModel.current.discovered)) this.workspaceView.setRiftActive(true);
-            }, 900);
-        }
+    }
+
+    triggerRiftIfReady() {
+        const now = Date.now();
+        if (!canTriggerRift(this.riftTracker, this.activePack, stateModel.current.discovered, this.riftView.isActive(), now)) return false;
+        if (!this.riftView.spawn(this.activePack, stateModel.current.discovered)) return false;
+        this.riftTracker.consecutiveFails = 0;
+        this.riftTracker.mergesSinceRift = 0;
+        this.riftTracker.lastRiftAt = now;
+        this.workspaceView.setRiftActive(true);
+        return true;
     }
 
     handleRiftSealed(item, cx, cy) {
-        stateModel.addRiftBonus(150);
+        stateModel.recordQuizOutcome(item.char, true);
+        sessionTracker.registerRecall();
+        stateModel.addFreeHint(1);
         this.workspaceView.setRiftActive(false);
+        this.workspaceView.refreshMasteryLabels();
         this.updateProgressUI();
         audioService.playSFX('rift');
         audioService.speakHanzi(item.char);
@@ -243,24 +257,14 @@ class GameController {
         if (!this.activePack) return;
         await preloadAllPacks();
         this.modalView.openEncyclopedia({
-            pack: this.activePack,
-            unlocked: stateModel.current.discovered,
-            activePackId: stateModel.activePackId,
-            dueCount: stateModel.getDueCount(),
-            getDueCount: () => stateModel.getDueCount(),
+            pack: this.activePack, unlocked: stateModel.current.discovered, activePackId: stateModel.activePackId,
+            dueCount: stateModel.getDueCount(), getDueCount: () => stateModel.getDueCount(),
             hskCoverage: computeHskCoverage(stateModel.packs, stateModel.vocab),
-            allCachedPacks: getAllCachedPacks(),
-            packsState: stateModel.packs,
+            allCachedPacks: getAllCachedPacks(), packsState: stateModel.packs,
             getPackSummary: (pid) => stateModel.getPackSummary(pid),
-            onSelectPack: (pid) => this.switchPack(pid),
-            onSpeak: (char) => audioService.speakHanzi(char),
-            isKnown: (char) => stateModel.isKnown(char),
-            isMastered: (char) => stateModel.isMastered(char),
-            onToggleKnown: (char) => {
-                const nowKnown = stateModel.toggleKnown(char);
-                this.workspaceView.refreshMasteryLabels();
-                return nowKnown;
-            }
+            onSelectPack: (pid) => this.switchPack(pid), onSpeak: (char) => audioService.speakHanzi(char),
+            isKnown: (char) => stateModel.isKnown(char), isMastered: (char) => stateModel.isMastered(char),
+            onToggleKnown: (char) => { const k = stateModel.toggleKnown(char); this.workspaceView.refreshMasteryLabels(); return k; }
         });
     }
 
@@ -269,7 +273,7 @@ class GameController {
         closePackCompleteModal();
         if (this.activePack) this.completedNotifiedPacks.delete(this.activePack.packId);
         stateModel.resetActivePack();
-        this.discoveryCombo = 0;
+        sessionTracker.resetCombo();
         if (this.riftView.isActive()) this.riftView.dismiss();
         this.workspaceView.clearImmediately();
         this.clearHint();
@@ -282,11 +286,7 @@ class GameController {
         audioService.playSFX('clear');
     }
 
-    handleResize() {
-        if (this.riftView.isActive()) {
-            this.riftView.render();
-        }
-    }
+    handleResize() { if (this.riftView.isActive()) this.riftView.render(); }
 }
 
 export const gameController = new GameController();

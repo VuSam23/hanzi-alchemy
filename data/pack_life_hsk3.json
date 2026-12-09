@@ -1,0 +1,685 @@
+{
+  "packId": "life_hsk3",
+  "title": "Đời Sống & Sức Khỏe (HSK 3)",
+  "icon": "fluent-emoji-flat:green-heart",
+  "description": "5 động từ và danh từ gốc ghép thành 30 từ vựng HSK 3 thực chiến về nhà cửa, sinh hoạt và sức khỏe.",
+  "baseElements": [
+    "住",
+    "走",
+    "洗",
+    "穿",
+    "药"
+  ],
+  "tierLabels": {
+    "1": "Tầng 1 (Nhà cửa & Sinh hoạt)",
+    "2": "Tầng 2 (Sức khỏe & Trang phục)",
+    "3": "Tầng 3 (Cảm xúc & Đời sống)"
+  },
+  "elements": {
+    "住": {
+      "char": "住",
+      "pinyin": "zhù",
+      "hanviet": "Trú",
+      "meaning": "Sống / Ở",
+      "icon": "fluent-emoji-flat:house",
+      "type": "base",
+      "tier": 0,
+      "hsk": 1,
+      "structure": "Bộ Nhân đứng 亻 (con người) + 主 (mượn âm, làm chủ) → dừng chân cư trú tại một nơi.",
+      "radicals": ["亻", "主"],
+      "phonetic": "主 zhǔ → 住 zhù",
+      "example": {
+        "zh": "我家住在市中心附近。",
+        "vi": "Nhà tôi sống ở gần trung tâm thành phố."
+      }
+    },
+    "走": {
+      "char": "走",
+      "pinyin": "zǒu",
+      "hanviet": "Tẩu",
+      "meaning": "Đi bộ",
+      "icon": "fluent-emoji-flat:person-walking",
+      "type": "base",
+      "tier": 0,
+      "hsk": 2,
+      "structure": "Trên là 土 (người vung tay), dưới là 止 (bàn chân bước) → cất bước đi bộ.",
+      "radicals": ["土", "止"],
+      "phonetic": null,
+      "example": {
+        "zh": "离公司不远，我们走着去吧。",
+        "vi": "Cách công ty không xa, chúng ta đi bộ đến nhé."
+      }
+    },
+    "洗": {
+      "char": "洗",
+      "pinyin": "xǐ",
+      "hanviet": "Tẩy",
+      "meaning": "Rửa / Giặt",
+      "icon": "fluent-emoji-flat:soap",
+      "type": "base",
+      "tier": 0,
+      "hsk": 2,
+      "structure": "Bộ Thủy 氵 (nước) + 先 → dùng nước gột rửa sạch bụi bẩn.",
+      "radicals": ["氵", "先"],
+      "phonetic": null,
+      "example": {
+        "zh": "吃饭前记得先把手洗干净。",
+        "vi": "Trước khi ăn cơm nhớ rửa tay cho sạch trước nhé."
+      }
+    },
+    "穿": {
+      "char": "穿",
+      "pinyin": "chuān",
+      "hanviet": "Xuyên",
+      "meaning": "Mặc",
+      "icon": "fluent-emoji-flat:t-shirt",
+      "type": "base",
+      "tier": 0,
+      "hsk": 2,
+      "structure": "Bộ Huyệt 穴 (hang/lỗ) + 牙 → luồn qua, xỏ vào khi mặc quần áo hoặc đi giày.",
+      "radicals": ["穴", "牙"],
+      "phonetic": null,
+      "example": {
+        "zh": "今天降温了，多穿一件衣服。",
+        "vi": "Hôm nay trời giảm nhiệt rồi, mặc thêm một chiếc áo nhé."
+      }
+    },
+    "药": {
+      "char": "药",
+      "pinyin": "yào",
+      "hanviet": "Dược",
+      "meaning": "Thuốc",
+      "icon": "fluent-emoji-flat:pill",
+      "type": "base",
+      "tier": 0,
+      "hsk": 2,
+      "structure": "Bộ Thảo đầu 艹 (thảo mộc) + 约 → thuốc sắc từ cỏ cây để chữa bệnh.",
+      "radicals": ["艹", "约"],
+      "phonetic": null,
+      "example": {
+        "zh": "这种药每天饭后吃一次。",
+        "vi": "Loại thuốc này mỗi ngày uống một lần sau bữa ăn."
+      }
+    },
+    "邻居": {
+      "char": "邻居",
+      "pinyin": "línjū",
+      "hanviet": "Lân cư",
+      "meaning": "Hàng xóm",
+      "icon": "fluent-emoji-flat:houses",
+      "type": "forged",
+      "tier": 1,
+      "hsk": 3,
+      "recipe": ["住", "住"],
+      "structure": "邻 (bộ Ấp 阝, kề bên) + 居 (bộ Thi 尸 + 古, cư trú) → người sống sát cạnh nhà mình.",
+      "radicals": ["阝", "尸"],
+      "phonetic": null,
+      "example": {
+        "zh": "新搬来的邻居对人很友好。",
+        "vi": "Người hàng xóm mới chuyển đến rất thân thiện."
+      }
+    },
+    "搬": {
+      "char": "搬",
+      "pinyin": "bān",
+      "hanviet": "Ban",
+      "meaning": "Chuyển nhà",
+      "icon": "fluent-emoji-flat:package",
+      "type": "forged",
+      "tier": 1,
+      "hsk": 3,
+      "recipe": ["住", "走"],
+      "structure": "Bộ Tài gẩy 扌 (bàn tay) + 般 (mượn âm) → khuân vác đồ đạc di chuyển sang chỗ khác.",
+      "radicals": ["扌", "般"],
+      "phonetic": "般 bān → 搬 bān",
+      "example": {
+        "zh": "我们下个月要搬到新家了。",
+        "vi": "Tháng sau chúng tôi sẽ chuyển sang nhà mới rồi."
+      }
+    },
+    "打扫": {
+      "char": "打扫",
+      "pinyin": "dǎsǎo",
+      "hanviet": "Đả tảo",
+      "meaning": "Quét dọn",
+      "icon": "fluent-emoji-flat:broom",
+      "type": "forged",
+      "tier": 1,
+      "hsk": 3,
+      "recipe": ["住", "洗"],
+      "structure": "Cả 打 (扌+ 丁) và 扫 (扌+ 彐, quét) đều mang bộ Tài gẩy 扌 → dùng tay quét dọn nhà cửa.",
+      "radicals": ["扌", "扌"],
+      "phonetic": null,
+      "example": {
+        "zh": "周末我把房间打扫了一遍。",
+        "vi": "Cuối tuần tôi đã quét dọn phòng một lượt."
+      }
+    },
+    "照顾": {
+      "char": "照顾",
+      "pinyin": "zhàogù",
+      "hanviet": "Chiếu cố",
+      "meaning": "Chăm sóc",
+      "icon": "fluent-emoji-flat:mending-heart",
+      "type": "forged",
+      "tier": 1,
+      "hsk": 3,
+      "recipe": ["住", "药"],
+      "structure": "照 (soi rọi, để mắt tới) + 顾 (ngoái nhìn, trông nom) → quan tâm, chăm lo chu đáo.",
+      "radicals": ["灬", "页"],
+      "phonetic": null,
+      "example": {
+        "zh": "谢谢你这几天帮我照顾孩子。",
+        "vi": "Cảm ơn bạn mấy hôm nay đã giúp tôi chăm sóc con."
+      }
+    },
+    "锻炼": {
+      "char": "锻炼",
+      "pinyin": "duànliàn",
+      "hanviet": "Đoán luyện",
+      "meaning": "Rèn luyện",
+      "icon": "fluent-emoji-flat:person-lifting-weights",
+      "type": "forged",
+      "tier": 1,
+      "hsk": 3,
+      "recipe": ["走", "走"],
+      "structure": "锻 (bộ Kim 钅 + 段 mượn âm, rèn sắt) + 炼 (bộ Hỏa 火, tôi luyện) → tập thể dục rèn sức khỏe.",
+      "radicals": ["钅", "火"],
+      "phonetic": "段 duàn → 锻 duàn",
+      "example": {
+        "zh": "爷爷每天早起去公园锻炼。",
+        "vi": "Ông nội mỗi ngày đều dậy sớm ra công viên tập thể dục."
+      }
+    },
+    "皮鞋": {
+      "char": "皮鞋",
+      "pinyin": "píxié",
+      "hanviet": "Bì hài",
+      "meaning": "Giày da",
+      "icon": "fluent-emoji-flat:mans-shoe",
+      "type": "forged",
+      "tier": 1,
+      "hsk": 3,
+      "recipe": ["走", "穿"],
+      "structure": "皮 (da thuộc) + 鞋 (bộ Cách 革 chỉ đồ da + 圭) → đôi giày làm bằng da.",
+      "radicals": ["皮", "革"],
+      "phonetic": null,
+      "example": {
+        "zh": "这双黑色皮鞋穿起来很软。",
+        "vi": "Đôi giày da màu đen này đi vào rất êm."
+      }
+    },
+    "洗澡": {
+      "char": "洗澡",
+      "pinyin": "xǐzǎo",
+      "hanviet": "Tẩy tảo",
+      "meaning": "Tắm rửa",
+      "icon": "fluent-emoji-flat:bathtub",
+      "type": "forged",
+      "tier": 1,
+      "hsk": 3,
+      "recipe": ["洗", "洗"],
+      "structure": "Cả 洗 (氵+ 先) và 澡 (氵+ 喿) đều có bộ Thủy 氵 → dùng nước tắm gội toàn thân.",
+      "radicals": ["氵", "氵"],
+      "phonetic": null,
+      "example": {
+        "zh": "每天晚上睡觉前我都要洗澡。",
+        "vi": "Mỗi tối trước khi đi ngủ tôi đều tắm rửa."
+      }
+    },
+    "干净": {
+      "char": "干净",
+      "pinyin": "gānjìng",
+      "hanviet": "Can tịnh",
+      "meaning": "Sạch sẽ",
+      "icon": "fluent-emoji-flat:bubbles",
+      "type": "forged",
+      "tier": 1,
+      "hsk": 3,
+      "recipe": ["洗", "穿"],
+      "structure": "干 (khô ráo, không vấy bẩn) + 净 (bộ Băng 冫 + 争, trong sạch) → gọn gàng, sạch bóng.",
+      "radicals": ["干", "冫"],
+      "phonetic": null,
+      "example": {
+        "zh": "这家小店的桌子非常干净。",
+        "vi": "Bàn ghế của quán nhỏ này vô cùng sạch sẽ."
+      },
+      "pinyinAlt": [
+        {
+          "py": "gàn",
+          "meaning": "làm việc, thực hiện (干活)"
+        }
+      ]
+    },
+    "刷牙": {
+      "char": "刷牙",
+      "pinyin": "shuāyá",
+      "hanviet": "Soát nha",
+      "meaning": "Đánh răng",
+      "icon": "fluent-emoji-flat:toothbrush",
+      "type": "forged",
+      "tier": 1,
+      "hsk": 3,
+      "recipe": ["洗", "药"],
+      "structure": "刷 (chải sạch) + 牙 (hàm răng) → chải rửa răng miệng mỗi sáng tối.",
+      "radicals": ["刂", "牙"],
+      "phonetic": null,
+      "example": {
+        "zh": "早晚刷牙能保护好牙齿。",
+        "vi": "Đánh răng sáng tối có thể bảo vệ răng tốt."
+      }
+    },
+    "衬衫": {
+      "char": "衬衫",
+      "pinyin": "chènshān",
+      "hanviet": "Sấn sam",
+      "meaning": "Áo sơ mi",
+      "icon": "fluent-emoji-flat:necktie",
+      "type": "forged",
+      "tier": 1,
+      "hsk": 3,
+      "recipe": ["穿", "穿"],
+      "structure": "Cả 衬 (衤+ 寸) và 衫 (衤+ 彡) đều mang bộ Y 衤 (quần áo) → áo sơ mi mặc lót hoặc đi làm.",
+      "radicals": ["衤", "衤"],
+      "phonetic": null,
+      "example": {
+        "zh": "这件白衬衫洗得很干净。",
+        "vi": "Chiếc áo sơ mi trắng này giặt rất sạch."
+      }
+    },
+    "感冒": {
+      "char": "感冒",
+      "pinyin": "gǎnmào",
+      "hanviet": "Cảm mạo",
+      "meaning": "Cảm cúm",
+      "icon": "fluent-emoji-flat:sneezing-face",
+      "type": "forged",
+      "tier": 1,
+      "hsk": 3,
+      "recipe": ["穿", "药"],
+      "structure": "感 (nhiễm phải, có bộ Tâm 心) + 冒 (bốc lên, xâm nhập) → nhiễm lạnh gây cảm cúm.",
+      "radicals": ["心", "日", "目"],
+      "phonetic": null,
+      "example": {
+        "zh": "最近天气变冷，小心别感冒。",
+        "vi": "Gần đây trời trở lạnh, cẩn thận kẻo bị cảm cúm."
+      }
+    },
+    "发烧": {
+      "char": "发烧",
+      "pinyin": "fāshāo",
+      "hanviet": "Phát thiêu",
+      "meaning": "Bị sốt",
+      "icon": "fluent-emoji-flat:face-with-thermometer",
+      "type": "forged",
+      "tier": 1,
+      "hsk": 3,
+      "recipe": ["药", "药"],
+      "structure": "发 (phát sinh) + 烧 (bộ Hỏa 火 + 尧, đốt nóng) → thân nhiệt tăng cao, lên cơn sốt.",
+      "radicals": ["又", "火"],
+      "phonetic": null,
+      "example": {
+        "zh": "如果一直发烧，必须去医院。",
+        "vi": "Nếu cứ sốt mãi thì bắt buộc phải đi bệnh viện."
+      },
+      "pinyinAlt": [
+        {
+          "py": "fà",
+          "meaning": "tóc (头发)"
+        }
+      ]
+    },
+    "疼": {
+      "char": "疼",
+      "pinyin": "téng",
+      "hanviet": "Đông",
+      "meaning": "Đau nhức",
+      "icon": "fluent-emoji-flat:face-with-head-bandage",
+      "type": "forged",
+      "tier": 2,
+      "hsk": 3,
+      "recipe": ["感冒", "发烧"],
+      "structure": "Bộ Nạch 疒 (bệnh tật) bao ngoài chữ 冬 → cảm giác đau nhức trên cơ thể.",
+      "radicals": ["疒", "冬"],
+      "phonetic": null,
+      "example": {
+        "zh": "我今天头有点儿疼，想早睡。",
+        "vi": "Hôm nay đầu tôi hơi đau, muốn đi ngủ sớm."
+      }
+    },
+    "担心": {
+      "char": "担心",
+      "pinyin": "dānxīn",
+      "hanviet": "Đam tâm",
+      "meaning": "Lo lắng",
+      "icon": "fluent-emoji-flat:worried-face",
+      "type": "forged",
+      "tier": 2,
+      "hsk": 3,
+      "recipe": ["发烧", "照顾"],
+      "structure": "担 (bộ Tài gẩy 扌 + 旦, gánh vác) + 心 (trái tim) → lòng mang gánh nặng, bồn chồn lo âu.",
+      "radicals": ["扌", "心"],
+      "phonetic": null,
+      "example": {
+        "zh": "别担心，医生说很快就能好。",
+        "vi": "Đừng lo lắng, bác sĩ nói rất nhanh sẽ khỏi thôi."
+      },
+      "pinyinAlt": [
+        {
+          "py": "dàn",
+          "meaning": "gánh nặng, gánh hàng (重担)"
+        }
+      ]
+    },
+    "关心": {
+      "char": "关心",
+      "pinyin": "guānxīn",
+      "hanviet": "Quan tâm",
+      "meaning": "Quan tâm",
+      "icon": "fluent-emoji-flat:heart-hands",
+      "type": "forged",
+      "tier": 2,
+      "hsk": 3,
+      "recipe": ["邻居", "照顾"],
+      "structure": "关 (liên quan, gắn bó) + 心 (trái tim) → đặt ai đó trong lòng, để ý chăm lo.",
+      "radicals": ["八", "心"],
+      "phonetic": null,
+      "example": {
+        "zh": "父母总是非常关心我的健康。",
+        "vi": "Bố mẹ lúc nào cũng rất quan tâm đến sức khỏe của tôi."
+      }
+    },
+    "热情": {
+      "char": "热情",
+      "pinyin": "rèqíng",
+      "hanviet": "Nhiệt tình",
+      "meaning": "Nhiệt tình",
+      "icon": "fluent-emoji-flat:hugging-face",
+      "type": "forged",
+      "tier": 2,
+      "hsk": 3,
+      "recipe": ["邻居", "搬"],
+      "structure": "热 (nóng ấm, bộ Hỏa 灬) + 情 (bộ Tâm đứng 忄 + 青 mượn âm, tình cảm) → tình cảm nồng hậu.",
+      "radicals": ["灬", "忄"],
+      "phonetic": "青 qīng → 情 qíng",
+      "example": {
+        "zh": "这里的邻居非常热情好客。",
+        "vi": "Hàng xóm ở đây vô cùng nhiệt tình và mến khách."
+      }
+    },
+    "舒服": {
+      "char": "舒服",
+      "pinyin": "shūfu",
+      "hanviet": "Thư phục",
+      "meaning": "Thoải mái",
+      "icon": "fluent-emoji-flat:relieved-face",
+      "type": "forged",
+      "tier": 2,
+      "hsk": 3,
+      "recipe": ["洗澡", "干净"],
+      "structure": "舒 (duỗi ra nhẹ nhõm) + 服 (vừa vặn, dễ chịu) → cơ thể hoặc tinh thần khoan khoái.",
+      "radicals": ["舍", "月"],
+      "phonetic": null,
+      "example": {
+        "zh": "吃了药睡一觉，身体舒服多了。",
+        "vi": "Uống thuốc ngủ một giấc, người thoải mái hơn hẳn."
+      }
+    },
+    "习惯": {
+      "char": "习惯",
+      "pinyin": "xíguàn",
+      "hanviet": "Tập quán",
+      "meaning": "Thói quen",
+      "icon": "fluent-emoji-flat:alarm-clock",
+      "type": "forged",
+      "tier": 2,
+      "hsk": 3,
+      "recipe": ["刷牙", "洗澡"],
+      "structure": "习 (lặp lại nhiều lần) + 惯 (bộ Tâm đứng 忄 + 贯 mượn âm, quen thuộc) → nếp sinh hoạt đều đặn.",
+      "radicals": ["乙", "忄"],
+      "phonetic": "贯 guàn → 惯 guàn",
+      "example": {
+        "zh": "早睡早起是一个好习惯。",
+        "vi": "Ngủ sớm dậy sớm là một thói quen tốt."
+      }
+    },
+    "健康": {
+      "char": "健康",
+      "pinyin": "jiànkāng",
+      "hanviet": "Kiện khang",
+      "meaning": "Khỏe mạnh",
+      "icon": "fluent-emoji-flat:green-heart",
+      "type": "forged",
+      "tier": 2,
+      "hsk": 3,
+      "recipe": ["锻炼", "照顾"],
+      "structure": "健 (bộ Nhân đứng 亻 + 建 mượn âm, cường tráng) + 康 (bình an, sung túc) → thể chất khỏe mạnh.",
+      "radicals": ["亻", "广"],
+      "phonetic": "建 jiàn → 健 jiàn",
+      "example": {
+        "zh": "多喝水、常锻炼对健康很好。",
+        "vi": "Uống nhiều nước, hay tập thể dục rất tốt cho sức khỏe."
+      }
+    },
+    "爬山": {
+      "char": "爬山",
+      "pinyin": "páshān",
+      "hanviet": "Ba sơn",
+      "meaning": "Leo núi",
+      "icon": "fluent-emoji-flat:person-climbing",
+      "type": "forged",
+      "tier": 2,
+      "hsk": 3,
+      "recipe": ["锻炼", "走"],
+      "structure": "爬 (bộ Trảo 爪 chỉ tay chân bám + 巴, trèo lên) + 山 (núi) → leo núi rèn sức bền.",
+      "radicals": ["爪", "山"],
+      "phonetic": null,
+      "example": {
+        "zh": "星期天我们约好一起去爬山。",
+        "vi": "Chủ nhật chúng tôi hẹn nhau cùng đi leo núi."
+      }
+    },
+    "瘦": {
+      "char": "瘦",
+      "pinyin": "shòu",
+      "hanviet": "Sấu",
+      "meaning": "Gầy",
+      "icon": "fluent-emoji-flat:leaf-fluttering-in-wind",
+      "type": "forged",
+      "tier": 2,
+      "hsk": 3,
+      "recipe": ["锻炼", "锻炼"],
+      "structure": "Bộ Nạch 疒 (trạng thái cơ thể) + 叟 → vóc dáng thon gọn hoặc gầy đi.",
+      "radicals": ["疒", "叟"],
+      "phonetic": null,
+      "example": {
+        "zh": "坚持跑步两个月，他瘦了不少。",
+        "vi": "Kiên trì chạy bộ hai tháng, cậu ấy gầy đi không ít."
+      }
+    },
+    "裤子": {
+      "char": "裤子",
+      "pinyin": "kùzi",
+      "hanviet": "Khố tử",
+      "meaning": "Cái quần",
+      "icon": "fluent-emoji-flat:jeans",
+      "type": "forged",
+      "tier": 2,
+      "hsk": 3,
+      "recipe": ["衬衫", "穿"],
+      "structure": "裤 (bộ Y 衤 chỉ quần áo + 库) kèm hậu tố 子 → chiếc quần mặc thường ngày.",
+      "radicals": ["衤", "子"],
+      "phonetic": null,
+      "example": {
+        "zh": "这条裤子的颜色我很喜欢。",
+        "vi": "Màu sắc của chiếc quần này tôi rất thích."
+      }
+    },
+    "裙子": {
+      "char": "裙子",
+      "pinyin": "qúnzi",
+      "hanviet": "Quần tử",
+      "meaning": "Cái váy",
+      "icon": "fluent-emoji-flat:dress",
+      "type": "forged",
+      "tier": 2,
+      "hsk": 3,
+      "recipe": ["衬衫", "皮鞋"],
+      "structure": "裙 (bộ Y 衤 chỉ trang phục + 君) kèm hậu tố 子 → chiếc váy liền hoặc chân váy.",
+      "radicals": ["衤", "子"],
+      "phonetic": null,
+      "example": {
+        "zh": "她今天穿了一条红色的裙子。",
+        "vi": "Hôm nay cô ấy mặc một chiếc váy màu đỏ."
+      }
+    },
+    "客人": {
+      "char": "客人",
+      "pinyin": "kèrén",
+      "hanviet": "Khách nhân",
+      "meaning": "Khách",
+      "icon": "fluent-emoji-flat:person-bowing",
+      "type": "forged",
+      "tier": 2,
+      "hsk": 3,
+      "recipe": ["打扫", "邻居"],
+      "structure": "客 (bộ Miên 宀 mái nhà + 各, người từ ngoài ghé nhà) + 人 (người) → khách đến thăm.",
+      "radicals": ["宀", "人"],
+      "phonetic": null,
+      "example": {
+        "zh": "家里来了客人，快去倒茶吧。",
+        "vi": "Nhà có khách đến rồi, mau đi rót trà đi."
+      }
+    },
+    "哭": {
+      "char": "哭",
+      "pinyin": "kū",
+      "hanviet": "Khốc",
+      "meaning": "Khóc",
+      "icon": "fluent-emoji-flat:loudly-crying-face",
+      "type": "forged",
+      "tier": 3,
+      "hsk": 3,
+      "recipe": ["疼", "担心"],
+      "structure": "Trên có hai chữ 口 (hai mắt hoặc tiếng kêu lớn) + 犬 → bật khóc thành tiếng.",
+      "radicals": ["口", "犬"],
+      "phonetic": null,
+      "example": {
+        "zh": "小女孩摔疼了，忍不住哭起来。",
+        "vi": "Bé gái ngã đau nên không nhịn được bật khóc."
+      }
+    },
+    "害怕": {
+      "char": "害怕",
+      "pinyin": "hàipà",
+      "hanviet": "Hại phạ",
+      "meaning": "Sợ hãi",
+      "icon": "fluent-emoji-flat:fearful-face",
+      "type": "forged",
+      "tier": 3,
+      "hsk": 3,
+      "recipe": ["感冒", "担心"],
+      "structure": "害 (gặp nguy hại) + 怕 (bộ Tâm đứng 忄 + 白, lòng tái đi) → cảm giác lo sợ, bất an.",
+      "radicals": ["宀", "忄"],
+      "phonetic": null,
+      "example": {
+        "zh": "其实打针一点儿也不疼，别害怕。",
+        "vi": "Thật ra tiêm chẳng đau chút nào, đừng sợ nhé."
+      }
+    },
+    "空调": {
+      "char": "空调",
+      "pinyin": "kōngtiáo",
+      "hanviet": "Không điều",
+      "meaning": "Điều hòa",
+      "icon": "fluent-emoji-flat:snowflake",
+      "type": "forged",
+      "tier": 3,
+      "hsk": 3,
+      "recipe": ["住", "舒服"],
+      "structure": "空 (không khí) + 调 (điều chỉnh) → viết tắt của 空气调节器, máy điều hòa nhiệt độ.",
+      "radicals": ["穴", "讠"],
+      "phonetic": null,
+      "example": {
+        "zh": "屋里太热了，把空调打开吧。",
+        "vi": "Trong phòng nóng quá, bật điều hòa lên đi."
+      },
+      "pinyinAlt": [
+        {
+          "py": "kòng",
+          "meaning": "trống, rảnh (有空)"
+        },
+        {
+          "py": "diào",
+          "meaning": "điều động, giọng điệu (声调)"
+        }
+      ]
+    },
+    "爱好": {
+      "char": "爱好",
+      "pinyin": "àihào",
+      "hanviet": "Ái hiếu",
+      "meaning": "Sở thích",
+      "icon": "fluent-emoji-flat:artist-palette",
+      "type": "forged",
+      "tier": 3,
+      "hsk": 3,
+      "recipe": ["爬山", "习惯"],
+      "structure": "爱 (yêu mến) + 好 (đọc hào — ham thích) → thú vui, sở thích cá nhân lúc rảnh rỗi.",
+      "radicals": ["爫", "女", "子"],
+      "phonetic": null,
+      "example": {
+        "zh": "我最大的爱好是周末去爬山。",
+        "vi": "Sở thích lớn nhất của tôi là cuối tuần đi leo núi."
+      },
+      "pinyinAlt": [
+        {
+          "py": "hǎo",
+          "meaning": "tốt đẹp (很好)"
+        }
+      ]
+    },
+    "年轻": {
+      "char": "年轻",
+      "pinyin": "niánqīng",
+      "hanviet": "Niên khinh",
+      "meaning": "Trẻ tuổi",
+      "icon": "fluent-emoji-flat:person-running",
+      "type": "forged",
+      "tier": 3,
+      "hsk": 3,
+      "recipe": ["健康", "热情"],
+      "structure": "年 (tuổi tác, năm tháng) + 轻 (nhẹ, còn ít) → tuổi đời còn ít, tràn đầy sức trẻ.",
+      "radicals": ["干", "车"],
+      "phonetic": null,
+      "example": {
+        "zh": "她虽然五十岁了，但看起来很年轻。",
+        "vi": "Tuy cô ấy đã 50 tuổi nhưng trông vẫn rất trẻ."
+      }
+    },
+    "结婚": {
+      "char": "结婚",
+      "pinyin": "jiéhūn",
+      "hanviet": "Kết hôn",
+      "meaning": "Kết hôn",
+      "icon": "fluent-emoji-flat:ring",
+      "type": "forged",
+      "tier": 3,
+      "hsk": 3,
+      "recipe": ["关心", "住"],
+      "structure": "结 (bộ Mịch 纟, gắn kết) + 婚 (bộ Nữ 女 + 昏 mượn âm, cưới hỏi) → nên vợ nên chồng.",
+      "radicals": ["纟", "女"],
+      "phonetic": "昏 hūn → 婚 hūn",
+      "example": {
+        "zh": "他们打算今年秋天结婚。",
+        "vi": "Họ dự định mùa thu năm nay sẽ kết hôn."
+      },
+      "pinyinAlt": [
+        {
+          "py": "jiē",
+          "meaning": "kết trái, đơm quả (结果子)"
+        }
+      ]
+    }
+  }
+}

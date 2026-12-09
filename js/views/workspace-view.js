@@ -83,6 +83,7 @@ export class WorkspaceView {
         this.attachTileEvents(el, tileObj);
         ws.appendChild(el);
         this.updateEmptyWatermark();
+        this.callbacks.onBoardChanged?.();
         this.runRepulsion();
         return { tileObj, el };
     }
@@ -92,6 +93,7 @@ export class WorkspaceView {
         const el = document.getElementById(`wtile-${id}`);
         if (el) el.remove();
         this.updateEmptyWatermark();
+        this.callbacks.onBoardChanged?.();
     }
 
     clearImmediately() {
@@ -100,6 +102,7 @@ export class WorkspaceView {
         this.tiles = [];
         this.lastTapMap.clear();
         this.updateEmptyWatermark();
+        this.callbacks.onBoardChanged?.();
     }
 
     clearWithSuction() {
@@ -108,6 +111,7 @@ export class WorkspaceView {
         const toRemove = [...this.tiles];
         this.tiles = [];
         animateSuctionClear(toRemove, this.getRect(), () => this.updateEmptyWatermark());
+        this.callbacks.onBoardChanged?.();
         return snapshot;
     }
 

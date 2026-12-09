@@ -32,29 +32,33 @@ export function getTileInnerHtml(item, {
 } = {}) {
     const isForged = item.type === 'forged';
     const pinyinColor = isForged ? 'text-amber-300' : 'text-emerald-300';
-    const hideMeaning = !compact && studyMode && !forceShowPinyin;
+    const hideMeaning = studyMode && !forceShowPinyin;
     const hidePinyin = !compact && (studyMode || mastered) && !forceShowPinyin;
     const isMultiChar = item.char.length > 1;
 
     if (compact) {
-        const statusBadge = remainingCount > 0
-            ? `<span class="shrink-0 text-[9px] font-extrabold text-amber-300 bg-amber-500/20 border border-amber-400/35 px-1.5 py-0.5 rounded-full">còn ${remainingCount}</span>`
-            : `<span class="shrink-0 text-[9px] font-extrabold text-emerald-300 bg-emerald-500/20 border border-emerald-400/35 px-1.5 py-0.5 rounded-full">✓ Xong</span>`;
+        const badgeTxt = remainingCount > 0 ? `${remainingCount}` : '✓';
+        const pcBadgeTxt = remainingCount > 0 ? `còn ${remainingCount}` : '✓ Xong';
+        const badgeCls = remainingCount > 0
+            ? 'text-amber-300 bg-[#1B0922]/90 border-amber-400/45'
+            : 'text-emerald-300 bg-[#0A201A]/90 border-emerald-400/45';
 
         return `
-            <div class="flex items-center gap-2 sm:gap-2.5 w-full min-w-0 py-1 px-1">
-                <div class="w-[42px] h-[42px] flex items-center justify-center shrink-0">
-                    ${renderIconHtml(item.icon, 42, 'el-icon pointer-events-none')}
+            <div class="flex flex-col items-center text-center w-full min-w-0 py-1.5 px-1 sm:hidden">
+                <div class="relative inline-flex items-center justify-center w-9 h-9 shrink-0">
+                    ${renderIconHtml(item.icon, 32, 'el-icon pointer-events-none w-8 h-8')}
+                    <span data-sb-badge="mobile" class="absolute -top-1 -right-2.5 text-[8px] font-extrabold border px-1 rounded-full leading-tight ${badgeCls}">${badgeTxt}</span>
                 </div>
-                <div class="min-w-0 flex-1 text-left">
-                    <div class="flex items-start justify-between gap-1.5">
-                        <span class="sidebar-meaning text-xs sm:text-[13px] font-extrabold text-amber-50 leading-snug">${item.meaning}</span>
-                        ${statusBadge}
-                    </div>
-                    <div class="leading-none mt-1">
-                        <span class="font-hanzi ${isMultiChar ? 'text-[15px]' : 'text-[17px]'} font-black text-purple-100 hanzi-text-shadow">${item.char}</span>
-                    </div>
+                <span data-sb-hanzi="mobile" class="font-hanzi ${isMultiChar ? 'text-[13px]' : 'text-[16px]'} font-black text-purple-100 hanzi-text-shadow leading-tight mt-0.5">${item.char}</span>
+                <span class="sidebar-meaning text-[10px] font-bold text-amber-50/95 leading-tight mt-0.5 ${hideMeaning ? 'hidden' : ''}">${item.meaning}</span>
+            </div>
+            <div class="hidden sm:flex items-center justify-between gap-3 w-full min-w-0">
+                ${renderIconHtml(item.icon, 42, 'el-icon pointer-events-none w-[42px] h-[42px] shrink-0')}
+                <div data-sb-center="pc" class="flex-1 min-w-0 text-left">
+                    <div class="sidebar-meaning text-sm font-semibold text-slate-100 truncate ${hideMeaning ? 'hidden' : ''}">${item.meaning}</div>
+                    <div data-sb-hanzi="pc" class="font-hanzi text-base font-bold text-amber-300/90 leading-tight mt-0.5">${item.char}</div>
                 </div>
+                <span data-sb-badge="pc" class="shrink-0 inline-flex items-center text-[10px] font-extrabold border px-2 py-0.5 rounded-full leading-tight ${badgeCls}">${pcBadgeTxt}</span>
             </div>
         `;
     }

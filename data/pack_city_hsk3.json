@@ -1,0 +1,670 @@
+{
+  "packId": "city_hsk3",
+  "title": "Di Chuyển & Thành Phố (HSK 3)",
+  "icon": "fluent-emoji-flat:cityscape",
+  "description": "5 từ gốc về đi lại và mua bán ghép thành 30 từ vựng HSK 3 thực chiến về giao thông, địa điểm và thành phố.",
+  "baseElements": [
+    "路",
+    "门",
+    "坐",
+    "票",
+    "钱"
+  ],
+  "tierLabels": {
+    "1": "Tầng 1 (Giao thông & Địa điểm)",
+    "2": "Tầng 2 (Không gian & Di chuyển)",
+    "3": "Tầng 3 (Thế giới & Đời sống)"
+  },
+  "elements": {
+    "路": {
+      "char": "路",
+      "pinyin": "lù",
+      "hanviet": "Lộ",
+      "meaning": "Con đường",
+      "icon": "fluent-emoji-flat:motorway",
+      "type": "base",
+      "tier": 0,
+      "hsk": 2,
+      "structure": "Bộ Túc ⻊ (bàn chân) + 各 → nơi bước chân người đi lại tạo thành con đường.",
+      "radicals": ["足", "各"],
+      "phonetic": null,
+      "example": {
+        "zh": "这条路一直往前走就是车站。",
+        "vi": "Con đường này đi thẳng về phía trước là tới nhà ga."
+      }
+    },
+    "门": {
+      "char": "门",
+      "pinyin": "mén",
+      "hanviet": "Môn",
+      "meaning": "Cổng / Cửa",
+      "icon": "fluent-emoji-flat:door",
+      "type": "base",
+      "tier": 0,
+      "hsk": 2,
+      "structure": "Phồn thể 門 vẽ hai cánh cửa đối xứng; giản thể rút gọn thành 门 → cửa ra vào.",
+      "radicals": ["门"],
+      "phonetic": null,
+      "example": {
+        "zh": "出门的时候别忘了锁门。",
+        "vi": "Lúc ra khỏi nhà đừng quên khóa cửa nhé."
+      }
+    },
+    "坐": {
+      "char": "坐",
+      "pinyin": "zuò",
+      "hanviet": "Tọa",
+      "meaning": "Ngồi / Đi xe",
+      "icon": "fluent-emoji-flat:seat",
+      "type": "base",
+      "tier": 0,
+      "hsk": 1,
+      "structure": "Hai chữ 人 (người) ngồi hai bên chữ 土 (đất) → ngồi xuống hoặc ngồi phương tiện đi lại.",
+      "radicals": ["人", "土"],
+      "phonetic": null,
+      "example": {
+        "zh": "请坐，你想喝点儿什么？",
+        "vi": "Mời ngồi, bạn muốn uống chút gì không?"
+      }
+    },
+    "票": {
+      "char": "票",
+      "pinyin": "piào",
+      "hanviet": "Phiếu",
+      "meaning": "Vé",
+      "icon": "fluent-emoji-flat:ticket",
+      "type": "base",
+      "tier": 0,
+      "hsk": 2,
+      "structure": "Trên là 覀, dưới là bộ Thị 示 → tờ phiếu, vé tàu xe hoặc hóa đơn.",
+      "radicals": ["西", "示"],
+      "phonetic": null,
+      "example": {
+        "zh": "我已经买好明天的火车票了。",
+        "vi": "Tôi đã mua sẵn vé tàu hỏa ngày mai rồi."
+      }
+    },
+    "钱": {
+      "char": "钱",
+      "pinyin": "qián",
+      "hanviet": "Tiền",
+      "meaning": "Tiền",
+      "icon": "fluent-emoji-flat:money-bag",
+      "type": "base",
+      "tier": 0,
+      "hsk": 1,
+      "structure": "Bộ Kim 钅 (kim loại đúc xu) + 戋 → tiền tệ dùng để trao đổi mua bán.",
+      "radicals": ["钅", "戋"],
+      "phonetic": null,
+      "example": {
+        "zh": "请问这件外套一共多少钱？",
+        "vi": "Xin hỏi chiếc áo khoác này tổng cộng bao nhiêu tiền?"
+      }
+    },
+    "地图": {
+      "char": "地图",
+      "pinyin": "dìtú",
+      "hanviet": "Địa đồ",
+      "meaning": "Bản đồ",
+      "icon": "fluent-emoji-flat:world-map",
+      "type": "forged",
+      "tier": 1,
+      "hsk": 3,
+      "recipe": ["路", "路"],
+      "structure": "地 (bộ Thổ 土 + 也, mặt đất) + 图 (bộ Vi 囗, hình vẽ) → bản vẽ địa hình và đường sá.",
+      "radicals": ["土", "囗"],
+      "phonetic": null,
+      "example": {
+        "zh": "打开手机地图就能找到那家店。",
+        "vi": "Mở bản đồ điện thoại là có thể tìm thấy quán đó."
+      }
+    },
+    "附近": {
+      "char": "附近",
+      "pinyin": "fùjìn",
+      "hanviet": "Phụ cận",
+      "meaning": "Gần đây",
+      "icon": "fluent-emoji-flat:round-pushpin",
+      "type": "forged",
+      "tier": 1,
+      "hsk": 3,
+      "recipe": ["路", "门"],
+      "structure": "附 (bộ Phụ 阝 + 付 mượn âm, kề sát) + 近 (bộ Quai xước 辶, gần) → khu vực lân cận.",
+      "radicals": ["阝", "辶"],
+      "phonetic": "付 fù → 附 fù",
+      "example": {
+        "zh": "公司附近新开了一家咖啡店。",
+        "vi": "Gần công ty mới mở một quán cà phê."
+      }
+    },
+    "地铁": {
+      "char": "地铁",
+      "pinyin": "dìtiě",
+      "hanviet": "Địa thiết",
+      "meaning": "Tàu điện ngầm",
+      "icon": "fluent-emoji-flat:metro",
+      "type": "forged",
+      "tier": 1,
+      "hsk": 3,
+      "recipe": ["路", "坐"],
+      "structure": "地 (lòng đất) + 铁 (bộ Kim 钅, đường sắt) → viết tắt của 地下铁路, tàu điện ngầm.",
+      "radicals": ["土", "钅"],
+      "phonetic": null,
+      "example": {
+        "zh": "上班高峰期坐地铁最省时间。",
+        "vi": "Giờ cao điểm đi làm ngồi tàu điện ngầm tiết kiệm thời gian nhất."
+      }
+    },
+    "护照": {
+      "char": "护照",
+      "pinyin": "hùzhào",
+      "hanviet": "Hộ chiếu",
+      "meaning": "Hộ chiếu",
+      "icon": "fluent-emoji-flat:passport-control",
+      "type": "forged",
+      "tier": 1,
+      "hsk": 3,
+      "recipe": ["路", "票"],
+      "structure": "护 (bộ Tài gẩy 扌 + 户 mượn âm, bảo hộ) + 照 (giấy chứng nhận) → giấy thông hành xuất nhập cảnh.",
+      "radicals": ["扌", "灬"],
+      "phonetic": "户 hù → 护 hù",
+      "example": {
+        "zh": "出国旅游一定要带好护照。",
+        "vi": "Đi du lịch nước ngoài nhất định phải mang theo hộ chiếu cẩn thận."
+      }
+    },
+    "城市": {
+      "char": "城市",
+      "pinyin": "chéngshì",
+      "hanviet": "Thành thị",
+      "meaning": "Thành phố",
+      "icon": "fluent-emoji-flat:cityscape",
+      "type": "forged",
+      "tier": 1,
+      "hsk": 3,
+      "recipe": ["门", "门"],
+      "structure": "城 (bộ Thổ 土 + 成 mượn âm, tường thành) + 市 (chợ búa) → đô thị đông đúc, thành phố.",
+      "radicals": ["土", "巾"],
+      "phonetic": "成 chéng → 城 chéng",
+      "example": {
+        "zh": "我非常喜欢这座美丽的城市。",
+        "vi": "Tôi vô cùng thích thành phố xinh đẹp này."
+      }
+    },
+    "电梯": {
+      "char": "电梯",
+      "pinyin": "diàntī",
+      "hanviet": "Điện thê",
+      "meaning": "Thang máy",
+      "icon": "fluent-emoji-flat:elevator",
+      "type": "forged",
+      "tier": 1,
+      "hsk": 3,
+      "recipe": ["门", "坐"],
+      "structure": "电 (điện năng) + 梯 (bộ Mộc 木 + 弟, cái thang) → thang máy chạy bằng điện.",
+      "radicals": ["日", "木"],
+      "phonetic": null,
+      "example": {
+        "zh": "办公室在十楼，我们坐电梯吧。",
+        "vi": "Văn phòng ở tầng mười, chúng ta đi thang máy nhé."
+      }
+    },
+    "公园": {
+      "char": "公园",
+      "pinyin": "gōngyuán",
+      "hanviet": "Công viên",
+      "meaning": "Công viên",
+      "icon": "fluent-emoji-flat:national-park",
+      "type": "forged",
+      "tier": 1,
+      "hsk": 3,
+      "recipe": ["门", "票"],
+      "structure": "公 (công cộng) + 园 (bộ Vi 囗 + 元 mượn âm, khu vườn) → khu vườn mở cho mọi người dạo chơi.",
+      "radicals": ["八", "囗"],
+      "phonetic": "元 yuán → 园 yuán",
+      "example": {
+        "zh": "晚饭后我们常去公园散步。",
+        "vi": "Sau bữa tối chúng tôi thường ra công viên đi dạo."
+      }
+    },
+    "宾馆": {
+      "char": "宾馆",
+      "pinyin": "bīnguǎn",
+      "hanviet": "Tân quán",
+      "meaning": "Khách sạn",
+      "icon": "fluent-emoji-flat:hotel",
+      "type": "forged",
+      "tier": 1,
+      "hsk": 3,
+      "recipe": ["门", "钱"],
+      "structure": "宾 (bộ Miên 宀, khách quý) + 馆 (bộ Thực 饣 + 官 mượn âm, nhà nghỉ) → khách sạn đón khách lưu trú.",
+      "radicals": ["宀", "饣"],
+      "phonetic": "官 guān → 馆 guǎn",
+      "example": {
+        "zh": "这家宾馆离机场只有十分钟。",
+        "vi": "Khách sạn này cách sân bay chỉ mười phút."
+      }
+    },
+    "司机": {
+      "char": "司机",
+      "pinyin": "sījī",
+      "hanviet": "Tư cơ",
+      "meaning": "Tài xế",
+      "icon": "fluent-emoji-flat:oncoming-taxi",
+      "type": "forged",
+      "tier": 1,
+      "hsk": 3,
+      "recipe": ["坐", "坐"],
+      "structure": "司 (điều khiển, phụ trách) + 机 (bộ Mộc 木 + 几, máy móc) → người lái xe, tài xế.",
+      "radicals": ["口", "木"],
+      "phonetic": null,
+      "example": {
+        "zh": "这位出租车司机对路非常熟。",
+        "vi": "Bác tài xế taxi này cực kỳ rành đường."
+      }
+    },
+    "方便": {
+      "char": "方便",
+      "pinyin": "fāngbiàn",
+      "hanviet": "Phương tiện",
+      "meaning": "Thuận tiện",
+      "icon": "fluent-emoji-flat:check-mark-button",
+      "type": "forged",
+      "tier": 1,
+      "hsk": 3,
+      "recipe": ["坐", "票"],
+      "structure": "方 (phương hướng) + 便 (bộ Nhân đứng 亻 + 更, tiện lợi) → dễ dàng, thuận lợi.",
+      "radicals": ["方", "亻"],
+      "phonetic": null,
+      "example": {
+        "zh": "现在用手机扫码付款很方便。",
+        "vi": "Bây giờ dùng điện thoại quét mã thanh toán rất tiện lợi."
+      },
+      "pinyinAlt": [
+        {
+          "py": "pián",
+          "meaning": "rẻ tiền (便宜)"
+        }
+      ]
+    },
+    "超市": {
+      "char": "超市",
+      "pinyin": "chāoshì",
+      "hanviet": "Siêu thị",
+      "meaning": "Siêu thị",
+      "icon": "fluent-emoji-flat:shopping-cart",
+      "type": "forged",
+      "tier": 1,
+      "hsk": 3,
+      "recipe": ["票", "钱"],
+      "structure": "超 (bộ Tẩu 走 + 召, vượt trội) + 市 (chợ) → viết tắt của 超级市场, siêu thị tự chọn.",
+      "radicals": ["走", "巾"],
+      "phonetic": null,
+      "example": {
+        "zh": "下班后我去超市买点儿水果。",
+        "vi": "Tan làm tôi ghé siêu thị mua ít trái cây."
+      }
+    },
+    "银行": {
+      "char": "银行",
+      "pinyin": "yínháng",
+      "hanviet": "Ngân hàng",
+      "meaning": "Ngân hàng",
+      "icon": "fluent-emoji-flat:bank",
+      "type": "forged",
+      "tier": 1,
+      "hsk": 3,
+      "recipe": ["钱", "钱"],
+      "structure": "银 (bộ Kim 钅 + 艮, bạc) + 行 (ngành nghề, cửa hiệu lớn) → nơi giao dịch, gửi rút tiền.",
+      "radicals": ["钅", "彳"],
+      "phonetic": null,
+      "example": {
+        "zh": "我得去银行换一些人民币。",
+        "vi": "Tôi phải ra ngân hàng đổi một ít Nhân dân tệ."
+      },
+      "pinyinAlt": [
+        {
+          "py": "xíng",
+          "meaning": "đi lại, được, ổn (不行)"
+        }
+      ]
+    },
+    "地方": {
+      "char": "地方",
+      "pinyin": "dìfang",
+      "hanviet": "Địa phương",
+      "meaning": "Nơi chốn",
+      "icon": "fluent-emoji-flat:compass",
+      "type": "forged",
+      "tier": 2,
+      "hsk": 3,
+      "recipe": ["地图", "附近"],
+      "structure": "地 (mặt đất) + 方 (phương vị, vùng) → một khu vực, địa điểm cụ thể.",
+      "radicals": ["土", "方"],
+      "phonetic": null,
+      "example": {
+        "zh": "你最想去哪个地方旅游？",
+        "vi": "Bạn muốn đi du lịch ở nơi nào nhất?"
+      }
+    },
+    "中间": {
+      "char": "中间",
+      "pinyin": "zhōngjiān",
+      "hanviet": "Trung gian",
+      "meaning": "Ở giữa",
+      "icon": "fluent-emoji-flat:left-right-arrow",
+      "type": "forged",
+      "tier": 2,
+      "hsk": 3,
+      "recipe": ["地图", "门"],
+      "structure": "中 (nét sổ xuyên chính giữa khung 口) + 间 (cửa 门 có mặt trời 日) → vị trí chính giữa.",
+      "radicals": ["丨", "门"],
+      "phonetic": null,
+      "example": {
+        "zh": "超市就在银行和宾馆中间。",
+        "vi": "Siêu thị nằm ngay ở giữa ngân hàng và khách sạn."
+      },
+      "pinyinAlt": [
+        {
+          "py": "zhòng",
+          "meaning": "trúng đích, trúng thưởng (中奖)"
+        }
+      ]
+    },
+    "经过": {
+      "char": "经过",
+      "pinyin": "jīngguò",
+      "hanviet": "Kinh quá",
+      "meaning": "Đi qua",
+      "icon": "fluent-emoji-flat:bus",
+      "type": "forged",
+      "tier": 2,
+      "hsk": 3,
+      "recipe": ["地铁", "路"],
+      "structure": "经 (trải qua, đi dọc theo) + 过 (bộ Quai xước 辶 + 寸, bước qua) → đi ngang qua một điểm.",
+      "radicals": ["纟", "辶"],
+      "phonetic": null,
+      "example": {
+        "zh": "这趟公交车经过市中心吗？",
+        "vi": "Chuyến xe buýt này có đi qua trung tâm thành phố không?"
+      }
+    },
+    "骑": {
+      "char": "骑",
+      "pinyin": "qí",
+      "hanviet": "Kỵ",
+      "meaning": "Đạp xe / Cưỡi",
+      "icon": "fluent-emoji-flat:bicycle",
+      "type": "forged",
+      "tier": 2,
+      "hsk": 3,
+      "recipe": ["司机", "路"],
+      "structure": "Bộ Mã 马 (con ngựa) + 奇 (mượn âm) → cưỡi ngựa hoặc đạp xe hai bánh.",
+      "radicals": ["马", "奇"],
+      "phonetic": "奇 qí → 骑 qí",
+      "example": {
+        "zh": "天气好时我喜欢骑自行车上班。",
+        "vi": "Trời đẹp tôi thích đạp xe đạp đi làm."
+      }
+    },
+    "接": {
+      "char": "接",
+      "pinyin": "jiē",
+      "hanviet": "Tiếp",
+      "meaning": "Đón / Nhận",
+      "icon": "fluent-emoji-flat:waving-hand",
+      "type": "forged",
+      "tier": 2,
+      "hsk": 3,
+      "recipe": ["司机", "门"],
+      "structure": "Bộ Tài gẩy 扌 (bàn tay) + 妾 → đưa tay đón lấy, đi đón người hoặc nghe điện thoại.",
+      "radicals": ["扌", "妾"],
+      "phonetic": null,
+      "example": {
+        "zh": "今晚我去机场接一位老朋友。",
+        "vi": "Tối nay tôi ra sân bay đón một người bạn cũ."
+      }
+    },
+    "离开": {
+      "char": "离开",
+      "pinyin": "líkāi",
+      "hanviet": "Ly khai",
+      "meaning": "Rời khỏi",
+      "icon": "fluent-emoji-flat:airplane-departure",
+      "type": "forged",
+      "tier": 2,
+      "hsk": 3,
+      "recipe": ["护照", "坐"],
+      "structure": "离 (tách rời, xa cách) + 开 (mở ra, tách ra) → rời bỏ một nơi hoặc chia tay ai đó.",
+      "radicals": ["亠", "廾"],
+      "phonetic": null,
+      "example": {
+        "zh": "火车还有十分钟就要离开了。",
+        "vi": "Còn mười phút nữa là tàu hỏa sẽ rời ga."
+      }
+    },
+    "国家": {
+      "char": "国家",
+      "pinyin": "guójiā",
+      "hanviet": "Quốc gia",
+      "meaning": "Đất nước",
+      "icon": "fluent-emoji-flat:globe-showing-asia-australia",
+      "type": "forged",
+      "tier": 2,
+      "hsk": 3,
+      "recipe": ["城市", "护照"],
+      "structure": "国 (bộ Vi 囗 biên giới ôm ngọc 玉) + 家 (nhà cửa) → đất nước, quốc gia.",
+      "radicals": ["囗", "宀"],
+      "phonetic": null,
+      "example": {
+        "zh": "这个国家的历史非常悠久。",
+        "vi": "Lịch sử của đất nước này vô cùng lâu đời."
+      }
+    },
+    "环境": {
+      "char": "环境",
+      "pinyin": "huánjìng",
+      "hanviet": "Hoàn cảnh",
+      "meaning": "Môi trường",
+      "icon": "fluent-emoji-flat:seedling",
+      "type": "forged",
+      "tier": 2,
+      "hsk": 3,
+      "recipe": ["城市", "公园"],
+      "structure": "环 (vòng tròn bao quanh) + 境 (bộ Thổ 土 + 竟, vùng đất) → không gian sống xung quanh.",
+      "radicals": ["王", "土"],
+      "phonetic": null,
+      "example": {
+        "zh": "保护自然环境是大家的责任。",
+        "vi": "Bảo vệ môi trường tự nhiên là trách nhiệm của mọi người."
+      }
+    },
+    "安静": {
+      "char": "安静",
+      "pinyin": "ānjìng",
+      "hanviet": "An tĩnh",
+      "meaning": "Yên tĩnh",
+      "icon": "fluent-emoji-flat:shushing-face",
+      "type": "forged",
+      "tier": 2,
+      "hsk": 3,
+      "recipe": ["公园", "宾馆"],
+      "structure": "安 (mái nhà 宀 che cho 女, bình yên) + 静 (thanh vắng) → êm ả, không ồn ào.",
+      "radicals": ["宀", "青"],
+      "phonetic": null,
+      "example": {
+        "zh": "图书馆里非常安静，适合看书。",
+        "vi": "Trong thư viện rất yên tĩnh, thích hợp để đọc sách."
+      }
+    },
+    "树": {
+      "char": "树",
+      "pinyin": "shù",
+      "hanviet": "Thụ",
+      "meaning": "Cái cây",
+      "icon": "fluent-emoji-flat:deciduous-tree",
+      "type": "forged",
+      "tier": 2,
+      "hsk": 3,
+      "recipe": ["公园", "公园"],
+      "structure": "Bộ Mộc 木 (gỗ/cây) + 对 → cây xanh thân gỗ trồng dọc đường hoặc trong vườn.",
+      "radicals": ["木", "对"],
+      "phonetic": null,
+      "example": {
+        "zh": "街道两旁种了很多绿色大树。",
+        "vi": "Hai bên đường phố trồng rất nhiều cây xanh lớn."
+      }
+    },
+    "借": {
+      "char": "借",
+      "pinyin": "jiè",
+      "hanviet": "Tá",
+      "meaning": "Mượn / Vay",
+      "icon": "fluent-emoji-flat:credit-card",
+      "type": "forged",
+      "tier": 2,
+      "hsk": 3,
+      "recipe": ["银行", "钱"],
+      "structure": "Bộ Nhân đứng 亻 (con người) + 昔 → hỏi mượn đồ hoặc vay tiền tạm thời.",
+      "radicals": ["亻", "昔"],
+      "phonetic": null,
+      "example": {
+        "zh": "我可以借你的词典用一下吗？",
+        "vi": "Tôi có thể mượn từ điển của bạn dùng một chút không?"
+      }
+    },
+    "包": {
+      "char": "包",
+      "pinyin": "bāo",
+      "hanviet": "Bao",
+      "meaning": "Túi xách",
+      "icon": "fluent-emoji-flat:handbag",
+      "type": "forged",
+      "tier": 2,
+      "hsk": 3,
+      "recipe": ["超市", "钱"],
+      "structure": "Bộ Bao 勹 (vòng tay bọc bên ngoài) + 巳 → cái túi, cặp xách đựng đồ mang theo.",
+      "radicals": ["勹", "巳"],
+      "phonetic": null,
+      "example": {
+        "zh": "钥匙和钱包都放在包里了。",
+        "vi": "Chìa khóa và ví tiền đều cất trong túi xách rồi."
+      }
+    },
+    "世界": {
+      "char": "世界",
+      "pinyin": "shìjiè",
+      "hanviet": "Thế giới",
+      "meaning": "Thế giới",
+      "icon": "fluent-emoji-flat:globe-with-meridians",
+      "type": "forged",
+      "tier": 3,
+      "hsk": 3,
+      "recipe": ["国家", "国家"],
+      "structure": "世 (đời người, thời đại) + 界 (bộ Điền 田 + 介 mượn âm, ranh giới) → toàn cầu, thế giới.",
+      "radicals": ["一", "田"],
+      "phonetic": "介 jiè → 界 jiè",
+      "example": {
+        "zh": "有机会我想去看看外面的世界。",
+        "vi": "Có cơ hội tôi muốn đi ngắm nhìn thế giới bên ngoài."
+      }
+    },
+    "文化": {
+      "char": "文化",
+      "pinyin": "wénhuà",
+      "hanviet": "Văn hóa",
+      "meaning": "Văn hóa",
+      "icon": "fluent-emoji-flat:classical-building",
+      "type": "forged",
+      "tier": 3,
+      "hsk": 3,
+      "recipe": ["国家", "城市"],
+      "structure": "文 (chữ viết, tri thức) + 化 (bộ Nhân đứng 亻 + 匕, giáo hóa) → giá trị tinh thần của dân tộc.",
+      "radicals": ["文", "亻"],
+      "phonetic": null,
+      "example": {
+        "zh": "学习语言能更好地了解当地文化。",
+        "vi": "Học ngôn ngữ giúp hiểu rõ hơn về văn hóa địa phương."
+      }
+    },
+    "历史": {
+      "char": "历史",
+      "pinyin": "lìshǐ",
+      "hanviet": "Lịch sử",
+      "meaning": "Lịch sử",
+      "icon": "fluent-emoji-flat:scroll",
+      "type": "forged",
+      "tier": 3,
+      "hsk": 3,
+      "recipe": ["国家", "经过"],
+      "structure": "历 (trải qua năm tháng) + 史 (bàn tay ghi chép sự việc) → dòng chảy lịch sử đã qua.",
+      "radicals": ["厂", "口"],
+      "phonetic": null,
+      "example": {
+        "zh": "这座古城有上千年的历史。",
+        "vi": "Thành cổ này có lịch sử hàng nghìn năm."
+      }
+    },
+    "花": {
+      "char": "花",
+      "pinyin": "huā",
+      "hanviet": "Hoa",
+      "meaning": "Bông hoa",
+      "icon": "fluent-emoji-flat:cherry-blossom",
+      "type": "forged",
+      "tier": 3,
+      "hsk": 3,
+      "recipe": ["树", "公园"],
+      "structure": "Bộ Thảo đầu 艹 (thảo mộc) + 化 (mượn âm) → bông hoa nở trên cây cỏ; cũng có nghĩa là tiêu tiền.",
+      "radicals": ["艹", "化"],
+      "phonetic": "化 huà → 花 huā",
+      "example": {
+        "zh": "春天到了，公园里的花都开了。",
+        "vi": "Mùa xuân đến rồi, hoa trong công viên đều đã nở."
+      }
+    },
+    "还": {
+      "char": "还",
+      "pinyin": "huán",
+      "hanviet": "Hoàn",
+      "meaning": "Trả lại",
+      "icon": "fluent-emoji-flat:money-with-wings",
+      "type": "forged",
+      "tier": 3,
+      "hsk": 3,
+      "recipe": ["借", "钱"],
+      "structure": "Bộ Quai xước 辶 (quay trở về) + 不 → hoàn trả lại đồ hoặc tiền đã mượn.",
+      "radicals": ["辶", "不"],
+      "phonetic": null,
+      "example": {
+        "zh": "借来的书看完要按时还回去。",
+        "vi": "Sách mượn đọc xong cần trả lại đúng hẹn."
+      },
+      "pinyinAlt": [
+        {
+          "py": "hái",
+          "meaning": "vẫn còn, hơn nữa (还没有)"
+        }
+      ]
+    },
+    "伞": {
+      "char": "伞",
+      "pinyin": "sǎn",
+      "hanviet": "Tản",
+      "meaning": "Cái ô",
+      "icon": "fluent-emoji-flat:umbrella",
+      "type": "forged",
+      "tier": 3,
+      "hsk": 3,
+      "recipe": ["包", "路"],
+      "structure": "Chữ tượng hình tán dù xòe rộng phía trên và cán cầm thẳng đứng ở giữa → cái ô che mưa nắng.",
+      "radicals": ["人", "十"],
+      "phonetic": null,
+      "example": {
+        "zh": "天阴了，出门记得带一把伞。",
+        "vi": "Trời âm u rồi, ra ngoài nhớ mang theo một chiếc ô."
+      }
+    }
+  }
+}
+

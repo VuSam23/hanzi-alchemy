@@ -45,11 +45,9 @@ html, body {
     filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.55)) drop-shadow(0 0 1px rgba(255, 255, 255, 0.35));
 }
 
-/* Sidebar Frameless Floating Row */
+/* Sidebar Row (Frameless on PC, Mini-card on Mobile via Tailwind) */
 .sidebar-element {
-    background: transparent;
-    border: none;
-    transition: background-color 0.16s ease, transform 0.16s ease, opacity 0.18s ease;
+    transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.16s ease, opacity 0.18s ease;
 }
 
 .sidebar-element:hover {
@@ -201,10 +199,16 @@ html, body {
     100% { transform: translate(var(--tx), var(--ty)) scale(0); opacity: 0; }
 }
 @keyframes slideUpToast {
-    0% { transform: translate(-50%, 24px); opacity: 0; }
-    100% { transform: translate(-50%, 0); opacity: 1; }
+    0% { translate: 0 24px; opacity: 0; }
+    100% { translate: 0 0; opacity: 1; }
 }
 .animate-toast-up { animation: slideUpToast 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+#discoveryToast { top: auto; bottom: 0.5rem; }
+#sidebar { width: 84px; }
+@media (min-width: 640px) {
+    #discoveryToast { bottom: 1rem; }
+    #sidebar { width: 276px; }
+}
 @keyframes modalPop {
     0% { transform: scale(0.92); opacity: 0; }
     100% { transform: scale(1); opacity: 1; }
@@ -232,11 +236,18 @@ html, body {
 .workspace-tile { touch-action: none; position: absolute; cursor: grab; }
 
 /* Reduced-motion & accessible keyboard focus */
+@keyframes goalNearPulse {
+    0%, 100% { filter: drop-shadow(0 0 4px rgba(250, 204, 21, 0.55)); }
+    50% { filter: drop-shadow(0 0 11px rgba(250, 204, 21, 0.95)); }
+}
+.goal-near-glow { animation: goalNearPulse 1.5s ease-in-out infinite; color: #FDE047; }
+#freeHintBadge { position: absolute; top: -4px; right: -4px; min-width: 18px; height: 18px; min-height: 0; line-height: 1; }
+
 button:focus-visible,
 input:focus-visible { outline: 2px solid #FACC15; outline-offset: 2px; }
 
 @media (prefers-reduced-motion: reduce) {
-    .tile-new-aura .el-icon, .tile-resonance .el-icon, .tile-hint-pulse, .rift-orb { animation: none !important; }
+    .tile-new-aura .el-icon, .tile-resonance .el-icon, .tile-hint-pulse, .rift-orb, .goal-near-glow { animation: none !important; }
     .animate-tile-pop, .animate-modal-pop, .animate-toast-up, .merge-ring, .particle { animation-duration: 0.01ms !important; }
 }
 

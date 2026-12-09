@@ -1,11 +1,15 @@
-const CACHE_NAME = 'hanzi-alchemy-v1.5.1';
+const CACHE_NAME = 'hanzi-alchemy-v1.8.0';
 const PRECACHE_URLS = [
     './',
     './index.html',
-    './css/tailwind.min.css?v=1.5.1',
-    './css/styles.css?v=1.5.1',
-    './css/mobile.css?v=1.5.1',
-    './js/app.js?v=1.5.1',
+    './css/tailwind.min.css?v=1.8.0',
+    './css/styles.css?v=1.8.0',
+    './css/mobile.css?v=1.8.0',
+    './js/app.js?v=1.8.0',
+    './js/models/session-tracker.js',
+    './js/models/streak-engine.js',
+    './js/services/board-hints.js',
+    './js/views/session-summary-modal.js',
     './manifest.json'
 ];
 

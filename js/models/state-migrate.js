@@ -1,5 +1,6 @@
 import { PACK_MAP } from '../config/packs.js';
 import { getLocalDateKey } from './srs-engine.js';
+import { sanitizeStreakState } from './streak-engine.js';
 
 export const CURRENT_SCHEMA_VERSION = 5;
 
@@ -110,6 +111,8 @@ export function migrateStateToV5(stored, now = Date.now()) {
         studyMode: typeof stored?.studyMode === 'boolean' ? stored.studyMode : false,
         packs,
         vocab,
-        daily: sanitizeDailyState(stored?.daily)
+        daily: sanitizeDailyState(stored?.daily),
+        streak: sanitizeStreakState(stored?.streak),
+        freeHints: Number.isFinite(stored?.freeHints) && stored.freeHints >= 0 ? Math.floor(stored.freeHints) : 0
     };
 }

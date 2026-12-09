@@ -82,25 +82,25 @@ export class ModalView {
         }
 
         this.showToastHtml(`
-            <div class="flex items-start gap-3">
-                <button data-speak-char="${item.char}" type="button" class="flex flex-col items-center justify-center shrink-0 hover:scale-105 transition active:scale-95 bg-white/5 border border-amber-400/25 rounded-2xl px-2.5 py-2" title="Bấm để nghe phát âm tiếng Trung">
-                    ${renderIconHtml(item.icon, 38, 'el-icon')}
-                    <span class="text-[10px] font-bold text-emerald-300 mt-1">🔊 Nghe</span>
+            <div class="flex items-start gap-2.5 sm:gap-3 min-w-0">
+                <button data-speak-char="${item.char}" type="button" class="w-11 h-11 sm:w-16 sm:h-16 flex flex-col items-center justify-center shrink-0 hover:scale-105 transition active:scale-95 bg-white/5 border border-amber-400/25 rounded-2xl p-1 sm:px-2 sm:py-1.5" title="Bấm để nghe phát âm tiếng Trung">
+                    ${renderIconHtml(item.icon, 30, 'el-icon w-7 h-7 sm:w-9 sm:h-9')}
+                    <span class="text-[9px] sm:text-[10px] font-bold text-emerald-300 leading-none mt-0.5">🔊</span>
                 </button>
-                <div class="min-w-0 flex-1">
+                <div class="min-w-0 flex-1 break-words">
                     <div class="flex items-center gap-1.5 flex-wrap">
                         <span class="text-[11px] font-bold text-purple-200/90 bg-white/10 px-2 py-0.5 rounded-md">${itemA.meaning} + ${itemB.meaning}</span>
                         ${badges.join('')}
                     </div>
-                    <div class="flex items-baseline gap-2 flex-wrap mt-1">
+                    <div class="flex items-baseline gap-1.5 sm:gap-2 flex-wrap mt-1">
                         <span class="font-hanzi text-2xl sm:text-3xl font-black text-amber-200 leading-none">${item.char}</span>
                         <span class="text-sm font-extrabold text-emerald-300">${item.pinyin}</span>
                         <span class="text-[11px] font-bold text-amber-300/90 bg-amber-500/15 border border-amber-400/25 px-1.5 py-0.5 rounded">Hán-Việt: ${item.hanviet}</span>
                     </div>
-                    <div class="text-xs sm:text-sm font-extrabold text-amber-50 mt-0.5">${item.meaning}</div>
-                    <p class="text-[11px] text-purple-100/85 mt-1 pt-1 border-t border-white/10 leading-snug">🧩 ${item.structure}</p>
+                    <div class="text-xs sm:text-sm font-extrabold text-amber-50 mt-0.5 break-words">${item.meaning}</div>
+                    <p class="text-[11px] text-purple-100/85 mt-1 pt-1 border-t border-white/10 leading-snug break-words">🧩 ${item.structure}</p>
                 </div>
-                <button data-close-toast type="button" class="self-start text-purple-300/60 hover:text-white text-xs p-1">✕</button>
+                <button data-close-toast type="button" class="self-start shrink-0 text-purple-300/60 hover:text-white text-xs p-1">✕</button>
             </div>
         `, 9000);
 
@@ -115,7 +115,7 @@ export class ModalView {
                 <div class="min-w-0 flex-1">
                     <div class="flex items-center gap-1.5">
                         <span class="px-2 py-0.5 rounded-md bg-purple-500 text-white text-[10px] font-extrabold">🔮 PHONG ẤN VẾT NỨT</span>
-                        <span class="px-1.5 py-0.5 rounded-md bg-emerald-400 text-[#0A201A] text-[10px] font-extrabold">+150 XP</span>
+                        <span class="px-1.5 py-0.5 rounded-md bg-amber-400 text-[#1E0B24] text-[10px] font-extrabold">+1 💡 Gợi ý Vàng</span>
                     </div>
                     <div class="text-xs sm:text-sm font-extrabold text-amber-50 mt-1">
                         <span class="font-hanzi text-base text-amber-300">${item.char}</span> (${item.pinyin}) — ${item.meaning}

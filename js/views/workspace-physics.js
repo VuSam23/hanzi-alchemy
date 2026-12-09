@@ -208,7 +208,7 @@ export function syncDeleteZone(sidebar, deleteOverlay, active) {
 }
 
 export function isSidebarInteractive(sidebar) {
-    return window.innerWidth >= 640 || sidebar.classList.contains('mobile-drawer-open');
+    return Boolean(sidebar);
 }
 
 export function captureTileSnapshot(tiles) {

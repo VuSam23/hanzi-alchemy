@@ -32,16 +32,22 @@ export function recordAnswer(vocab, char, isCorrect, now = Date.now()) {
 /**
  * Returns characters in pool currently due for review, prioritizing missed/low-streak items.
  */
-export function getDueChars(vocab, pool, now = Date.now()) {
+export function getDueChars(vocab, pool, now = Date.now(), db = null) {
+    const rank = (e) => !e ? 2 : (e.wrong > 0 && e.streak === 0 ? 0 : 1);
     return (pool || [])
         .filter(char => {
             const entry = vocab[char];
-            if (!entry || entry.known) return false;
-            return (entry.wrong > 0 && entry.dueAt <= now) || (entry.seen > 0 && entry.dueAt <= now);
+            if (entry?.known) return false;
+            if (entry) return entry.correct === 0 || entry.dueAt <= now;
+            return db?.[char]?.type === 'forged';
         })
         .sort((a, b) => {
             const ea = vocab[a];
             const eb = vocab[b];
+            const ra = rank(ea);
+            const rb = rank(eb);
+            if (ra !== rb) return ra - rb;
+            if (!ea || !eb) return 0;
             if (ea.streak !== eb.streak) return ea.streak - eb.streak;
             return ea.dueAt - eb.dueAt;
         });
@@ -74,8 +80,8 @@ export function getLocalDateKey(d = new Date()) {
     return `${y}-${m}-${day}`;
 }
 
-export function getDueCount(vocab, pool, now = Date.now()) {
-    return getDueChars(vocab, pool, now).length;
+export function getDueCount(vocab, pool, now = Date.now(), db = null) {
+    return getDueChars(vocab, pool, now, db).length;
 }
 
 export function recordDailyStep(daily, nowDate = new Date()) {

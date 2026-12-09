@@ -1,6 +1,7 @@
 import { DEFAULT_PACK_ID, PACK_MAP } from '../config/packs.js';
 import { readStoredState, writeStoredState } from '../services/storage-service.js';
-import { getDueChars, getDueCount, isSrsMastered, markKnown, recordAnswer, recordDailyStep } from './srs-engine.js';
+import { ensureVocabEntry, getDueChars, getDueCount, isSrsMastered, markKnown, recordAnswer, recordDailyStep } from './srs-engine.js';
+import { checkStreakFreezeOnLoad, recordStreakActivity, sanitizeStreakState } from './streak-engine.js';
 import {
     CURRENT_SCHEMA_VERSION,
     createEmptyPackProgress,
@@ -20,6 +21,9 @@ class StateModel {
         this.packs = {};
         this.vocab = {};
         this.daily = sanitizeDailyState();
+        this.streak = sanitizeStreakState();
+        this.freeHints = 0;
+        this.pendingFreezeNotice = null;
         this.activePack = null;
     }
 
@@ -34,7 +38,11 @@ class StateModel {
         this.packs = migrated.packs;
         this.vocab = migrated.vocab;
         this.daily = migrated.daily;
-        if ((stored.schemaVersion || 0) < CURRENT_SCHEMA_VERSION) this.save();
+        this.streak = migrated.streak;
+        this.freeHints = migrated.freeHints;
+        const freezeRes = checkStreakFreezeOnLoad(this.streak);
+        if (freezeRes.freezeUsed) this.pendingFreezeNotice = freezeRes.current;
+        if (freezeRes.freezeUsed || freezeRes.reset || (stored.schemaVersion || 0) < CURRENT_SCHEMA_VERSION) this.save();
     }
 
     save() {
@@ -45,7 +53,9 @@ class StateModel {
             studyMode: this.studyMode,
             packs: this.packs,
             vocab: this.vocab,
-            daily: this.daily
+            daily: this.daily,
+            streak: this.streak,
+            freeHints: this.freeHints
         });
     }
 
@@ -90,11 +100,11 @@ class StateModel {
     }
 
     getDueChars(pool = this.current.discovered) {
-        return getDueChars(this.vocab, pool);
+        return getDueChars(this.vocab, pool, Date.now(), this.activePack?.db);
     }
 
     getDueCount(pool = this.current.discovered) {
-        return getDueCount(this.vocab, pool);
+        return getDueCount(this.vocab, pool, Date.now(), this.activePack?.db);
     }
 
     getRemainingRecipeCount(char) {
@@ -126,7 +136,9 @@ class StateModel {
             cur.lastDiscovered = resultChar;
             cur.newUnlockCount += 1;
             cur.xp += 20;
+            ensureVocabEntry(this.vocab, resultChar).seen += 1;
             recordDailyStep(this.daily);
+            recordStreakActivity(this.streak);
             this.save();
         }
         return { isNew };
@@ -136,12 +148,20 @@ class StateModel {
         if (!this.activePack || !this.current.discovered.includes(char)) return;
         recordAnswer(this.vocab, char, isCorrect);
         recordDailyStep(this.daily);
+        if (isCorrect) recordStreakActivity(this.streak);
         this.save();
     }
 
-    addRiftBonus(xpAmount = 150) {
-        this.current.xp += xpAmount;
+    addFreeHint(amount = 1) {
+        this.freeHints += Math.max(0, Math.floor(amount));
         this.save();
+    }
+
+    consumeFreeHint() {
+        if (this.freeHints <= 0) return false;
+        this.freeHints -= 1;
+        this.save();
+        return true;
     }
 
     resetActivePack() {
@@ -158,7 +178,9 @@ class StateModel {
             studyMode: this.studyMode,
             packs: this.packs,
             vocab: this.vocab,
-            daily: this.daily
+            daily: this.daily,
+            streak: this.streak,
+            freeHints: this.freeHints
         };
     }
 
@@ -173,6 +195,8 @@ class StateModel {
         const importedVocab = sanitizeVocab(migrated.vocab);
         Object.keys(importedVocab).forEach(ch => { this.vocab[ch] = importedVocab[ch]; });
         if (parsedResult.isMultiPack && parsedResult.data.daily) this.daily = sanitizeDailyState(parsedResult.data.daily);
+        this.streak = migrated.streak;
+        this.freeHints = migrated.freeHints;
         if (migrated.activePackId && PACK_MAP[migrated.activePackId]) this.activePackId = migrated.activePackId;
         if (this.activePack) this.packs[this.activePackId] = sanitizePackProgress(this.packs[this.activePackId], this.activePack);
         this.save();

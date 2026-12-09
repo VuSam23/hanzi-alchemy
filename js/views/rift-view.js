@@ -35,7 +35,7 @@ export class RiftView {
             ...distractors
         ].sort(() => Math.random() - 0.5);
 
-        this.activeRift = { targetChar, targetItem, options };
+        this.activeRift = { targetChar, targetItem, options, failRecorded: false };
         this.render();
         return true;
     }
@@ -73,7 +73,7 @@ export class RiftView {
                  style="left:${Math.round(cx - orbSize / 2)}px; top:${Math.round(cy - orbSize / 2)}px;">
                 <span class="text-[9px] font-extrabold uppercase tracking-wider text-amber-300/90">Vết Nứt Ký Ức</span>
                 <span class="font-hanzi ${charSizeClass} font-black text-amber-50 leading-none my-1 drop-shadow whitespace-nowrap">${this.activeRift.targetChar}</span>
-                <span class="text-[10px] font-bold text-emerald-300">+150 XP</span>
+                <span class="text-[10px] font-bold text-amber-300">+1 💡</span>
             </div>
             <div id="riftHintBar" class="absolute left-1/2 -translate-x-1/2 bottom-3 max-w-[calc(100%-24px)] px-3 py-1.5 rounded-2xl bg-purple-950/90 border border-amber-400/45 text-[11px] font-bold text-amber-100 text-center leading-snug pointer-events-none shadow-lg">
                 🔮 Kéo đúng bong bóng nghĩa thả vào quả cầu để phong ấn!
@@ -100,7 +100,7 @@ export class RiftView {
 
         const orbEl = document.getElementById('riftOrb');
         const sideGap = 14;
-        const useVerticalStack = wsRect.width < 260 || (bubbles[1].w + bubbles[2].w + sideGap + margin * 2 > wsRect.width);
+        const useVerticalStack = wsRect.width < 280 || (bubbles[1].w + bubbles[2].w + sideGap + margin * 2 > wsRect.width);
 
         const orbLeft = clampX(cx - orbSize / 2, orbSize);
         let orbTop = clampSafeY(cy - orbSize / 2, orbSize);
@@ -216,7 +216,9 @@ export class RiftView {
                     this.render();
                     this.callbacks.onSealed(sealedItem, cx, cy);
                 } else if (dist < 85) {
-                    this.callbacks.onFail();
+                    const failChar = this.activeRift.failRecorded ? null : this.activeRift.targetChar;
+                    this.activeRift.failRecorded = true;
+                    this.callbacks.onFail(failChar);
                     orbEl.classList.add('animate-tile-shake');
                     bubble.classList.add('animate-tile-shake');
                     setTimeout(() => {

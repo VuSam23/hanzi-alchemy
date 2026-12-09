@@ -32,6 +32,30 @@ export const PACK_REGISTRY = [
         fullTitle: 'Con Người & Gia Đình',
         icon: '🏡',
         file: './data/pack_human.json'
+    },
+    {
+        id: 'work_hsk3',
+        label: 'Công Việc',
+        fullTitle: 'Công Việc & Giao Tiếp (HSK 3)',
+        icon: '💼',
+        iconId: 'fluent-emoji-flat:briefcase',
+        file: './data/pack_work_hsk3.json'
+    },
+    {
+        id: 'life_hsk3',
+        label: 'Đời Sống',
+        fullTitle: 'Đời Sống & Sức Khỏe (HSK 3)',
+        icon: '💚',
+        iconId: 'fluent-emoji-flat:green-heart',
+        file: './data/pack_life_hsk3.json'
+    },
+    {
+        id: 'city_hsk3',
+        label: 'Thành Phố',
+        fullTitle: 'Di Chuyển & Thành Phố (HSK 3)',
+        icon: '🏙️',
+        iconId: 'fluent-emoji-flat:cityscape',
+        file: './data/pack_city_hsk3.json'
     }
 ];
 

@@ -1,0 +1,680 @@
+{
+  "packId": "work_hsk3",
+  "title": "Công Việc & Giao Tiếp (HSK 3)",
+  "icon": "fluent-emoji-flat:briefcase",
+  "description": "5 động từ và danh từ gốc ghép thành 30 từ vựng HSK 3 thực chiến về công việc, học tập và giao tiếp.",
+  "baseElements": [
+    "说",
+    "看",
+    "写",
+    "书",
+    "做"
+  ],
+  "tierLabels": {
+    "1": "Tầng 1 (Giao tiếp & Học tập)",
+    "2": "Tầng 2 (Công việc & Thái độ)",
+    "3": "Tầng 3 (Quản lý & Kết quả)",
+    "4": "Tầng 4 (Giải quyết vấn đề)"
+  },
+  "elements": {
+    "说": {
+      "char": "说",
+      "pinyin": "shuō",
+      "hanviet": "Thuyết",
+      "meaning": "Nói",
+      "icon": "fluent-emoji-flat:speaking-head",
+      "type": "base",
+      "tier": 0,
+      "hsk": 1,
+      "structure": "Bộ Ngôn 讠 (lời nói) + 兑 → dùng lời nói để diễn đạt ý nghĩ.",
+      "radicals": ["讠", "兑"],
+      "phonetic": null,
+      "example": {
+        "zh": "有什么想法，你可以直接说。",
+        "vi": "Có suy nghĩ gì, bạn cứ nói thẳng."
+      }
+    },
+    "看": {
+      "char": "看",
+      "pinyin": "kàn",
+      "hanviet": "Khán",
+      "meaning": "Nhìn / Xem",
+      "icon": "fluent-emoji-flat:eyes",
+      "type": "base",
+      "tier": 0,
+      "hsk": 1,
+      "structure": "Trên là 手 (bàn tay che trán), dưới là 目 (mắt) → đưa tay che mắt nhìn xa.",
+      "radicals": ["手", "目"],
+      "phonetic": null,
+      "example": {
+        "zh": "请先看清楚合同再签字。",
+        "vi": "Hãy xem rõ hợp đồng trước rồi mới ký."
+      },
+      "pinyinAlt": [
+        {
+          "py": "kān",
+          "meaning": "trông coi, canh giữ (看门)"
+        }
+      ]
+    },
+    "写": {
+      "char": "写",
+      "pinyin": "xiě",
+      "hanviet": "Tả",
+      "meaning": "Viết",
+      "icon": "fluent-emoji-flat:writing-hand",
+      "type": "base",
+      "tier": 0,
+      "hsk": 1,
+      "structure": "Giản thể gồm bộ Mịch 冖 (mái che) + 与 → cầm bút ghi chép lại.",
+      "radicals": ["冖", "与"],
+      "phonetic": null,
+      "example": {
+        "zh": "我把会议时间写在本子上了。",
+        "vi": "Tôi đã viết giờ họp vào sổ rồi."
+      }
+    },
+    "书": {
+      "char": "书",
+      "pinyin": "shū",
+      "hanviet": "Thư",
+      "meaning": "Sách / Hồ sơ",
+      "icon": "fluent-emoji-flat:open-book",
+      "type": "base",
+      "tier": 0,
+      "hsk": 1,
+      "structure": "Phồn thể 書 vẽ bàn tay cầm bút trên chữ 曰; giản thể rút gọn thành 书 → sách vở, tài liệu.",
+      "radicals": ["乙"],
+      "phonetic": null,
+      "example": {
+        "zh": "这本书介绍了很多工作方法。",
+        "vi": "Cuốn sách này giới thiệu rất nhiều phương pháp làm việc."
+      }
+    },
+    "做": {
+      "char": "做",
+      "pinyin": "zuò",
+      "hanviet": "Tác",
+      "meaning": "Làm",
+      "icon": "fluent-emoji-flat:hammer-and-wrench",
+      "type": "base",
+      "tier": 0,
+      "hsk": 1,
+      "structure": "Bộ Nhân đứng 亻 (con người) + 故 → người thực hiện công việc, tạo ra sản phẩm.",
+      "radicals": ["亻", "故"],
+      "phonetic": null,
+      "example": {
+        "zh": "这件事必须今天做完。",
+        "vi": "Việc này bắt buộc phải làm xong hôm nay."
+      }
+    },
+    "会议": {
+      "char": "会议",
+      "pinyin": "huìyì",
+      "hanviet": "Hội nghị",
+      "meaning": "Cuộc họp",
+      "icon": "fluent-emoji-flat:office-building",
+      "type": "forged",
+      "tier": 1,
+      "hsk": 3,
+      "recipe": ["说", "说"],
+      "structure": "会 (tụ họp) + 议 (bộ Ngôn 讠 + 义 mượn âm, bàn bạc) → tụ họp cùng bàn bạc, cuộc họp.",
+      "radicals": ["人", "讠"],
+      "phonetic": "义 yì → 议 yì",
+      "example": {
+        "zh": "下午三点我们有一个重要会议。",
+        "vi": "3 giờ chiều chúng ta có một cuộc họp quan trọng."
+      }
+    },
+    "故事": {
+      "char": "故事",
+      "pinyin": "gùshi",
+      "hanviet": "Cố sự",
+      "meaning": "Câu chuyện",
+      "icon": "fluent-emoji-flat:books",
+      "type": "forged",
+      "tier": 1,
+      "hsk": 3,
+      "recipe": ["说", "书"],
+      "structure": "故 (古 mượn âm + bộ Phộc 攵, chuyện cũ) + 事 (sự việc) → câu chuyện được kể lại.",
+      "radicals": ["攵", "亅"],
+      "phonetic": "古 gǔ → 故 gù",
+      "example": {
+        "zh": "他讲的这个故事非常有意思。",
+        "vi": "Câu chuyện anh ấy kể vô cùng thú vị."
+      }
+    },
+    "新闻": {
+      "char": "新闻",
+      "pinyin": "xīnwén",
+      "hanviet": "Tân văn",
+      "meaning": "Tin tức",
+      "icon": "fluent-emoji-flat:newspaper",
+      "type": "forged",
+      "tier": 1,
+      "hsk": 3,
+      "recipe": ["说", "看"],
+      "structure": "新 (mới) + 闻 (cửa 门 bọc tai 耳 — nghe thấy) → điều mới nghe biết, tin tức.",
+      "radicals": ["斤", "门", "耳"],
+      "phonetic": null,
+      "example": {
+        "zh": "我每天早上都会看新闻。",
+        "vi": "Mỗi sáng tôi đều xem tin tức."
+      }
+    },
+    "要求": {
+      "char": "要求",
+      "pinyin": "yāoqiú",
+      "hanviet": "Yêu cầu",
+      "meaning": "Yêu cầu",
+      "icon": "fluent-emoji-flat:clipboard",
+      "type": "forged",
+      "tier": 1,
+      "hsk": 3,
+      "recipe": ["说", "做"],
+      "structure": "要 (đòi hỏi, cần thiết) + 求 (tìm kiếm, đề nghị) → đưa ra tiêu chuẩn cần đáp ứng.",
+      "radicals": ["西", "女", "水"],
+      "phonetic": null,
+      "example": {
+        "zh": "公司对产品质量要求很高。",
+        "vi": "Công ty yêu cầu rất cao về chất lượng sản phẩm."
+      },
+      "pinyinAlt": [
+        {
+          "py": "yào",
+          "meaning": "muốn, cần, sắp (我要去)"
+        }
+      ]
+    },
+    "回答": {
+      "char": "回答",
+      "pinyin": "huídá",
+      "hanviet": "Hồi đáp",
+      "meaning": "Trả lời",
+      "icon": "fluent-emoji-flat:speech-balloon",
+      "type": "forged",
+      "tier": 1,
+      "hsk": 3,
+      "recipe": ["说", "写"],
+      "structure": "回 (quay lại, đáp lại) + 答 (bộ Trúc ⺮ + 合, đối đáp) → trả lời câu hỏi.",
+      "radicals": ["囗", "⺮"],
+      "phonetic": null,
+      "example": {
+        "zh": "请用中文回答这个问题。",
+        "vi": "Xin hãy trả lời câu hỏi này bằng tiếng Trung."
+      }
+    },
+    "检查": {
+      "char": "检查",
+      "pinyin": "jiǎnchá",
+      "hanviet": "Kiểm tra",
+      "meaning": "Kiểm tra",
+      "icon": "fluent-emoji-flat:magnifying-glass-tilted-left",
+      "type": "forged",
+      "tier": 1,
+      "hsk": 3,
+      "recipe": ["看", "看"],
+      "structure": "检 (bộ Mộc 木 + 佥, rà soát) + 查 (bộ Mộc 木 + 旦, tra xét) → kiểm tra kỹ lưỡng.",
+      "radicals": ["木", "木"],
+      "phonetic": null,
+      "example": {
+        "zh": "交作业前一定要仔细检查。",
+        "vi": "Trước khi nộp bài nhất định phải kiểm tra kỹ."
+      }
+    },
+    "复习": {
+      "char": "复习",
+      "pinyin": "fùxí",
+      "hanviet": "Phục tập",
+      "meaning": "Ôn tập",
+      "icon": "fluent-emoji-flat:repeat-button",
+      "type": "forged",
+      "tier": 1,
+      "hsk": 3,
+      "recipe": ["看", "书"],
+      "structure": "复 (lặp lại lần nữa) + 习 (luyện tập nhiều lần) → xem lại kiến thức đã học để nhớ lâu.",
+      "radicals": ["夂", "乙"],
+      "phonetic": null,
+      "example": {
+        "zh": "下周考试，我必须认真复习。",
+        "vi": "Tuần sau thi, tôi bắt buộc phải ôn tập nghiêm túc."
+      }
+    },
+    "注意": {
+      "char": "注意",
+      "pinyin": "zhùyì",
+      "hanviet": "Chú ý",
+      "meaning": "Chú ý",
+      "icon": "fluent-emoji-flat:warning",
+      "type": "forged",
+      "tier": 1,
+      "hsk": 3,
+      "recipe": ["看", "做"],
+      "structure": "注 (bộ Thủy 氵 + 主 mượn âm, dồn vào) + 意 (音 + 心, tâm ý) → tập trung tâm trí vào một việc.",
+      "radicals": ["氵", "心"],
+      "phonetic": "主 zhǔ → 注 zhù",
+      "example": {
+        "zh": "操作机器时请注意安全。",
+        "vi": "Khi vận hành máy móc xin chú ý an toàn."
+      }
+    },
+    "记得": {
+      "char": "记得",
+      "pinyin": "jìde",
+      "hanviet": "Ký đắc",
+      "meaning": "Ghi nhớ",
+      "icon": "fluent-emoji-flat:brain",
+      "type": "forged",
+      "tier": 1,
+      "hsk": 3,
+      "recipe": ["看", "写"],
+      "structure": "记 (bộ Ngôn 讠 + 己 mượn âm, ghi nhớ) + 得 (đạt được) → vẫn còn nhớ trong đầu.",
+      "radicals": ["讠", "彳"],
+      "phonetic": "己 jǐ → 记 jì",
+      "example": {
+        "zh": "我一直记得你说的那句话。",
+        "vi": "Tôi vẫn luôn nhớ câu nói đó của bạn."
+      },
+      "pinyinAlt": [
+        {
+          "py": "dé",
+          "meaning": "đạt được (得到)"
+        },
+        {
+          "py": "děi",
+          "meaning": "phải, cần phải (我得走了)"
+        }
+      ]
+    },
+    "词典": {
+      "char": "词典",
+      "pinyin": "cídiǎn",
+      "hanviet": "Từ điển",
+      "meaning": "Từ điển",
+      "icon": "fluent-emoji-flat:closed-book",
+      "type": "forged",
+      "tier": 1,
+      "hsk": 3,
+      "recipe": ["写", "书"],
+      "structure": "词 (bộ Ngôn 讠 + 司, từ ngữ) + 典 (sách chuẩn mực) → sách tra cứu nghĩa và cách dùng từ.",
+      "radicals": ["讠", "八"],
+      "phonetic": null,
+      "example": {
+        "zh": "遇到生词可以查电子词典。",
+        "vi": "Gặp từ mới có thể tra từ điển điện tử."
+      }
+    },
+    "作业": {
+      "char": "作业",
+      "pinyin": "zuòyè",
+      "hanviet": "Tác nghiệp",
+      "meaning": "Bài tập",
+      "icon": "fluent-emoji-flat:memo",
+      "type": "forged",
+      "tier": 1,
+      "hsk": 3,
+      "recipe": ["写", "做"],
+      "structure": "作 (bộ Nhân đứng 亻 + 乍, làm) + 业 (nghề nghiệp, bài học) → bài tập hoặc nhiệm vụ cần làm.",
+      "radicals": ["亻", "一"],
+      "phonetic": null,
+      "example": {
+        "zh": "他已经把今天的作业写完了。",
+        "vi": "Cậu ấy đã viết xong bài tập hôm nay rồi."
+      }
+    },
+    "练习": {
+      "char": "练习",
+      "pinyin": "liànxí",
+      "hanviet": "Luyện tập",
+      "meaning": "Luyện tập",
+      "icon": "fluent-emoji-flat:pencil",
+      "type": "forged",
+      "tier": 1,
+      "hsk": 3,
+      "recipe": ["写", "写"],
+      "structure": "练 (bộ Mịch 纟 + 东, rèn giũa thuần thục) + 习 (tập đi tập lại) → thực hành nhiều lần cho quen.",
+      "radicals": ["纟", "乙"],
+      "phonetic": null,
+      "example": {
+        "zh": "学中文需要每天练习口语。",
+        "vi": "Học tiếng Trung cần luyện tập khẩu ngữ mỗi ngày."
+      }
+    },
+    "努力": {
+      "char": "努力",
+      "pinyin": "nǔlì",
+      "hanviet": "Nỗ lực",
+      "meaning": "Nỗ lực",
+      "icon": "fluent-emoji-flat:flexed-biceps",
+      "type": "forged",
+      "tier": 1,
+      "hsk": 3,
+      "recipe": ["做", "做"],
+      "structure": "努 (奴 mượn âm + bộ Lực 力 ở dưới) + 力 (sức lực) → dồn hết sức lực cố gắng.",
+      "radicals": ["力", "力"],
+      "phonetic": "奴 nú → 努 nǔ",
+      "example": {
+        "zh": "只要努力，你一定能成功。",
+        "vi": "Chỉ cần nỗ lực, bạn nhất định sẽ thành công."
+      }
+    },
+    "同意": {
+      "char": "同意",
+      "pinyin": "tóngyì",
+      "hanviet": "Đồng ý",
+      "meaning": "Đồng ý",
+      "icon": "fluent-emoji-flat:ok-hand",
+      "type": "forged",
+      "tier": 2,
+      "hsk": 3,
+      "recipe": ["会议", "说"],
+      "structure": "同 (cùng nhau, giống nhau) + 意 (ý kiến, tâm ý) → có chung ý kiến, tán thành.",
+      "radicals": ["口", "心"],
+      "phonetic": null,
+      "example": {
+        "zh": "大家都同意这个新的计划。",
+        "vi": "Mọi người đều đồng ý với kế hoạch mới này."
+      }
+    },
+    "决定": {
+      "char": "决定",
+      "pinyin": "juédìng",
+      "hanviet": "Quyết định",
+      "meaning": "Quyết định",
+      "icon": "fluent-emoji-flat:balance-scale",
+      "type": "forged",
+      "tier": 2,
+      "hsk": 3,
+      "recipe": ["会议", "做"],
+      "structure": "决 (bộ Băng 冫 + 夬, dứt khoát) + 定 (bộ Miên 宀, ổn định) → chốt dứt khoát một phương án.",
+      "radicals": ["冫", "宀"],
+      "phonetic": null,
+      "example": {
+        "zh": "我们决定明天去工厂参观。",
+        "vi": "Chúng tôi quyết định ngày mai đi tham quan nhà máy."
+      }
+    },
+    "同事": {
+      "char": "同事",
+      "pinyin": "tóngshì",
+      "hanviet": "Đồng sự",
+      "meaning": "Đồng nghiệp",
+      "icon": "fluent-emoji-flat:office-worker",
+      "type": "forged",
+      "tier": 2,
+      "hsk": 3,
+      "recipe": ["会议", "努力"],
+      "structure": "同 (cùng) + 事 (công việc) → người cùng làm việc trong một cơ quan, công ty.",
+      "radicals": ["口", "亅"],
+      "phonetic": null,
+      "example": {
+        "zh": "我的同事们都非常热情。",
+        "vi": "Các đồng nghiệp của tôi đều rất nhiệt tình."
+      }
+    },
+    "发现": {
+      "char": "发现",
+      "pinyin": "fāxiàn",
+      "hanviet": "Phát hiện",
+      "meaning": "Phát hiện",
+      "icon": "fluent-emoji-flat:light-bulb",
+      "type": "forged",
+      "tier": 2,
+      "hsk": 3,
+      "recipe": ["检查", "看"],
+      "structure": "发 (mở ra, bộc lộ) + 现 (bộ Ngọc 王 + 见 nhìn thấy, hiện ra) → tìm thấy điều chưa ai biết.",
+      "radicals": ["又", "王", "见"],
+      "phonetic": null,
+      "example": {
+        "zh": "检查时我发现了一个小错误。",
+        "vi": "Lúc kiểm tra tôi đã phát hiện ra một lỗi nhỏ."
+      },
+      "pinyinAlt": [
+        {
+          "py": "fà",
+          "meaning": "tóc (头发)"
+        }
+      ]
+    },
+    "认真": {
+      "char": "认真",
+      "pinyin": "rènzhēn",
+      "hanviet": "Nhận chân",
+      "meaning": "Nghiêm túc",
+      "icon": "fluent-emoji-flat:bullseye",
+      "type": "forged",
+      "tier": 2,
+      "hsk": 3,
+      "recipe": ["检查", "注意"],
+      "structure": "认 (bộ Ngôn 讠 + 人 mượn âm, nhìn nhận) + 真 (chân thật) → làm việc cẩn thận, coi trọng sự thật.",
+      "radicals": ["讠", "目"],
+      "phonetic": "人 rén → 认 rèn",
+      "example": {
+        "zh": "她工作一直都很认真。",
+        "vi": "Cô ấy làm việc lúc nào cũng rất nghiêm túc."
+      }
+    },
+    "清楚": {
+      "char": "清楚",
+      "pinyin": "qīngchu",
+      "hanviet": "Thanh sở",
+      "meaning": "Rõ ràng",
+      "icon": "fluent-emoji-flat:sparkles",
+      "type": "forged",
+      "tier": 2,
+      "hsk": 3,
+      "recipe": ["复习", "词典"],
+      "structure": "清 (bộ Thủy 氵 + 青 mượn âm, trong sạch) + 楚 (rành mạch) → sáng tỏ, dễ hiểu, không mơ hồ.",
+      "radicals": ["氵", "木"],
+      "phonetic": "青 qīng → 清 qīng",
+      "example": {
+        "zh": "你刚才说的话我听得很清楚。",
+        "vi": "Lời bạn vừa nói tôi nghe rất rõ ràng."
+      }
+    },
+    "完成": {
+      "char": "完成",
+      "pinyin": "wánchéng",
+      "hanviet": "Hoàn thành",
+      "meaning": "Hoàn thành",
+      "icon": "fluent-emoji-flat:check-mark-button",
+      "type": "forged",
+      "tier": 2,
+      "hsk": 3,
+      "recipe": ["练习", "作业"],
+      "structure": "完 (bộ Miên 宀 + 元, trọn vẹn) + 成 (thành công, xong xuôi) → làm xong trọn vẹn nhiệm vụ.",
+      "radicals": ["宀", "戈"],
+      "phonetic": null,
+      "example": {
+        "zh": "虽然很难，但我终于完成了。",
+        "vi": "Tuy rất khó nhưng tôi cuối cùng cũng hoàn thành rồi."
+      }
+    },
+    "提高": {
+      "char": "提高",
+      "pinyin": "tígāo",
+      "hanviet": "Đề cao",
+      "meaning": "Nâng cao",
+      "icon": "fluent-emoji-flat:chart-increasing",
+      "type": "forged",
+      "tier": 2,
+      "hsk": 3,
+      "recipe": ["练习", "努力"],
+      "structure": "提 (bộ Tài gẩy 扌 + 是, nhấc lên) + 高 (cao) → đẩy trình độ hoặc mức chất lượng lên cao hơn.",
+      "radicals": ["扌", "高"],
+      "phonetic": null,
+      "example": {
+        "zh": "多练习能很快提高汉语水平。",
+        "vi": "Luyện nhiều có thể nhanh chóng nâng cao trình độ tiếng Hán."
+      }
+    },
+    "成绩": {
+      "char": "成绩",
+      "pinyin": "chéngjì",
+      "hanviet": "Thành tích",
+      "meaning": "Thành tích",
+      "icon": "fluent-emoji-flat:trophy",
+      "type": "forged",
+      "tier": 2,
+      "hsk": 3,
+      "recipe": ["努力", "作业"],
+      "structure": "成 (đạt được) + 绩 (bộ Mịch 纟 + 责, công lao dệt nên) → kết quả học tập hoặc làm việc.",
+      "radicals": ["戈", "纟"],
+      "phonetic": null,
+      "example": {
+        "zh": "这次考试他的成绩非常不错。",
+        "vi": "Kỳ thi lần này thành tích của cậu ấy rất khá."
+      }
+    },
+    "重要": {
+      "char": "重要",
+      "pinyin": "zhòngyào",
+      "hanviet": "Trọng yếu",
+      "meaning": "Quan trọng",
+      "icon": "fluent-emoji-flat:star",
+      "type": "forged",
+      "tier": 2,
+      "hsk": 3,
+      "recipe": ["注意", "要求"],
+      "structure": "重 (nặng ký, đáng coi trọng) + 要 (cốt lõi, cần thiết) → có ý nghĩa lớn, không thể xem nhẹ.",
+      "radicals": ["里", "西", "女"],
+      "phonetic": null,
+      "example": {
+        "zh": "按时交货对客户非常重要。",
+        "vi": "Giao hàng đúng hẹn rất quan trọng với khách hàng."
+      },
+      "pinyinAlt": [
+        {
+          "py": "chóng",
+          "meaning": "lặp lại, chồng chất (重新)"
+        }
+      ]
+    },
+    "相信": {
+      "char": "相信",
+      "pinyin": "xiāngxìn",
+      "hanviet": "Tương tín",
+      "meaning": "Tin tưởng",
+      "icon": "fluent-emoji-flat:handshake",
+      "type": "forged",
+      "tier": 2,
+      "hsk": 3,
+      "recipe": ["回答", "说"],
+      "structure": "相 (lẫn nhau) + 信 (bộ Nhân đứng 亻 + 言 lời nói — người giữ lời) → tin cậy vào ai hoặc điều gì.",
+      "radicals": ["木", "目", "亻", "言"],
+      "phonetic": null,
+      "example": {
+        "zh": "我相信你一定能做好这件事。",
+        "vi": "Tôi tin tưởng bạn nhất định sẽ làm tốt việc này."
+      }
+    },
+    "明白": {
+      "char": "明白",
+      "pinyin": "míngbai",
+      "hanviet": "Minh bạch",
+      "meaning": "Hiểu rõ",
+      "icon": "fluent-emoji-flat:face-with-monocle",
+      "type": "forged",
+      "tier": 3,
+      "hsk": 3,
+      "recipe": ["回答", "清楚"],
+      "structure": "明 (Nhật 日 + Nguyệt 月, sáng tỏ) + 白 (trắng rõ) → thông suốt, hiểu rõ ràng.",
+      "radicals": ["日", "月", "白"],
+      "phonetic": null,
+      "example": {
+        "zh": "听了你的解释，我完全明白了。",
+        "vi": "Nghe bạn giải thích xong, tôi hoàn toàn hiểu rõ rồi."
+      }
+    },
+    "办法": {
+      "char": "办法",
+      "pinyin": "bànfǎ",
+      "hanviet": "Biện pháp",
+      "meaning": "Biện pháp",
+      "icon": "fluent-emoji-flat:toolbox",
+      "type": "forged",
+      "tier": 3,
+      "hsk": 3,
+      "recipe": ["发现", "决定"],
+      "structure": "办 (bộ Lực 力 + hai chấm mồ hôi, xử lý) + 法 (bộ Thủy 氵 + 去, phép tắc) → cách xử lý vấn đề.",
+      "radicals": ["力", "氵"],
+      "phonetic": null,
+      "example": {
+        "zh": "别着急，我们一起想办法。",
+        "vi": "Đừng vội, chúng ta cùng nhau nghĩ cách."
+      }
+    },
+    "经理": {
+      "char": "经理",
+      "pinyin": "jīnglǐ",
+      "hanviet": "Kinh lý",
+      "meaning": "Giám đốc",
+      "icon": "fluent-emoji-flat:person-in-tuxedo",
+      "type": "forged",
+      "tier": 3,
+      "hsk": 3,
+      "recipe": ["同事", "决定"],
+      "structure": "经 (bộ Mịch 纟, quản lý điều hành) + 理 (bộ Ngọc 王 + 里 mượn âm, sắp xếp) → người quản lý công ty.",
+      "radicals": ["纟", "王"],
+      "phonetic": "里 lǐ → 理 lǐ",
+      "example": {
+        "zh": "王经理正在办公室里开会。",
+        "vi": "Giám đốc Vương đang họp ở trong văn phòng."
+      }
+    },
+    "满意": {
+      "char": "满意",
+      "pinyin": "mǎnyì",
+      "hanviet": "Mãn ý",
+      "meaning": "Hài lòng",
+      "icon": "fluent-emoji-flat:smiling-face-with-smiling-eyes",
+      "type": "forged",
+      "tier": 3,
+      "hsk": 3,
+      "recipe": ["认真", "成绩"],
+      "structure": "满 (bộ Thủy 氵, tràn đầy) + 意 (tâm ý, mong muốn) → đạt trọn mong đợi, vừa lòng.",
+      "radicals": ["氵", "心"],
+      "phonetic": null,
+      "example": {
+        "zh": "客户对这次的服务非常满意。",
+        "vi": "Khách hàng rất hài lòng với dịch vụ lần này."
+      }
+    },
+    "放心": {
+      "char": "放心",
+      "pinyin": "fàngxīn",
+      "hanviet": "Phóng tâm",
+      "meaning": "Yên tâm",
+      "icon": "fluent-emoji-flat:relieved-face",
+      "type": "forged",
+      "tier": 3,
+      "hsk": 3,
+      "recipe": ["同意", "相信"],
+      "structure": "放 (方 mượn âm + bộ Phộc 攵, thả lỏng) + 心 (trái tim) → buông bỏ lo lắng, an tâm.",
+      "radicals": ["方", "攵", "心"],
+      "phonetic": "方 fāng → 放 fàng",
+      "example": {
+        "zh": "你放心吧，这事交给我来办。",
+        "vi": "Bạn cứ yên tâm đi, việc này giao cho tôi lo."
+      }
+    },
+    "解决": {
+      "char": "解决",
+      "pinyin": "jiějué",
+      "hanviet": "Giải quyết",
+      "meaning": "Giải quyết",
+      "icon": "fluent-emoji-flat:puzzle-piece",
+      "type": "forged",
+      "tier": 4,
+      "hsk": 3,
+      "recipe": ["办法", "完成"],
+      "structure": "解 (giác 角 + đao 刀 + ngưu 牛, gỡ tách nút thắt) + 决 (xử lý dứt điểm) → tháo gỡ xong vấn đề.",
+      "radicals": ["角", "刀", "牛", "冫"],
+      "phonetic": null,
+      "example": {
+        "zh": "这个问题终于顺利解决了。",
+        "vi": "Vấn đề này cuối cùng cũng đã được giải quyết suôn sẻ."
+      }
+    }
+  }
+}

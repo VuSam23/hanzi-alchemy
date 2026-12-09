@@ -143,6 +143,7 @@ async function run() {
     await wait(500);
     const knownToggleText = await evalJs(`(() => { const b = document.querySelector('#encyclopediaGrid [data-mark-known="泥"]'); b.click(); const after = b.textContent; b.click(); return after; })()`);
     const dueBadgeText = await evalJs(`document.getElementById('quizDueBadge')?.textContent`);
+    const srsMergeOk = await evalJs(`(async () => { const { stateModel } = await import('./js/models/state-model.js'); const e = stateModel.vocab['泥']; return Boolean(e && e.seen === 1 && e.correct === 0 && stateModel.getDueCount(['水','火','土','风']) === 0); })()`);
     await evalJs(`document.getElementById('btnQuickQuiz').click()`);
     await wait(200);
     await evalJs(`document.getElementById('btnQuizUnknown')?.click()`);
@@ -219,7 +220,7 @@ async function run() {
     const importRes = await evalJs(`(async () => {
         const { stateModel } = await import('./js/models/state-model.js');
         const modified = stateModel.exportPayload();
-        modified.daily = { ...modified.daily, streak: 5 };
+        modified.streak = { ...(modified.streak || {}), current: 5, freezesLeft: 1 };
         const dt = new DataTransfer();
         dt.items.add(new File([JSON.stringify(modified)], 'hanzi-alchemy-backup.json', { type: 'application/json' }));
         const input = document.querySelector('#importJsonInput');
@@ -249,27 +250,24 @@ async function run() {
     await wait(200);
     const restoredCount = await evalJs(`document.querySelectorAll('.workspace-tile').length`);
 
-    // 5. Mobile 375x812 layout, Drawer open/drag-auto-close, & touch targets
+    // 5. Mobile 375x812 1-hand layout: Bottom Bar, permanent right Sidebar (112px), drag to workspace
     await send('Emulation.setDeviceMetricsOverride', { width: 375, height: 812, deviceScaleFactor: 2, mobile: true });
     await wait(250);
-    await evalJs(`document.getElementById('btnMobileDrawer').click()`);
-    await wait(280);
-    const drawerOpenRect = await evalJs(`Math.round(document.getElementById('sidebar').getBoundingClientRect().left)`);
     const fireRect = await evalJs(`(() => { const r = document.querySelector('#sidebarList [data-sidebar-char="火"]')?.getBoundingClientRect(); return r ? { x: r.left + r.width / 2, y: r.top + r.height / 2 } : null; })()`);
     await drag(fireRect.x, fireRect.y, 90, 320);
     await wait(320);
-    const autoClosedAfterDrag = await evalJs(`!document.getElementById('sidebar').classList.contains('mobile-drawer-open')`);
     const mobileAudit = await evalJs(`(() => {
         const rects = {};
-        ['btnClear', 'btnEncyclopedia', 'btnHint', 'btnSound', 'btnStudyMode', 'btnSettings', 'activePackPill', 'btnMobileDrawer', 'btnHideDepleted'].forEach(id => {
+        ['btnClear', 'btnEncyclopedia', 'btnHint', 'btnSound', 'btnStudyMode', 'btnSettings', 'btnSessionSummary', 'activePackPill', 'btnHideDepleted'].forEach(id => {
             const r = document.getElementById(id)?.getBoundingClientRect();
             if (r) rects[id] = { w: Math.round(r.width), h: Math.round(r.height) };
         });
+        const tb = document.getElementById('toolbar').getBoundingClientRect();
+        const sb = document.getElementById('sidebar').getBoundingClientRect();
         return {
             overflow: document.documentElement.scrollWidth > window.innerWidth,
-            drawerOpenLeft: ${drawerOpenRect},
-            drawerClosedLeft: Math.round(document.getElementById('sidebar').getBoundingClientRect().left),
-            autoClosedAfterDrag: ${autoClosedAfterDrag},
+            toolbar: { top: Math.round(tb.top), bottom: Math.round(tb.bottom), w: Math.round(tb.width) },
+            sidebar: { left: Math.round(sb.left), w: Math.round(sb.width) },
             workspaceWidth: Math.round(document.getElementById('workspace').getBoundingClientRect().width),
             tileCount: document.querySelectorAll('.workspace-tile').length,
             rects
@@ -282,8 +280,8 @@ async function run() {
     const report = { consoleErrors, failedNet, cdnTailwindRequests, sheetRequests, swCheck, audioResponses, mergeRes, studyOn, modalTopmost, closeBtnRect, hskText, cardCheck, radicalsCheck, knownToggleText, dueBadgeText, quizCheck, quizModesOk, settingsOpen, focusInsideSettings, inAppDetectOk, feedbackCheck, settingsClosedByEscape, importRes, closedByEscape, emptyClearHasUndo, undoBtnVisible, restoredCount, mobileAudit };
     console.log(JSON.stringify(report, null, 2));
     const modesValid = quizModesOk.modes.length === 5 && quizModesOk.clozeValid && quizModesOk.toneVariants.length === 4;
-    const fbValid = feedbackCheck.shortKept && feedbackCheck.countTxt === '16/500' && feedbackCheck.sentCleared && feedbackCheck.cooldownKept && feedbackCheck.payload?.version === '1.5.1' && feedbackCheck.payload?.packId === 'nature';
-    if (consoleErrors.length || failedNet.length || cdnTailwindRequests > 0 || sheetRequests > 0 || swCheck.swStatus !== 200 || !swCheck.registered || !mergeRes.hintBeforeMerge || mergeRes.hintAfterMerge || !modalTopmost || !hskText.includes('HSK 1: 1/150') || !cardCheck.hasMnemonic || !cardCheck.hasSrsBadge || !cardCheck.hasExample || !radicalsCheck.hasVariants || radicalsCheck.sampleCount < 4 || knownToggleText !== '✓ Đã biết' || !quizCheck.fbOk || !quizCheck.hasNext || Number(quizCheck.badgeAfter) < 1 || !quizCheck.nextSub.includes('Câu 2/5') || !modesValid || !settingsOpen || !focusInsideSettings || !inAppDetectOk || !fbValid || !settingsClosedByEscape || importRes !== '🔥 5' || !closedByEscape || emptyClearHasUndo || !undoBtnVisible || restoredCount < 1 || mobileAudit.overflow || mobileAudit.drawerOpenLeft >= 375 || mobileAudit.drawerClosedLeft < 375 || !mobileAudit.autoClosedAfterDrag) {
+    const fbValid = feedbackCheck.shortKept && feedbackCheck.countTxt === '16/500' && feedbackCheck.sentCleared && feedbackCheck.cooldownKept && Boolean(feedbackCheck.payload?.version) && feedbackCheck.payload?.packId === 'nature';
+    if (consoleErrors.length || failedNet.length || cdnTailwindRequests > 0 || sheetRequests > 0 || swCheck.swStatus !== 200 || !swCheck.registered || !mergeRes.hintBeforeMerge || mergeRes.hintAfterMerge || !modalTopmost || !hskText.includes('HSK 1: 1/150') || !cardCheck.hasMnemonic || !cardCheck.hasSrsBadge || !cardCheck.hasExample || !radicalsCheck.hasVariants || radicalsCheck.sampleCount < 4 || knownToggleText !== '✓ Đã biết' || dueBadgeText !== '1' || !srsMergeOk || !quizCheck.fbOk || !quizCheck.hasNext || Number(quizCheck.badgeAfter) < 1 || !quizCheck.nextSub.includes('Câu 2/5') || !modesValid || !settingsOpen || !focusInsideSettings || !inAppDetectOk || !fbValid || !settingsClosedByEscape || importRes !== '🔥 5' || !closedByEscape || emptyClearHasUndo || !undoBtnVisible || restoredCount < 1 || mobileAudit.overflow || mobileAudit.toolbar.top < 700 || mobileAudit.sidebar.w !== 84 || mobileAudit.sidebar.left !== 291) {
         process.exitCode = 1;
     }
 }

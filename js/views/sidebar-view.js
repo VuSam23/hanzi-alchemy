@@ -13,7 +13,7 @@ export class SidebarView {
         this.callbacks = callbacks;
     }
 
-    render({ pack, unlocked, lastDiscovered, hideDepleted, hintPair, getRemainingCount }) {
+    render({ pack, unlocked, lastDiscovered, hideDepleted, studyMode = false, hintPair, getRemainingCount }) {
         const list = document.getElementById('sidebarList');
         const searchInput = document.getElementById('searchInput');
         const rawQuery = searchInput.value.trim();
@@ -58,8 +58,8 @@ export class SidebarView {
 
             const card = document.createElement('div');
             card.dataset.sidebarChar = item.char;
-            card.className = `sidebar-element ${depleted ? 'sidebar-depleted' : ''} ${isNew ? 'tile-new-aura' : ''} ${isHinted ? 'tile-hint-pulse' : ''} rounded-xl cursor-grab active:cursor-grabbing relative`;
-            card.innerHTML = getTileInnerHtml(item, { compact: true, remainingCount: remaining });
+            card.className = `sidebar-element ${depleted ? 'sidebar-depleted' : ''} ${isNew ? 'tile-new-aura' : ''} ${isHinted ? 'tile-hint-pulse' : ''} rounded-xl bg-white/[0.035] border border-white/[0.07] sm:bg-transparent sm:border-0 sm:hover:bg-white/[0.04] sm:px-2.5 sm:py-2 cursor-grab active:cursor-grabbing relative`;
+            card.innerHTML = getTileInnerHtml(item, { compact: true, remainingCount: remaining, studyMode });
 
             this.attachTileEvents(card, item);
             list.appendChild(card);
@@ -103,12 +103,16 @@ export class SidebarView {
                 const dy = ev.clientY - startY;
 
                 if (!dragging) {
-                    if (ev.pointerType === 'touch' && Math.abs(dy) > 10 && Math.abs(dy) > Math.abs(dx) * 1.15) {
-                        canceledByScroll = true;
-                        cleanup();
-                        return;
-                    }
-                    if (Math.hypot(dx, dy) > 6) {
+                    if (isTouch) {
+                        if (Math.abs(dy) > 8 && Math.abs(dy) > Math.abs(dx)) {
+                            canceledByScroll = true;
+                            cleanup();
+                            return;
+                        }
+                        if (dx < -14 && Math.abs(dx) >= Math.abs(dy)) {
+                            startGhostDrag(ev.clientX, ev.clientY);
+                        }
+                    } else if (Math.hypot(dx, dy) > 6) {
                         startGhostDrag(ev.clientX, ev.clientY);
                     }
                 }
@@ -128,14 +132,7 @@ export class SidebarView {
                     resonanceTarget = null;
 
                     const wsRect = this.callbacks.getWorkspaceRect();
-                    const sidebar = document.getElementById('sidebar');
-                    const isMobile = window.innerWidth < 640;
-                    const sbRect = sidebar.getBoundingClientRect();
-                    if (isMobile && sidebar.classList.contains('mobile-drawer-open') && ev.clientX < sbRect.left - 8) {
-                        this.callbacks.onCloseMobileDrawer?.();
-                    }
-                    const overBoard = isMobile ? (!sidebar.classList.contains('mobile-drawer-open') || ev.clientX < sbRect.left) : (ev.clientX < wsRect.right);
-                    if (overBoard) {
+                    if (ev.clientX < wsRect.right) {
                         const tempObj = {
                             id: -1,
                             x: ev.clientX - wsRect.left - TILE_W / 2,
@@ -166,7 +163,9 @@ export class SidebarView {
                 this.callbacks.clearResonanceVisuals();
 
                 if (!dragging) {
-                    this.callbacks.onSummon(item.char);
+                    if (Math.hypot(ev.clientX - startX, ev.clientY - startY) < 8) {
+                        this.callbacks.onSummon(item.char);
+                    }
                     return;
                 }
 
@@ -175,46 +174,67 @@ export class SidebarView {
                     this.callbacks.highlightDropTarget(hoverTarget.id, false);
                 }
 
-                const sidebar = document.getElementById('sidebar');
-                const isMobile = window.innerWidth < 640;
-                const dropOnBoard = isMobile
-                    ? (!sidebar.classList.contains('mobile-drawer-open') || ev.clientX < sidebar.getBoundingClientRect().left)
-                    : (ev.clientX < wsRect.right + 10);
-                if (dropOnBoard) {
+                if (ev.clientX < wsRect.right + 10) {
                     const dropX = ev.clientX - wsRect.left - TILE_W / 2;
                     const dropY = (ev.clientY + touchShift) - wsRect.top - TILE_H / 2;
                     this.callbacks.onDropFromSidebar(item.char, dropX, dropY, hoverTarget || resonanceTarget);
                 }
             };
 
+            const onCancel = () => {
+                canceledByScroll = true;
+                cleanup();
+                if (ghost) ghost.remove();
+                if (hoverTarget) this.callbacks.highlightDropTarget(hoverTarget.id, false);
+                this.callbacks.clearResonanceVisuals();
+            };
+
             const cleanup = () => {
                 window.removeEventListener('pointermove', onMove);
                 window.removeEventListener('pointerup', onUp);
-                window.removeEventListener('pointercancel', onUp);
+                window.removeEventListener('pointercancel', onCancel);
             };
 
             window.addEventListener('pointermove', onMove, { passive: false });
             window.addEventListener('pointerup', onUp);
-            window.addEventListener('pointercancel', onUp);
+            window.addEventListener('pointercancel', onCancel);
         });
     }
 
-    updateHeader({ unlockedCount, totalChars, daily, baseCount, activeIngredientCount, hideDepleted, studyMode, soundEnabled, packMeta }) {
+    updateHeader({ unlockedCount, totalChars, daily, streak, freeHints = 0, baseCount, activeIngredientCount, hideDepleted, studyMode, soundEnabled, packMeta }) {
         const remaining = totalChars - unlockedCount;
         const pct = totalChars > 0 ? Math.round((unlockedCount / totalChars) * 100) : 0;
-        const safeDaily = daily || { count: 0, goal: 10, streak: 0 };
+        const safeDaily = daily || { count: 0, goal: 10 };
+        const safeStreak = streak || { current: 0, freezesLeft: 1 };
 
-        document.getElementById('progressText').textContent = `Mở: ${unlockedCount} / ${totalChars}`;
+        const progressEl = document.getElementById('progressText');
+        const barEl = document.getElementById('progressBar');
+        const nearGoal = remaining > 0 && remaining <= 3;
+        if (progressEl) {
+            const mob = typeof window !== 'undefined' && window.innerWidth < 640;
+            progressEl.textContent = remaining === 0 ? '🏆 Đủ 100%' : (mob ? `Còn ${remaining}` : `Còn ${remaining} chữ nữa`);
+            progressEl.classList.toggle('goal-near-glow', nearGoal);
+        }
         const goalEl = document.getElementById('dailyGoalText');
-        if (goalEl) goalEl.textContent = `Hôm nay: ${safeDaily.count}/${safeDaily.goal}`;
+        if (goalEl) goalEl.textContent = window.innerWidth < 640 ? `${safeDaily.count}/${safeDaily.goal}` : `Hôm nay: ${safeDaily.count}/${safeDaily.goal}`;
         const streakEl = document.getElementById('streakText');
-        if (streakEl) streakEl.textContent = `🔥 ${safeDaily.streak}`;
+        if (streakEl) {
+            streakEl.textContent = `🔥 ${safeStreak.current}`;
+            streakEl.title = `Chuỗi ${safeStreak.current} ngày • 🧊 Đóng Băng còn ${safeStreak.freezesLeft}/1 tuần này`;
+        }
+        const hintBadge = document.getElementById('freeHintBadge');
+        if (hintBadge) {
+            hintBadge.textContent = freeHints > 9 ? '9+' : String(freeHints);
+            hintBadge.classList.toggle('hidden', freeHints <= 0);
+        }
         const hintEl = document.getElementById('firstRunHint');
         if (hintEl) hintEl.classList.toggle('hidden', unlockedCount > (baseCount || 5));
-        document.getElementById('progressBar').style.width = `${pct}%`;
-        document.getElementById('tierBadge').textContent = `${unlockedCount}/${totalChars}`;
-        const drawerBtn = document.getElementById('btnMobileDrawer');
-        if (drawerBtn) drawerBtn.textContent = `📚 ${unlockedCount}/${totalChars}`;
+        if (barEl) {
+            barEl.style.width = `${pct}%`;
+            barEl.classList.toggle('goal-near-glow', nearGoal);
+        }
+        const tierBadge = document.getElementById('tierBadge');
+        if (tierBadge) tierBadge.textContent = `${unlockedCount}/${totalChars}`;
         document.getElementById('soundIcon').textContent = soundEnabled ? '🔊' : '🔇';
 
         if (packMeta) {
@@ -227,18 +247,22 @@ export class SidebarView {
             ? '🏆 Đã hoàn thành 100% Bách Khoa!'
             : `Còn ${remaining} từ • ${activeIngredientCount} nguyên tố còn công thức`;
 
-        const btnHide = document.getElementById('btnHideDepleted');
-        const track = document.getElementById('hideDepletedTrack');
-        const knob = document.getElementById('hideDepletedKnob');
-        if (btnHide && track && knob) {
-            btnHide.setAttribute('aria-checked', hideDepleted ? 'true' : 'false');
+        [
+            ['btnHideDepleted', 'hideDepletedTrack', 'hideDepletedKnob'],
+            ['toggleHideMastered', 'hideMasteredTrack', 'hideMasteredKnob']
+        ].forEach(([btnId, trackId, knobId]) => {
+            const btn = document.getElementById(btnId);
+            const track = document.getElementById(trackId);
+            const knob = document.getElementById(knobId);
+            if (!btn || !track || !knob) return;
+            btn.setAttribute('aria-checked', hideDepleted ? 'true' : 'false');
             track.className = `relative inline-flex h-4 w-8 shrink-0 items-center rounded-full border transition-colors ${
                 hideDepleted ? 'bg-amber-400 border-amber-300' : 'bg-purple-950 border-purple-400/35'
             }`;
             knob.className = `inline-block h-3 w-3 rounded-full transition-transform ${
                 hideDepleted ? 'translate-x-[17px] bg-[#1E0B24]' : 'translate-x-0.5 bg-purple-300/80'
             }`;
-        }
+        });
 
         const btnStudy = document.getElementById('btnStudyMode');
         if (btnStudy) {

@@ -3,6 +3,11 @@
  */
 const SILENT_WAV = 'data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA';
 
+export function getComboPitchMultiplier(combo = 1) {
+    const step = Math.min(Math.max(0, Number(combo) - 1), 6);
+    return Math.pow(2, step / 12);
+}
+
 class AudioService {
     constructor() {
         this.audioCtx = null;
@@ -128,14 +133,17 @@ class AudioService {
             case 'reveal':
                 this.playTone(659.25, 0.12, 'sine', 0.08);
                 break;
-            case 'known':
-                this.playTone(523.25, 0.12, 'triangle', 0.1, 0);
-                this.playTone(659.25, 0.16, 'triangle', 0.1, 0.07);
+            case 'known': {
+                const mult = getComboPitchMultiplier(combo);
+                this.playTone(523.25 * mult, 0.12, 'triangle', 0.1, 0);
+                this.playTone(659.25 * mult, 0.16, 'triangle', 0.1, 0.07);
                 break;
+            }
             case 'new': {
+                const mult = getComboPitchMultiplier(combo);
                 const baseIdx = Math.min(Math.max(0, combo - 1), pentatonic.length - 2);
-                const f1 = pentatonic[baseIdx];
-                const f2 = pentatonic[Math.min(baseIdx + 1, pentatonic.length - 1)];
+                const f1 = pentatonic[baseIdx] * mult;
+                const f2 = pentatonic[Math.min(baseIdx + 1, pentatonic.length - 1)] * mult;
                 const f3 = f2 * 1.25;
                 this.playTone(f1, 0.16, 'triangle', 0.13, 0);
                 this.playTone(f2, 0.18, 'triangle', 0.13, 0.08);
